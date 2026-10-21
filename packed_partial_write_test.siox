@@ -16,9 +16,8 @@
 //     same statements produced 8 instead of 10 — and `word` drew an inferred
 //     latch warning (W-P002) for a write that is not conditional at all.
 //
-// The testbench engine evaluates these statements sequentially in C and was
-// right throughout, so each entity's result is asserted equal to the same
-// arithmetic done there, as well as to the value Python computes.
+// The stimulus process also checks immediate local writes, independently of
+// hardware driver composition.
 module packed_partial_write_test;
 
 use std::bits::unsigned;
@@ -26,13 +25,20 @@ use std::logic::Bit;
 
 // Combinational: two disjoint constant bit writes.
 entity Comb {
-    q: unsigned[8] out
+    q: unsigned[8] out,
+    neutral: unsigned[8] out
 }
 impl Comb {
     let word: unsigned[8] = 0;
     partial_writes: process {
+        word = 0;
         word[1] = '1';
         word[3] = '1';
+    }
+    // Without a default, unnamed lanes contribute the resolved neutral value.
+    neutral_writes: process {
+        neutral[1] = '1';
+        neutral[3] = '1';
     }
     q = word;
 }
@@ -273,6 +279,10 @@ impl PackedPartialWriteTest {
     // Combinational, with no clock at all: bit 1 and bit 3 are both set.
     assert!(cq == 10, "two combinational bit writes both land — this gave 8");
     assert!(rq == 10, "and two combinational *runtime* writes do too");
+    assert!(comb.neutral[1] == '1' and comb.neutral[3] == '1',
+        "partial writes compose without a default too");
+    assert!(comb.neutral[0] == 'Z' and comb.neutral[2] == 'Z' and comb.neutral[7] == 'Z',
+        "unnamed resolved lanes are neutral, not implicit zero");
 
     clk = '1'; await 1ns; clk = '0'; await 1ns;
 
@@ -295,8 +305,7 @@ impl PackedPartialWriteTest {
     clk = '1'; await 1ns; clk = '0'; await 1ns;
     assert!(two == 42, "the same runtime index twice sets the bit once");
 
-    // The testbench engine runs the same statements sequentially in C. It was
-    // right while hardware was wrong, so it is the independent check here.
+    // Immediate local writes independently check the staged hardware results.
     let t: unsigned[8] = 0;
     t[1] = '1';
     t[3] = '1';

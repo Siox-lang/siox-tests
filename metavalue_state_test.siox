@@ -8,6 +8,7 @@ entity MetaState {
     clk: Bit in,
     clear: Bit in,
     comb: unsigned[4] out,
+    concurrent: unsigned[4] out,
     reg: unsigned[4] out,
     narrowed: unsigned[4] out
 }
@@ -17,8 +18,14 @@ impl MetaState {
     let dirty8: unsigned[8] = "X0000000";
     let zero8: unsigned[8] = 0;
 
-    comb = dirty4;
-    if clear { comb = "0000"; }
+    combinational: process {
+        comb = dirty4;
+        if clear { comb = "0000"; }
+    }
+
+    // Separate concurrent drivers resolve instead of overriding one another.
+    concurrent = dirty4;
+    if clear { concurrent = "0000"; }
 
     if clk.rising() {
         reg = "X000";
@@ -55,6 +62,7 @@ impl MetavalueStateTest {
 
     clear = '1'; await 1ns;
     assert!(comb == 0, "clean combinational override clears stale metadata");
+    assert!(dut.concurrent[3..3] == 'X', "concurrent clean driver does not override X");
     clk = '1'; await 1ns;
     assert!(reg == 0, "clean clocked override clears stale metadata");
 }
