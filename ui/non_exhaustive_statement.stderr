@@ -1,0 +1,8 @@
+warning[W-P007]: non-exhaustive match on `State`: missing `Run`
+  --> non_exhaustive_statement.siox:7:9
+   |
+ 7 |         match source { State::Idle => { data = 1; } } //~ WARNING W-P007
+   |         ^
+   = note: `#[warn(non_exhaustive_match)]` on by default
+   = help: add the missing arms, or a `_` wildcard
+exit-status: 0

@@ -1,0 +1,8 @@
+warning[W-P005]: unused import: `Visible`
+  --> unused_import.siox:2:28
+   |
+ 2 | use auxiliary::visibility::Visible; //~ WARNING W-P005
+   |                            ^
+   = note: `#[warn(unused_import)]` on by default
+   = help: remove it
+exit-status: 0

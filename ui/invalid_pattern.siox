@@ -1,0 +1,9 @@
+module invalid_pattern;
+enum State { Idle, Run }
+entity E { source: integer in, data: integer out }
+impl E {
+    match source {
+        Idle => { data = 1; } //~ ERROR E-P009
+        _ => { data = 0; }
+    }
+}

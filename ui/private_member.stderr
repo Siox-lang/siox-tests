@@ -1,0 +1,9 @@
+error[E-P024]: field `private_member::Data.value` is private to its owning type
+  --> private_member.siox:4:17
+   |
+ 4 |     return data.value; //~ ERROR E-P024
+   |                 ^
+   = declared private here (at 2:15)
+   = help: mark the field `pub`, or expose the operation through a `pub fn` in `impl private_member::Data`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

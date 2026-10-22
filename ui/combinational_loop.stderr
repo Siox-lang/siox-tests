@@ -1,0 +1,8 @@
+warning[W-P010]: `E.child.value` is in a combinational loop — its value depends on itself with no register in the path, so it has no settled value
+  --> combinational_loop.siox:4:5
+   |
+ 4 |     let value: Bit; //~ WARNING W-P010
+   |     ^
+   = note: `#[warn(combinational_loop)]` on by default
+   = help: break the loop with a clocked register, or an unconditional default
+exit-status: 0

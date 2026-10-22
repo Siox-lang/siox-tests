@@ -1,0 +1,2 @@
+module unresolved_import;
+use nonexistent::Item; //~ ERROR E-P011

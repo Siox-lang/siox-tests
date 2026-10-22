@@ -1,0 +1,8 @@
+error[E-P035]: `$y` is not a parameter of `invalid!`
+  --> macro_expansion.siox:2:28
+   |
+ 2 | macro invalid($x: expr) { $y } //~ ERROR E-P035
+   |                            ^
+   = note: in an expansion of `invalid!`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

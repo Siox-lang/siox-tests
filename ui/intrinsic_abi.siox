@@ -1,0 +1,4 @@
+module intrinsic_abi;
+extern "intrinsic" { //~ ERROR E-P036
+    pub fn sqrt(x: real) -> real;
+}

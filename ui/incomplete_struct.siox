@@ -1,0 +1,5 @@
+module incomplete_struct;
+struct Data { pub left: integer, pub right: integer }
+fn value() -> Data {
+    return Data { .left = 1 }; //~ WARNING W-P016
+}

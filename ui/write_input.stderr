@@ -1,0 +1,8 @@
+error[E-P004]: cannot assign to input port `data`
+  --> write_input.siox:5:5
+   |
+ 5 |     data = '1'; //~ ERROR E-P004
+   |     ^
+   = help: input ports are read-only inside the entity; drive it from the instantiating scope
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

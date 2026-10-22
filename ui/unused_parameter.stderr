@@ -1,0 +1,8 @@
+warning[W-P004]: unused type parameter: `T`
+  --> unused_parameter.siox:2:10
+   |
+ 2 | fn value<T>() -> integer { return 1; } //~ WARNING W-P004
+   |          ^
+   = note: `#[warn(unused_param)]` on by default
+   = help: remove it or use it in the signature or body
+exit-status: 0

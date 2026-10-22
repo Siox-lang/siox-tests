@@ -1,0 +1,7 @@
+module invalid_target;
+entity E { data: integer out }
+impl E {
+    const VALUE: integer = 1;
+    fn invalid() { VALUE = 2; } //~ ERROR E-P018
+    data = VALUE;
+}

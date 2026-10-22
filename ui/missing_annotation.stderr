@@ -1,0 +1,8 @@
+error[E-P012]: `let n` needs a type annotation
+  --> missing_annotation.siox:3:5
+   |
+ 3 |     let n = 1; //~ ERROR E-P012
+   |     ^
+   = help: write `let n: <type> = ...;`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

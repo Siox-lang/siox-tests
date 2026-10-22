@@ -1,0 +1,3 @@
+module macro_expansion;
+macro invalid($x: expr) { $y } //~ ERROR E-P035
+fn value() -> integer { return invalid!(1); }

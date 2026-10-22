@@ -1,0 +1,4 @@
+module suspicious_compare;
+fn value(n: Logic) -> Bool {
+    return n == 1; //~ WARNING W-P008
+}

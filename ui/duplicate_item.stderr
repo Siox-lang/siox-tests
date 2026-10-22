@@ -1,0 +1,9 @@
+error[E-P002]: duplicate item `VALUE`
+  --> duplicate_item.siox:3:7
+   |
+ 3 | const VALUE: integer = 2; //~ ERROR E-P002
+   |       ^
+   = `VALUE` first declared here (at 2:7)
+   = help: rename or remove one of them
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

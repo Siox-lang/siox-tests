@@ -1,0 +1,6 @@
+module write_input;
+use std::logic::Bit;
+entity E { data: Bit in }
+impl E {
+    data = '1'; //~ ERROR E-P004
+}

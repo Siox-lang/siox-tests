@@ -1,0 +1,7 @@
+error[E-P001]: unknown value `missing`
+  --> unknown_name.siox:3:12
+   |
+ 3 |     return missing; //~ ERROR E-P001
+   |            ^
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

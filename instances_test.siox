@@ -7,7 +7,7 @@ module examples::instances_test;
 use std::logic::Logic;
 use std::bits::unsigned;
 
-entity Ctr { clk: Bit in, n: unsigned[8] out }
+entity Ctr { clk: Logic in, n: unsigned[8] out }
 impl Ctr { let v: unsigned[8] = 0; if clk.rising() { v = v + 1; } n = v; }
 
 #[test]

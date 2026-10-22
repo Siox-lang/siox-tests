@@ -1,0 +1,8 @@
+warning[W-P003]: signal `H.dut.unused` is never read
+  --> unused_signal.siox:4:5
+   |
+ 4 |     let unused: Bit = '0'; //~ WARNING W-P003
+   |     ^
+   = note: `#[warn(unused_signal)]` on by default
+   = help: remove it, or use its value in observable logic
+exit-status: 0

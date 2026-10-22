@@ -1,0 +1,8 @@
+error[E-P027]: `process` is only allowed in an inherent entity implementation
+  --> process_placement.siox:4:5
+   |
+ 4 |     process {} //~ ERROR E-P027
+   |     ^
+   = help: use a function body for sequential software/type behavior
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

@@ -1,0 +1,8 @@
+error[E-P018]: cannot assign to `VALUE`, which is a `const`
+  --> invalid_target.siox:5:20
+   |
+ 5 |     fn invalid() { VALUE = 2; } //~ ERROR E-P018
+   |                    ^
+   = help: a `const` is fixed at elaboration; declare it as a `let` if it needs to be driven
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

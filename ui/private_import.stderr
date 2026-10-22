@@ -1,0 +1,15 @@
+error[E-P016]: `Hidden` is not `pub`; importing a private item from another module
+  --> private_import.siox:2:28
+   |
+ 2 | use auxiliary::visibility::Hidden; //~ ERROR E-P016
+   |                            ^
+   = help: mark it `pub` in its module to export it
+warning[W-P005]: unused import: `Hidden`
+  --> private_import.siox:2:28
+   |
+ 2 | use auxiliary::visibility::Hidden; //~ ERROR E-P016
+   |                            ^
+   = note: `#[warn(unused_import)]` on by default
+   = help: remove it
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

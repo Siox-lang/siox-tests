@@ -1,0 +1,5 @@
+module no_effect;
+fn value() -> integer {
+    1; //~ ERROR E-P019
+    return 2;
+}

@@ -1,0 +1,8 @@
+error[E-P038]: `bump` calls itself, directly or through other calls, and cannot keep a frame
+  --> recursive_storage.siox:6:16
+   |
+ 6 |     return 1 + bump(n); //~ ERROR E-P038
+   |                ^
+   = this function (at 3:1)
+   = help: a recursive testbench function keeps one frame per call and copies a written parameter back to its argument on return, which this version does for a local argument only; pass a local, or write the recursion as a loop
+exit-status: 1

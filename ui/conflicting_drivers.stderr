@@ -1,0 +1,9 @@
+error[E-P014]: `E.child.data` is driven by 2 conflicting sources
+  --> conflicting_drivers.siox:4:5
+   |
+ 4 |     process { data = left; } //~ ERROR E-P014
+   |     ^
+   = conflicting source 2 (at 5:5)
+   = signal declared here (at 2:44)
+   = help: only one source may drive `E.child.data`; a bus needs converse endpoints (one side driving each leaf). To have several drivers fold instead, `Bit` needs an `impl Resolve` (as `Logic` has)
+exit-status: 1

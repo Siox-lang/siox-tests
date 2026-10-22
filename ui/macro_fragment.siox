@@ -1,0 +1,2 @@
+module macro_fragment;
+macro invalid($x: number) { $x } //~ ERROR

@@ -1,0 +1,8 @@
+error[E-P022]: instance `stage[1]` was not elaborated in `E.child`
+  --> unelaborated_instance.siox:10:12
+   |
+10 |     data = stage[1].data; //~ ERROR E-P022
+   |            ^
+   = instance array `stage` declared here (at 6:5)
+   = help: this slot was omitted by the active generate conditions; guard the reference with the same condition, or construct the slot for this parameter set
+exit-status: 1

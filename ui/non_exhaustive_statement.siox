@@ -1,0 +1,9 @@
+module non_exhaustive_statement;
+enum State { Idle, Run }
+entity E { source: State in, data: integer out }
+impl E {
+    process {
+        data = 0;
+        match source { State::Idle => { data = 1; } } //~ WARNING W-P007
+    }
+}

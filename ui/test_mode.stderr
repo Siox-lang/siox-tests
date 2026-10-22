@@ -1,0 +1,7 @@
+error[E-P001]: unknown value `missing`
+  --> test_mode.siox:7:26
+   |
+ 7 |         let n: integer = missing; //~ ERROR E-P001
+   |                          ^
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

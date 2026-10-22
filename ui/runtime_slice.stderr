@@ -1,0 +1,7 @@
+error[E-P017]: `data[low..0]` has bounds known only at run time
+  --> runtime_slice.siox:9:22
+   |
+ 9 |         print!("{}", data[low..0]); //~ ERROR E-P017
+   |                      ^
+   = help: packed-vector slice bounds must be constant; shift and resize instead, e.g. `resize(v >> lo, N)`
+exit-status: 1

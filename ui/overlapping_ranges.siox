@@ -1,0 +1,8 @@
+module overlapping_ranges;
+fn value(n: integer) -> integer {
+    return match n {
+        0..10 => 1,
+        10..20 => 2, //~ WARNING W-P018
+        _ => 0
+    };
+}

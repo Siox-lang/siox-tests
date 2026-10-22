@@ -1,0 +1,8 @@
+module dead_assignment;
+entity E { data: Bit out }
+impl E {
+    process {
+        data = '0';
+        data = '1'; //~ WARNING W-P014
+    }
+}

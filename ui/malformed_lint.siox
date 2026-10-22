@@ -1,0 +1,3 @@
+module malformed_lint;
+#[allow] //~ ERROR E-P034
+fn value() -> integer { return 1; }

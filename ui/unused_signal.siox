@@ -1,0 +1,9 @@
+module unused_signal;
+entity E { source: Bit in, data: Bit out }
+impl E {
+    let unused: Bit = '0'; //~ WARNING W-P003
+    unused = source;
+    data = source;
+}
+entity H { source: Bit in, data: Bit out }
+impl H { let dut: E = { .source = source, .data = data }; }

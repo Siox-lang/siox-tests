@@ -1,0 +1,8 @@
+error[E-P009]: `Idle` is not a valid pattern
+  --> invalid_pattern.siox:6:9
+   |
+ 6 |         Idle => { data = 1; } //~ ERROR E-P009
+   |         ^
+   = help: enum patterns name their type (`Color::Red`); a bare name is not a binding — use `_` to match anything
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

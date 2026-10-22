@@ -1,0 +1,8 @@
+error[E-P020]: an entity cannot be instantiated in a function
+  --> instance_placement.siox:4:5
+   |
+ 4 |     let child: Cell = {}; //~ ERROR E-P020
+   |     ^
+   = help: hardware is structural: instantiate at the top of an entity body, or inside a generate `for`/`if` whose condition folds to a constant. A `match` on a signal selects a value at run time, and cannot bring an instance into being
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

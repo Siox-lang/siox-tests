@@ -1,0 +1,2 @@
+module unused_parameter;
+fn value<T>() -> integer { return 1; } //~ WARNING W-P004

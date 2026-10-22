@@ -1,0 +1,2 @@
+module unused_import;
+use auxiliary::visibility::Visible; //~ WARNING W-P005

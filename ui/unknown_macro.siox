@@ -1,0 +1,4 @@
+module unknown_macro;
+fn value() -> integer {
+    return nothing!(1); //~ ERROR E-P001
+}
