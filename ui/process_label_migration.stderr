@@ -1,0 +1,8 @@
+error: a process name goes in front, as a label
+  --> process_label_migration.siox:5:13
+   |
+ 5 |     process update { q = '1'; } //~ ERROR
+   |             ^
+   = help: write `update: process { ... }`
+parse failed: 1 error(s); later stages skipped
+exit-status: 1

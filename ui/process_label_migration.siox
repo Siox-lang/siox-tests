@@ -1,0 +1,6 @@
+// json-fix
+module process_label_migration;
+entity E { q: Bit out }
+impl E {
+    process update { q = '1'; } //~ ERROR
+}

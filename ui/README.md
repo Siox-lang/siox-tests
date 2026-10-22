@@ -38,3 +38,10 @@ wrong primary lines or unexpected exit status, including compiler crashes.
 Stage-progress chatter and machine-specific paths are normalized; diagnostic
 messages, columns, source snippets, related locations, notes and help are not.
 Every active code in the compiler catalogue must occur in a passing case.
+
+The compiler's `scripts/test-json.sh` checks the same cases as JSON records,
+including source byte ranges and Unicode scalar columns. Files marked
+`// json-fix` additionally apply complete machine-applicable edit groups to a
+temporary copy and recompile it. This checks label and metadata migrations
+without modifying the original fixtures. Existing source offsets refer to the
+unchanged input; a multipart suggestion is applied as one atomic fix.
