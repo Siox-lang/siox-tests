@@ -48,6 +48,9 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 
 - `*.siox` — one program per file (the file name says what it exercises).
 - `*.bin` / `*.txt` — data files a few programs read (`read<T>`).
+- `consteval_calls_test.siox` — shared constant-function evaluation: module
+  constants versus same-named parameters, nested call frames and recursive
+  widths agree in hardware and processes.
 
 ## License
 
