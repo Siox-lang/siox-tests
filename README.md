@@ -57,6 +57,9 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `metadata_constants_test.siox` — arithmetic, integer functions, negative values
   and imported metadata defaults retain their binding/declaration-site identities
   in hardware and native tests, even when reader names collide.
+- `metadata_identity_test.siox` — equal attribute/entity names from separate
+  modules retain their own bindings and types through import aliases; ordinary
+  metadata named `keep` or `test` does not gain compiler semantics.
 
 ## License
 
