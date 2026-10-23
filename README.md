@@ -54,6 +54,9 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `declaration_context_test.siox` — resolved constants and free functions drive
   entity parameters and recursive widths before IR lowering; caller parameters
   cannot capture module constants.
+- `metadata_constants_test.siox` — arithmetic, integer functions, negative values
+  and imported metadata defaults retain their binding/declaration-site identities
+  in hardware and native tests, even when reader names collide.
 
 ## License
 
