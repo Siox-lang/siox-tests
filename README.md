@@ -51,6 +51,9 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `consteval_calls_test.siox` — shared constant-function evaluation: module
   constants versus same-named parameters, nested call frames and recursive
   widths agree in hardware and processes.
+- `declaration_context_test.siox` — resolved constants and free functions drive
+  entity parameters and recursive widths before IR lowering; caller parameters
+  cannot capture module constants.
 
 ## License
 
