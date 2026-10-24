@@ -74,6 +74,9 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
   port widths.
 - `bool_hook_identity_test.siox` — compiler-created Boolean results retain the
   registered core type while an unrelated user enum is also named `Bool`.
+- `bool_literal_identity_test.siox` — bare Boolean expressions and match patterns
+  retain the registered type through macros, hardware and processes; explicit
+  user `Bool::true` paths stay distinct.
 
 ## License
 
