@@ -72,6 +72,8 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `generic_data_aliases_test.siox` — the same alias pipeline for records, tuple
   projections, operator contracts, constructor chains and parameterized hardware
   port widths.
+- `bool_hook_identity_test.siox` — compiler-created Boolean results retain the
+  registered core type while an unrelated user enum is also named `Bool`.
 
 ## License
 

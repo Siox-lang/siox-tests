@@ -1,0 +1,46 @@
+module bool_hook_identity_test;
+
+// A user type with this leaf name must remain separate from core's Boolean.
+enum Bool { Off, On }
+
+fn less(a: integer, b: integer) -> core::primitive::Bool {
+    return a < b;
+}
+
+entity Compare {
+    a: integer in,
+    b: integer in,
+    result: core::primitive::Bool out
+}
+impl Compare { result = a < b; }
+
+#[test] entity BoolIdentity {}
+impl BoolIdentity {
+    let counter: integer = 0;
+    let labels: integer[0..1] = [11, 22];
+    let dut: Compare = { .a = 3, .b = 4 };
+
+    comparison_check: process {
+        let local: Bool = Bool::On;
+        await 1ns;
+        let comparison: core::primitive::Bool = less(3, 4);
+        assert!(comparison == core::primitive::Bool::true);
+        assert!(dut.result == core::primitive::Bool::true);
+        assert!(local == Bool::On);
+    }
+    direction_check: process {
+        await 1ns;
+        let ascending: core::primitive::Bool = labels'ascending;
+        assert!(ascending == core::primitive::Bool::true);
+    }
+    activity_check: process {
+        await 1ns;
+        let happened: core::primitive::Bool = counter'event;
+        assert!(happened == core::primitive::Bool::false);
+    }
+    file_query_check: process {
+        await 1ns;
+        let present: core::primitive::Bool = exists("__siox_bool_hook_identity_missing__");
+        assert!(present == core::primitive::Bool::false);
+    }
+}
