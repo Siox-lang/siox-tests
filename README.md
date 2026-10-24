@@ -63,6 +63,10 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `entity_identity_test.siox` — equal entity names with distinct integer/real
   port types retain their own parameter bindings and native behavior through
   import renames and the shared resolved declaration index.
+- `entity_aliases_test.siox` — transparent aliases retain applied parameters,
+  array shape, metadata and declaration-site constant identities.
+- `entity_alias_connections_test.siox` — runtime connection values on aliased
+  instances and array elements are captured in source order.
 
 ## License
 

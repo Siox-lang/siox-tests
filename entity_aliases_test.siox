@@ -1,0 +1,21 @@
+module entity_aliases_test;
+
+use entity_aliases::provider::{Link, Group, mark, specific};
+const BASE: integer = 99;
+
+#[test]
+entity AliasTest {}
+
+impl AliasTest {
+    let direct: Link = { .input = 0 };
+    attr specific for direct = 4;
+    let group: Group;
+    group[0] = Link { .input = 0 };
+    group[1] = Link { .input = 0 };
+
+    await 1ns;
+    assert!(direct.value == 7);
+    assert!(direct'mark == 9);
+    assert!(Link'mark == 9 and direct'specific == 4);
+    assert!(group[0].value == 7 and group[1].value == 7);
+}

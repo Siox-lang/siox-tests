@@ -1,0 +1,21 @@
+module entity_alias_connections_test;
+
+use entity_aliases::provider::{Link, Group};
+fn take(value: integer) -> integer { return value * 2; }
+
+#[test]
+entity AliasOrder {}
+
+impl AliasOrder {
+    let value: integer = 3;
+    let direct: Link = { .input = take(value) };
+    let group: Group;
+    group[0] = Link { .input = take(value) };
+    value = 5;
+    group[1] = Link { .input = take(value) };
+
+    await 1ns;
+    assert!(direct.value == 13);
+    assert!(group[0].value == 13);
+    assert!(group[1].value == 17);
+}
