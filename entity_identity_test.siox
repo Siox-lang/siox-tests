@@ -1,0 +1,16 @@
+module entity_identity_test;
+
+use L = entity_identity::left::Cell;
+use R = entity_identity::right::Cell;
+
+#[test]
+entity EntityIdentityTest {}
+
+impl EntityIdentityTest {
+    let left: L<7> = {};
+    let right: R = {};
+
+    await 1ns;
+    assert!(left.value == 7);
+    assert!(right.value == 2.5);
+}

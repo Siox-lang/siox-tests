@@ -60,6 +60,9 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `metadata_identity_test.siox` — equal attribute/entity names from separate
   modules retain their own bindings and types through import aliases; ordinary
   metadata named `keep` or `test` does not gain compiler semantics.
+- `entity_identity_test.siox` — equal entity names with distinct integer/real
+  port types retain their own parameter bindings and native behavior through
+  import renames and the shared resolved declaration index.
 
 ## License
 
