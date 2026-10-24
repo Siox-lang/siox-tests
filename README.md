@@ -67,6 +67,11 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
   array shape, metadata and declaration-site constant identities.
 - `entity_alias_connections_test.siox` — runtime connection values on aliased
   instances and array elements are captured in source order.
+- `generic_entity_aliases_test.siox` — resolved type/value parameters, renamed
+  arguments, generic alias arrays, forwarding and private definition-site values.
+- `generic_data_aliases_test.siox` — the same alias pipeline for records, tuple
+  projections, operator contracts, constructor chains and parameterized hardware
+  port widths.
 
 ## License
 
