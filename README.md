@@ -77,6 +77,9 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `bool_literal_identity_test.siox` — bare Boolean expressions and match patterns
   retain the registered type through macros, hardware and processes; explicit
   user `Bool::true` paths stay distinct.
+- `range_hook_identity_test.siox` — range syntax and explicit user `Range`
+  values select distinct `Index`/`IndexAssign` contracts in hardware and named
+  processes, including timed input/output changes.
 
 ## License
 
