@@ -1,0 +1,19 @@
+module trait_signature;
+
+trait Contract {
+    fn apply(self, value: integer) -> integer;
+}
+
+struct WrongInput {}
+impl Contract for WrongInput {
+    fn apply(self, value: real) -> integer { //~ ERROR E-P003
+        return integer(value);
+    }
+}
+
+struct WrongOutput {}
+impl Contract for WrongOutput {
+    fn apply(self, value: integer) -> real { //~ ERROR E-P003
+        return real(value);
+    }
+}

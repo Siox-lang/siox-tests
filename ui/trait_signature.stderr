@@ -1,0 +1,14 @@
+error[E-P003]: parameter 1 of `apply` has type real, but trait `Contract` requires integer
+  --> trait_signature.siox:9:20
+   |
+ 9 |     fn apply(self, value: real) -> integer { //~ ERROR E-P003
+   |                    ^
+   = trait parameter declared here (at 4:20)
+error[E-P003]: `apply` returns real, but trait `Contract` requires integer
+  --> trait_signature.siox:16:39
+   |
+16 |     fn apply(self, value: integer) -> real { //~ ERROR E-P003
+   |                                       ^
+   = trait result declared here (at 4:39)
+semantic analysis failed: 2 error(s); later stages skipped
+exit-status: 1
