@@ -1,0 +1,87 @@
+module enum_constant_values_test;
+
+enum Wire { '0' = 3, '1' = 9, 'X' = 12, 'Z' = 21 }
+type Cell = Wire;
+const LOW: Cell = '0';
+const HIGH: Cell = '1';
+const UNKNOWN: Cell = 'X';
+const HIGH_IMPEDANCE: Cell = 'Z';
+fn high() -> Cell { return HIGH; }
+
+impl Boolean for Wire {
+    fn as_bool(self) -> Bool { return self == high(); }
+}
+
+impl LogicEncoding for Wire {
+    fn to_bool(self) -> Bool { return self == high(); }
+    fn is_binary(self) -> Bool { return self == LOW or self == high(); }
+    fn is_high_impedance(self) -> Bool { return self == HIGH_IMPEDANCE; }
+    fn to_x01(self) -> Wire {
+        if self { return high(); }
+        if self == LOW { return LOW; }
+        return UNKNOWN;
+    }
+}
+
+impl And<Wire, Wire> for Wire {
+    fn and(self, rhs: Wire) -> Wire {
+        if self == LOW or rhs == LOW { return LOW; }
+        if self == high() and rhs == high() { return high(); }
+        return UNKNOWN;
+    }
+}
+
+impl Or<Wire, Wire> for Wire {
+    fn or(self, rhs: Wire) -> Wire {
+        if self == high() or rhs == high() { return high(); }
+        if self == LOW and rhs == LOW { return LOW; }
+        return UNKNOWN;
+    }
+}
+
+impl Not<Wire> for Wire {
+    fn not(self) -> Wire {
+        if self == LOW { return high(); }
+        if self == high() { return LOW; }
+        return UNKNOWN;
+    }
+}
+
+impl Resolve for Wire {
+    fn resolve(self, rhs: Self) -> Self {
+        if self == HIGH_IMPEDANCE { return rhs; }
+        if rhs == HIGH_IMPEDANCE { return self; }
+        if self == rhs { return self; }
+        return UNKNOWN;
+    }
+}
+
+entity Gates {
+    a: Wire in, b: Wire in,
+    both: Wire out, either: Wire out, inverted: Wire out,
+    shared: Wire out
+}
+impl Gates { both = a and b; either = a or b; inverted = not a; }
+impl Gates { shared = a; }
+impl Gates { shared = b; }
+
+#[test]
+entity EnumConstantValues {}
+impl EnumConstantValues {
+    let a: Wire = '1';
+    let b: Wire = '0';
+    let dut: Gates = { .a = a, .b = b };
+    await 1ns;
+    assert!(dut.both == LOW and dut.either == HIGH);
+    assert!(dut.inverted == LOW);
+    assert!(dut.shared == UNKNOWN, "source Resolve preserves the custom unknown code");
+    a = 'X';
+    b = '1';
+    await 1ns;
+    assert!(dut.both == UNKNOWN and dut.inverted == UNKNOWN);
+    assert!(dut.either == HIGH, "source high dominates the unknown");
+    assert!(dut.shared == UNKNOWN);
+    a = 'Z';
+    await 1ns;
+    assert!(dut.shared == HIGH, "the resolved signal remains reactive");
+}
