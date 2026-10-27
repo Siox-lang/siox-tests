@@ -1,0 +1,26 @@
+module generic_layout_values_test;
+use std::bits::unsigned;
+
+const WIDTH: integer = 3;
+fn width() -> integer { return WIDTH; }
+
+struct Packet<N: integer> { pub word: unsigned[N] }
+type Word<N: integer> = Packet<N>;
+
+entity Echo<N: integer> { data: unsigned[N] in, value: unsigned[N] out }
+impl<N: integer> Echo<N> { value = data; }
+
+#[test]
+entity GenericLayoutValues {}
+impl GenericLayoutValues {
+    let data: unsigned[width()] = 5;
+    let dut: Echo<N = (width())> = { .data = data };
+    let packet: Word<N = WIDTH> = { .word = 6 };
+    await 1ns;
+    assert!(dut.value == 5, "function-valued named width sizes hardware ports");
+    assert!(packet.word == 6 and packet.word'length == 3,
+        "a named constant width survives an applied record alias");
+    data = 3;
+    await 1ns;
+    assert!(dut.value == 3, "the applied entity remains reactive");
+}
