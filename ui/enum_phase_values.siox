@@ -10,3 +10,7 @@ enum Duplicate {
 enum Negative {
     First = negative() //~ ERROR E-P003
 }
+
+macro modes($Name: ident, $start: expr) { enum $Name { Low = $start, High } }
+modes!(GeneratedNegative, -1); //~ ERROR E-P003
+modes!(GeneratedPositive, 3);
