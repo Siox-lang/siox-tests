@@ -1,0 +1,12 @@
+module enum_owner_alias::right;
+
+pub enum Base { Low = 3, High = 5 }
+pub enum Mode(Base);
+pub type Alias = Mode;
+
+impl Mode {
+    pub fn new(value: integer) -> Self {
+        if value == 0 { return Mode::Low; }
+        return Mode::High;
+    }
+}
