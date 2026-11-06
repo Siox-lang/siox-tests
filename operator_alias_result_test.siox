@@ -2,7 +2,7 @@ module operator_alias_result_test;
 
 impl CustomOperator<"clip_alias", unsigned, Small> for unsigned {
     attr precedence = 35;
-    fn apply(self, rhs: unsigned) -> Small {
+    fn apply(rhs: unsigned) -> Small {
         return unsigned[6..4](self + rhs);
     }
 }

@@ -5,7 +5,7 @@ pub enum Mode(Base);
 pub type Alias = Mode;
 
 impl Mode {
-    pub fn new(value: integer) -> Self {
+    pub static fn new(value: integer) -> Self {
         if value == 0 { return Mode::Low; }
         return Mode::High;
     }

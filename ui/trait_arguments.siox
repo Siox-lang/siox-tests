@@ -1,40 +1,40 @@
 module trait_arguments;
 
-trait TypeContract<T> { fn inspect(self, value: T); }
-trait ValueContract<N: integer> { fn inspect(self, value: integer[N]); }
-trait PairContract<T, U> { fn inspect(self, left: T, right: U); }
+trait TypeContract<T> { fn inspect(value: T); }
+trait ValueContract<N: integer> { fn inspect(value: integer[N]); }
+trait PairContract<T, U> { fn inspect(left: T, right: U); }
 
 struct Count {}
 impl TypeContract<integer, real> for Count { //~ ERROR E-P003
-    fn inspect(self, value: integer) {}
+    fn inspect(value: integer) {}
 }
 
 struct Unknown {}
 impl TypeContract<Missing = integer> for Unknown { //~ ERROR E-P003
-    fn inspect(self, value: integer) {}
+    fn inspect(value: integer) {}
 }
 
 struct Duplicate {}
 impl PairContract<T = integer, T = real> for Duplicate { //~ ERROR E-P003
-    fn inspect(self, left: integer, right: real) {}
+    fn inspect(left: integer, right: real) {}
 }
 
 struct NeedsType {}
 impl TypeContract<1> for NeedsType { //~ ERROR E-P003
-    fn inspect(self, value: integer) {}
+    fn inspect(value: integer) {}
 }
 
 struct NeedsValue {}
 impl ValueContract<integer> for NeedsValue { //~ ERROR E-P003
-    fn inspect(self, value: integer[3]) {}
+    fn inspect(value: integer[3]) {}
 }
 
 struct ValueAsType {}
 impl<N: integer> TypeContract<N> for ValueAsType { //~ ERROR E-P003
-    fn inspect(self, value: integer) {}
+    fn inspect(value: integer) {}
 }
 
 struct TypeAsValue {}
 impl<T> ValueContract<T> for TypeAsValue { //~ ERROR E-P003
-    fn inspect(self, value: integer[3]) {}
+    fn inspect(value: integer[3]) {}
 }

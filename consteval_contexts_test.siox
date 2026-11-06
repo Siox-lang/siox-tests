@@ -2,11 +2,11 @@ module consteval_contexts_test;
 
 enum Mode { Low = 9, High, Above }
 impl Mode {
-    pub fn code(self) -> integer { return integer(self); }
+    pub fn code() -> integer { return integer(self); }
 }
 impl Ord<Mode> for Mode {
-    fn lt(self, rhs: Mode) -> Bool { return self.code() > rhs.code(); }
-    fn le(self, rhs: Mode) -> Bool { return self.code() >= rhs.code(); }
+    fn lt(rhs: Mode) -> Bool { return self.code() > rhs.code(); }
+    fn le(rhs: Mode) -> Bool { return self.code() >= rhs.code(); }
 }
 
 fn choose_from(value: Mode) -> integer {

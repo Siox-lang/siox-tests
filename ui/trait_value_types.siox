@@ -1,37 +1,37 @@
 module trait_value_types;
 
-trait Count<N: integer> { fn inspect(self, value: integer[N]); }
+trait Count<N: integer> { fn inspect(value: integer[N]); }
 
 // These metadata values intentionally do not appear in a method signature.
 #[allow(unused_param)]
-trait Dependent<T, V: T> { fn inspect(self); }
+trait Dependent<T, V: T> { fn inspect(); }
 enum Left { On }
 enum Right { On }
 #[allow(unused_param)]
-trait ModeContract<M: Left> { fn inspect(self); }
+trait ModeContract<M: Left> { fn inspect(); }
 const REAL_WIDTH: real = 1.5;
 
 struct Scalar {}
 impl Count<1.5> for Scalar { //~ ERROR E-P003
-    fn inspect(self, value: integer[3]) {}
+    fn inspect(value: integer[3]) {}
 }
 
 struct Bound {}
 impl Dependent<V = 1.5, T = integer> for Bound { //~ ERROR E-P003
-    fn inspect(self) {}
+    fn inspect() {}
 }
 
 struct Forwarded {}
 impl<R: real> Count<R> for Forwarded { //~ ERROR E-P003
-    fn inspect(self, value: integer[3]) {}
+    fn inspect(value: integer[3]) {}
 }
 
 struct Constant {}
 impl Count<REAL_WIDTH> for Constant { //~ ERROR E-P003
-    fn inspect(self, value: integer[3]) {}
+    fn inspect(value: integer[3]) {}
 }
 
 struct Nominal {}
 impl ModeContract<Right::On> for Nominal { //~ ERROR E-P003
-    fn inspect(self) {}
+    fn inspect() {}
 }

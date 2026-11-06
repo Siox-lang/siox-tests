@@ -16,8 +16,8 @@ macro modes($Name: ident, $start: expr) { enum $Name { Low = $start, High } }
 modes!(Left, 9);
 modes!(Right, 3);
 impl Ord<Left> for Left {
-    fn lt(self, rhs: Left) -> Bool { return integer(self) < integer(rhs); }
-    fn le(self, rhs: Left) -> Bool { return integer(self) <= integer(rhs); }
+    fn lt(rhs: Left) -> Bool { return integer(self) < integer(rhs); }
+    fn le(rhs: Left) -> Bool { return integer(self) <= integer(rhs); }
 }
 fn choose() -> integer {
     if Left::Low < Left::High { return 21; }

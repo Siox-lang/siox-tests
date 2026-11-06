@@ -10,7 +10,7 @@ impl ScalarKind<integer> for integer {}
 type Scalar<T: ScalarKind<integer>> = T;
 struct Counter(integer);
 impl Add<Scalar<integer>, Scalar<integer>> for Counter {
-    fn add(self, rhs: Scalar<integer>) -> Scalar<integer> { return integer(self) + rhs; }
+    fn add(rhs: Scalar<integer>) -> Scalar<integer> { return integer(self) + rhs; }
 }
 type Text = Char[];
 type SizedText<N: integer> = Text[N];

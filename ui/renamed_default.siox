@@ -1,0 +1,5 @@
+module renamed_default;
+enum State { Idle, Busy }
+fn initial() -> State {
+    return State::new(); //~ WARNING W-P020
+}

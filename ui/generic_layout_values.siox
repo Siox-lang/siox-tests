@@ -3,7 +3,7 @@ module generic_layout_values;
 const ZERO: integer = 0;
 fn zero() -> integer { return ZERO; }
 struct Packet<N: integer> { pub data: integer[N] }
-impl<N: integer> Packet<N> { pub fn size() -> integer { return 1; } }
+impl<N: integer> Packet<N> { pub static fn size() -> integer { return 1; } }
 
 fn inspect(
     constant: Packet<ZERO>, //~ ERROR E-P003
@@ -29,6 +29,6 @@ fn unused_generic<T>() -> Packet<1> { return Packet<ZERO> {}; } //~ ERROR E-P003
 fn qualified() -> integer { return Packet<ZERO>::size(); } //~ ERROR E-P003
 
 #[allow(unused_param)]
-trait Contract<T> { fn inspect(self); }
+trait Contract<T> { fn inspect(); }
 struct Holder {}
-impl Contract<Packet<ZERO>> for Holder { fn inspect(self) {} } //~ ERROR E-P003
+impl Contract<Packet<ZERO>> for Holder { fn inspect() {} } //~ ERROR E-P003

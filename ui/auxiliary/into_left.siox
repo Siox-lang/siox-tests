@@ -1,0 +1,10 @@
+module auxiliary::into_left;
+
+pub struct Token { pub value: integer }
+pub struct Target { pub value: integer }
+pub type Input = Token;
+pub type Output = Target;
+
+impl Into<Target> for Token {
+    fn into() -> Target { return Target { .value = self.value + 11 }; }
+}

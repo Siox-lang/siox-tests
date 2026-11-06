@@ -1,0 +1,20 @@
+error[E-P003]: cannot return Token from a function declared to return Target
+  --> into_owner_identity.siox:6:56
+   |
+ 6 | fn wrong_source(value: R::Token) -> L::Target { return value; } //~ ERROR E-P003
+   |                                                        ^
+   = help: return a Target, or convert the value explicitly
+error[E-P003]: cannot return Token from a function declared to return Target
+  --> into_owner_identity.siox:7:56
+   |
+ 7 | fn wrong_target(value: L::Token) -> R::Target { return value; } //~ ERROR E-P003
+   |                                                        ^
+   = help: return a Target, or convert the value explicitly
+error[E-P003]: cannot return Token from a function declared to return Target
+  --> into_owner_identity.siox:8:54
+   |
+ 8 | fn wrong_both(value: R::Token) -> R::Target { return value; } //~ ERROR E-P003
+   |                                                      ^
+   = help: return a Target, or convert the value explicitly
+semantic analysis failed: 3 error(s); later stages skipped
+exit-status: 1

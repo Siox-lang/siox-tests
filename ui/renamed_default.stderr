@@ -1,0 +1,8 @@
+warning[W-P020]: `State::new()` is now `State::default()`
+  --> renamed_default.siox:4:12
+   |
+ 4 |     return State::new(); //~ WARNING W-P020
+   |            ^
+   = note: `#[warn(renamed_default)]` on by default
+   = help: the default constructor was renamed after Rust's `Default`; `T()` still builds it, and `new` is free for a constructor a type declares
+exit-status: 0

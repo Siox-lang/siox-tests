@@ -61,7 +61,7 @@ error[E-P003]: these arguments give `Packet` a width of 0; a width must be at le
 error[E-P003]: these arguments give `Packet` a width of 0; a width must be at least 1
   --> generic_layout_values.siox:34:15
    |
-34 | impl Contract<Packet<ZERO>> for Holder { fn inspect(self) {} } //~ ERROR E-P003
+34 | impl Contract<Packet<ZERO>> for Holder { fn inspect() {} } //~ ERROR E-P003
    |               ^
    = layout declared here (at 5:39)
 warning[W-P016]: literal for `generic_layout_values::Packet` leaves `data` at the default value

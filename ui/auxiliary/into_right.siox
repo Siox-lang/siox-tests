@@ -1,0 +1,4 @@
+module auxiliary::into_right;
+
+pub struct Token { pub value: integer }
+pub struct Target { pub value: integer }

@@ -1,8 +1,8 @@
-error[E-P022]: instance `stage[1]` was not elaborated in `E.child`
-  --> unelaborated_instance.siox:10:12
+warning[W-P021]: `stage[1]` is built but nothing wires it; it simulates on its default inputs
+  --> unelaborated_instance.siox:6:5
    |
-10 |     data = stage[1].data; //~ ERROR E-P022
-   |            ^
-   = instance array `stage` declared here (at 6:5)
-   = help: this slot was omitted by the active generate conditions; guard the reference with the same condition, or construct the slot for this parameter set
-exit-status: 1
+ 6 |     let stage: Cell[2]; //~ WARNING W-P021
+   |     ^
+   = note: `#[warn(unwired_instance)]` on by default
+   = help: wire it with `stage[1] = { .. }` or its ports, or size the array to the slots in use
+exit-status: 0

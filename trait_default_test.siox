@@ -17,25 +17,25 @@ use std::bits::unsigned;
 
 trait Meter {
     // Required: no body.
-    fn raw(self) -> unsigned[8];
+    fn raw() -> unsigned[8];
     // Defaulted, and calls another trait method — so the default must
     // dispatch back to the *implementor's* `raw`, not to some fixed one.
-    fn scaled(self) -> unsigned[8] { return self.raw() * 2; }
+    fn scaled() -> unsigned[8] { return self.raw() * 2; }
     // Defaulted and self-contained.
-    fn label(self) -> unsigned[8] { return 100; }
+    fn label() -> unsigned[8] { return 100; }
 }
 
 // Inherits both defaults.
 struct Plain { pub v: unsigned[8] }
 impl Meter for Plain {
-    fn raw(self) -> unsigned[8] { return self.v; }
+    fn raw() -> unsigned[8] { return self.v; }
 }
 
 // Overrides one default, inherits the other.
 struct Custom { pub v: unsigned[8] }
 impl Meter for Custom {
-    fn raw(self) -> unsigned[8] { return self.v; }
-    fn scaled(self) -> unsigned[8] { return self.raw() * 10; }
+    fn raw() -> unsigned[8] { return self.v; }
+    fn scaled() -> unsigned[8] { return self.raw() * 10; }
 }
 
 // The other shapes an implementor can take. A default has to be inherited
@@ -43,16 +43,16 @@ impl Meter for Custom {
 // function reached as `Type::name()`, through a different table again.
 enum Mode { Slow, Fast }
 impl Meter for Mode {
-    fn raw(self) -> unsigned[8] { return if self == Mode::Fast { 10 } else { 2 }; }
+    fn raw() -> unsigned[8] { return if self == Mode::Fast { 10 } else { 2 }; }
 }
 
 trait Named {
-    fn tag() -> unsigned[8] { return 77; }
-    fn other() -> unsigned[8] { return 5; }
+    static fn tag() -> unsigned[8] { return 77; }
+    static fn other() -> unsigned[8] { return 5; }
 }
 struct Thing { }
 impl Named for Thing {
-    fn other() -> unsigned[8] { return 9; }   // overrides one static default
+    static fn other() -> unsigned[8] { return 9; }   // overrides one static default
 }
 
 entity Uses {

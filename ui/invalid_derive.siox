@@ -1,0 +1,3 @@
+module invalid_derive;
+#[derive(Display)] //~ ERROR E-P040
+struct Packet { pub value: integer }

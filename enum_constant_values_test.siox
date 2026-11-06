@@ -9,14 +9,14 @@ const HIGH_IMPEDANCE: Cell = 'Z';
 fn high() -> Cell { return HIGH; }
 
 impl Boolean for Wire {
-    fn as_bool(self) -> Bool { return self == high(); }
+    fn as_bool() -> Bool { return self == high(); }
 }
 
 impl LogicEncoding for Wire {
-    fn to_bool(self) -> Bool { return self == high(); }
-    fn is_binary(self) -> Bool { return self == LOW or self == high(); }
-    fn is_high_impedance(self) -> Bool { return self == HIGH_IMPEDANCE; }
-    fn to_x01(self) -> Wire {
+    fn to_bool() -> Bool { return self == high(); }
+    fn is_binary() -> Bool { return self == LOW or self == high(); }
+    fn is_high_impedance() -> Bool { return self == HIGH_IMPEDANCE; }
+    fn to_x01() -> Wire {
         if self { return high(); }
         if self == LOW { return LOW; }
         return UNKNOWN;
@@ -24,7 +24,7 @@ impl LogicEncoding for Wire {
 }
 
 impl And<Wire, Wire> for Wire {
-    fn and(self, rhs: Wire) -> Wire {
+    fn and(rhs: Wire) -> Wire {
         if self == LOW or rhs == LOW { return LOW; }
         if self == high() and rhs == high() { return high(); }
         return UNKNOWN;
@@ -32,7 +32,7 @@ impl And<Wire, Wire> for Wire {
 }
 
 impl Or<Wire, Wire> for Wire {
-    fn or(self, rhs: Wire) -> Wire {
+    fn or(rhs: Wire) -> Wire {
         if self == high() or rhs == high() { return high(); }
         if self == LOW and rhs == LOW { return LOW; }
         return UNKNOWN;
@@ -40,7 +40,7 @@ impl Or<Wire, Wire> for Wire {
 }
 
 impl Not<Wire> for Wire {
-    fn not(self) -> Wire {
+    fn not() -> Wire {
         if self == LOW { return high(); }
         if self == high() { return LOW; }
         return UNKNOWN;
@@ -48,7 +48,7 @@ impl Not<Wire> for Wire {
 }
 
 impl Resolve for Wire {
-    fn resolve(self, rhs: Self) -> Self {
+    fn resolve(rhs: Self) -> Self {
         if self == HIGH_IMPEDANCE { return rhs; }
         if rhs == HIGH_IMPEDANCE { return self; }
         if self == rhs { return self; }

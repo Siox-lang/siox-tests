@@ -15,19 +15,19 @@ struct Buffer {
 fn left(r: Bounds) -> integer { return r.left; }
 
 impl Index<Bounds, integer> for Buffer {
-    fn index(self, r: Bounds) -> integer { return self.first + r.left * 10 + r.right; }
+    fn index(r: Bounds) -> integer { return self.first + r.left * 10 + r.right; }
 }
 impl Index<Range, integer> for Buffer {
-    fn index(self, r: Range) -> integer { return self.second + r.left * 100 + r.right; }
+    fn index(r: Range) -> integer { return self.second + r.left * 100 + r.right; }
 }
 impl IndexAssign<Bounds, real> for Buffer {
-    fn index_assign(self, r: Bounds, value: real) { self.first = 100 + integer(value) + r.left + r.right; }
+    fn index_assign(r: Bounds, value: real) { self.first = 100 + integer(value) + r.left + r.right; }
 }
 impl IndexAssign<Bounds, integer> for Buffer {
-    fn index_assign(self, r: Bounds, value: integer) { self.first = value + r.left + r.right; }
+    fn index_assign(r: Bounds, value: integer) { self.first = value + r.left + r.right; }
 }
 impl IndexAssign<Range, integer> for Buffer {
-    fn index_assign(self, r: Range, value: integer) { self.second = value + r.left + r.right; }
+    fn index_assign(r: Range, value: integer) { self.second = value + r.left + r.right; }
 }
 
 entity Indexed {

@@ -6,16 +6,16 @@ pub type Alias = Mode;
 
 pub enum Zero { Low = 23, High = 31 }
 impl Zero {
-    pub fn new() -> Self { return Zero::High; }
+    pub static fn new() -> Self { return Zero::High; }
 }
 
 impl Mode {
-    pub fn new(value: integer) -> Self {
+    pub static fn new(value: integer) -> Self {
         if value == 0 { return Mode::Low; }
         return Mode::High;
     }
 
-    pub fn forwarded(value: integer) -> Self {
+    pub static fn forwarded(value: integer) -> Self {
         return Self::new(value);
     }
 }

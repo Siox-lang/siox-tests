@@ -1,0 +1,8 @@
+module into_owner_identity;
+use L = auxiliary::into_left;
+use R = auxiliary::into_right;
+
+fn valid(value: L::Input) -> L::Output { return value; }
+fn wrong_source(value: R::Token) -> L::Target { return value; } //~ ERROR E-P003
+fn wrong_target(value: L::Token) -> R::Target { return value; } //~ ERROR E-P003
+fn wrong_both(value: R::Token) -> R::Target { return value; } //~ ERROR E-P003

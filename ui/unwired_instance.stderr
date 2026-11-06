@@ -1,0 +1,8 @@
+warning[W-P021]: `cells[1]` is built but nothing wires it; it simulates on its default inputs
+  --> unwired_instance.siox:6:5
+   |
+ 6 |     let cells: Cell[2]; //~ WARNING W-P021
+   |     ^
+   = note: `#[warn(unwired_instance)]` on by default
+   = help: wire it with `cells[1] = { .. }` or its ports, or size the array to the slots in use
+exit-status: 0

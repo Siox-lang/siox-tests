@@ -6,7 +6,7 @@ attr probe_tag: integer for let = 0;
 entity E {}
 #[precedence = 40] //~ ERROR E-P032
 impl CustomOperator<"combine", Bit, Bit> for Bit {
-    fn apply(self, rhs: Bit) -> Bit { return self; }
+    fn apply(rhs: Bit) -> Bit { return self; }
 }
 impl E {
     #[probe_tag = 7] //~ ERROR E-P032
