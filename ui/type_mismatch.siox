@@ -1,0 +1,4 @@
+module type_mismatch;
+fn value() -> integer {
+    return 1.5; //~ ERROR E-P003
+}

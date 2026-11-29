@@ -1,0 +1,8 @@
+error[E-P036]: `extern "intrinsic"` is reserved for `core::intrinsics`
+  --> intrinsic_abi.siox:2:8
+   |
+ 2 | extern "intrinsic" { //~ ERROR E-P036
+   |        ^
+   = help: call the built-ins through `std::math`, or declare a C function with `extern "C"`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

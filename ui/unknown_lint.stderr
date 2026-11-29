@@ -1,0 +1,7 @@
+warning[W-P017]: unknown lint: `not_a_lint`
+  --> unknown_lint.siox:2:9
+   |
+ 2 | #[allow(not_a_lint)] //~ WARNING W-P017
+   |         ^
+   = note: `#[warn(unknown_lints)]` on by default
+exit-status: 0

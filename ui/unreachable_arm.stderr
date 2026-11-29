@@ -1,0 +1,7 @@
+warning[W-P006]: unreachable match arm: `1` is already covered by the earlier arm `1`
+  --> unreachable_arm.siox:5:9
+   |
+ 5 |         1 => 2, //~ WARNING W-P006
+   |         ^
+   = note: `#[warn(unreachable_match_arm)]` on by default
+exit-status: 0

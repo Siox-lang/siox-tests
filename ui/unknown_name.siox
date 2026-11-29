@@ -1,0 +1,4 @@
+module unknown_name;
+fn value() -> integer {
+    return missing; //~ ERROR E-P001
+}

@@ -1,0 +1,9 @@
+// test
+module test_mode;
+#[test]
+entity T {}
+impl T {
+    process {
+        let n: integer = missing; //~ ERROR E-P001
+    }
+}

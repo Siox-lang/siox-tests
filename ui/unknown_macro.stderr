@@ -1,0 +1,8 @@
+error[E-P001]: cannot find macro `nothing!`
+  --> unknown_macro.siox:3:12
+   |
+ 3 |     return nothing!(1); //~ ERROR E-P001
+   |            ^
+   = help: declare it with `macro`, or import it with `use`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

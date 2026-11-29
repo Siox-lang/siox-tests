@@ -1,0 +1,8 @@
+error[E-P003]: cannot return real from a function declared to return integer
+  --> type_mismatch.siox:3:12
+   |
+ 3 |     return 1.5; //~ ERROR E-P003
+   |            ^
+   = help: return a integer, or convert the value explicitly
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

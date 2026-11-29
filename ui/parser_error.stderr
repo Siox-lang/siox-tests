@@ -1,0 +1,7 @@
+error: expected an item (use, type, const, fn, struct, view, enum, entity, impl, trait, attr, macro)
+  --> parser_error.siox:2:1
+   |
+ 2 | invalid; //~ ERROR
+   | ^
+parse failed: 1 error(s); later stages skipped
+exit-status: 1

@@ -1,0 +1,8 @@
+warning[W-P015]: attribute `keep` has no effect yet
+  --> unimplemented_attr.siox:5:10
+   |
+ 5 |     attr keep for value = true; //~ WARNING W-P015
+   |          ^
+   = note: `#[warn(unimplemented_attr)]` on by default
+   = help: it is reserved for preserving a signal through optimization; nothing reads it today
+exit-status: 0

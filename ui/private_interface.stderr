@@ -1,0 +1,9 @@
+error[E-P025]: public function exposes private type `Data`
+  --> private_interface.siox:3:21
+   |
+ 3 | pub fn expose(data: Data) -> integer { return 1; } //~ ERROR E-P025
+   |                     ^
+   = private type declared here (at 2:8)
+   = help: make the referenced type public, or keep this declaration private
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

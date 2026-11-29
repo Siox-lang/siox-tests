@@ -1,0 +1,5 @@
+module process_placement;
+struct S { n: integer }
+impl S {
+    process {} //~ ERROR E-P027
+}

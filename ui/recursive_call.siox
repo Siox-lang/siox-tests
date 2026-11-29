@@ -1,0 +1,4 @@
+module recursive_call;
+fn recurse(n: integer) -> integer { return recurse(n); } //~ ERROR E-P015
+entity E { source: integer in, data: integer out }
+impl E { data = recurse(source); }

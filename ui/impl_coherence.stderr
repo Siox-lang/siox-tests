@@ -1,0 +1,8 @@
+error[E-P026]: cannot define an inherent impl for non-owned type `integer`
+  --> impl_coherence.siox:2:1
+   |
+ 2 | impl integer { //~ ERROR E-P026
+   | ^
+   = help: define a nominal wrapper type, or implement a trait instead
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

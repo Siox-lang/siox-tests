@@ -1,0 +1,8 @@
+error[E-P008]: `integer` has no method `nonexistent`
+  --> invalid_method.siox:3:12
+   |
+ 3 |     return n.nonexistent(); //~ ERROR E-P008
+   |            ^
+   = help: it has: mul
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

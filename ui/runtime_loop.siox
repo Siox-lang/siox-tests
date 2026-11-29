@@ -1,0 +1,10 @@
+module runtime_loop;
+entity Cell { count: integer in, data: integer out }
+impl Cell {
+    process {
+        data = 0;
+        for i in 0..count { data = i; } //~ WARNING W-P019
+    }
+}
+entity E { count: integer in, data: integer out }
+impl E { let child: Cell = { .count = count, .data = data }; }

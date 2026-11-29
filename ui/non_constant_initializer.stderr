@@ -1,0 +1,7 @@
+error[E-P021]: the initializer for `stored` is not a constant
+  --> non_constant_initializer.siox:4:5
+   |
+ 4 |     let stored: integer = source; //~ ERROR E-P021
+   |     ^
+   = help: an initializer is the signal's power-on value and is folded at elaboration. To compute it from other signals, drive it instead: declare `stored` without a value, then assign it
+exit-status: 1

@@ -1,0 +1,8 @@
+warning[W-P011]: output port `E.data` is never driven
+  --> undriven_output.siox:2:12
+   |
+ 2 | entity E { data: integer out } //~ WARNING W-P011
+   |            ^
+   = note: `#[warn(undriven_output)]` on by default
+   = help: drive it inside the entity, or make it an `in`/`inout` port
+exit-status: 0

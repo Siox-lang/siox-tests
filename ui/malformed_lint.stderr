@@ -1,0 +1,8 @@
+error[E-P034]: malformed lint directive `#[allow]`
+  --> malformed_lint.siox:2:3
+   |
+ 2 | #[allow] //~ ERROR E-P034
+   |   ^
+   = help: name the lints it applies to: `#[allow(unused_signal)]`
+parse failed: 1 error(s); later stages skipped
+exit-status: 1

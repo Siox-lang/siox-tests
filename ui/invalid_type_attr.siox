@@ -1,0 +1,5 @@
+module invalid_type_attr;
+struct Q(Logic[7..0]);
+impl Q {
+    attr high: integer = 1; //~ ERROR E-P037
+}

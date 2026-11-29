@@ -1,0 +1,13 @@
+module unelaborated_instance;
+entity Cell { data: integer out }
+impl Cell { data = 1; }
+entity Chain<N: integer> { data: integer out }
+impl<N: integer> Chain<N> {
+    let stage: Cell[2]; //~ WARNING W-P021
+    for i in 0..1 {
+        if i < N { stage[i] = Cell {}; }
+    }
+    data = stage[1].data;
+}
+entity E { data: integer out }
+impl E { let child: Chain<N = 1> = { .data = data }; }

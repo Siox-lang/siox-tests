@@ -1,0 +1,3 @@
+module undriven_output;
+entity E { data: integer out } //~ WARNING W-P011
+impl E {}

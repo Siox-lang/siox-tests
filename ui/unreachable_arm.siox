@@ -1,0 +1,8 @@
+module unreachable_arm;
+fn value(n: integer) -> integer {
+    return match n {
+        1 => 1,
+        1 => 2, //~ WARNING W-P006
+        _ => 0
+    };
+}

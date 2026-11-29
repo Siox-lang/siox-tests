@@ -1,0 +1,8 @@
+warning[W-P012]: input port `source` of `Cell` is not connected; it holds its default value
+  --> unconnected_input.siox:6:5
+   |
+ 6 |     let child: Cell = { .data = data }; //~ WARNING W-P012
+   |     ^
+   = note: `#[warn(unconnected_input)]` on by default
+   = help: connect it with `.source = <signal>`, or leave it if the default is intended
+exit-status: 0

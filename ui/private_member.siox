@@ -1,0 +1,5 @@
+module private_member;
+struct Data { value: integer }
+fn value(data: Data) -> integer {
+    return data.value; //~ ERROR E-P024
+}
