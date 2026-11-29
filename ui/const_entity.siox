@@ -1,0 +1,6 @@
+module const_entity;
+entity Cell {}
+entity E {}
+impl E {
+    const child: Cell = {}; //~ ERROR E-P013
+}

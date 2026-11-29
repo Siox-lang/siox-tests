@@ -1,0 +1,8 @@
+error: `number` is not a fragment kind
+  --> macro_fragment.siox:2:19
+   |
+ 2 | macro invalid($x: number) { $x } //~ ERROR
+   |                   ^
+   = help: use expr, ident, type, path, stmt, item or tokens
+parse failed: 1 error(s); later stages skipped
+exit-status: 1

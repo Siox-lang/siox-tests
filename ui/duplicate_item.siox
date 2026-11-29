@@ -1,0 +1,3 @@
+module duplicate_item;
+const VALUE: integer = 1;
+const VALUE: integer = 2; //~ ERROR E-P002

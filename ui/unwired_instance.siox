@@ -1,0 +1,10 @@
+module unwired_instance;
+entity Cell { value: integer in, data: integer out }
+impl Cell { data = value; }
+entity Top { source: integer in, first: integer out, second: integer out }
+impl Top {
+    let cells: Cell[2]; //~ WARNING W-P021
+    cells[0] = Cell { .value = source };
+    first = cells[0].data;
+    second = cells[1].data;
+}

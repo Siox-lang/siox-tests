@@ -1,0 +1,7 @@
+error[E-P006]: attribute `flag` cannot be applied to this entity (allowed: let)
+  --> invalid_attr_target.siox:4:6
+   |
+ 4 | attr flag for E = true; //~ ERROR E-P006
+   |      ^
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

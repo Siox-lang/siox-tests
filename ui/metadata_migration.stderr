@@ -1,0 +1,20 @@
+error[E-P032]: `#[speed]` is metadata; `#[...]` is only for compiler directives
+  --> metadata_migration.siox:5:1
+   |
+ 5 | #[speed = ((7))] //~ ERROR E-P032
+   | ^
+   = help: after the entity, write `attr speed for E = 7;`
+error[E-P032]: `#[precedence]` is metadata; `#[...]` is only for compiler directives
+  --> metadata_migration.siox:7:1
+   |
+ 7 | #[precedence = 40] //~ ERROR E-P032
+   | ^
+   = help: inside the impl, write `attr precedence = 40;`
+error[E-P032]: `#[probe_tag]` is metadata; `#[...]` is only for compiler directives
+  --> metadata_migration.siox:12:5
+   |
+12 |     #[probe_tag = 7] //~ ERROR E-P032
+   |     ^
+   = help: write `attr probe_tag for probe = 7;`
+parse failed: 3 error(s); later stages skipped
+exit-status: 1

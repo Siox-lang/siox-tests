@@ -1,0 +1,9 @@
+module combinational_loop;
+entity Cell { source: Bit in, data: Bit out }
+impl Cell {
+    let value: Bit; //~ WARNING W-P010
+    value = value or source;
+    data = value;
+}
+entity E { source: Bit in, data: Bit out }
+impl E { let child: Cell = { .source = source, .data = data }; }

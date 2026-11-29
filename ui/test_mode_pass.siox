@@ -1,0 +1,7 @@
+// test
+module test_mode_pass;
+#[test]
+entity T {}
+impl T {
+    process { assert!(true); }
+}

@@ -1,0 +1,4 @@
+module impl_coherence;
+impl integer { //~ ERROR E-P026
+    fn value() -> integer { return self; }
+}

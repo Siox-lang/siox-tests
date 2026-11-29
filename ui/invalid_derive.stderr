@@ -1,0 +1,8 @@
+error[E-P040]: cannot derive `Display`: only `Eq` and `Ord` derive
+  --> invalid_derive.siox:2:10
+   |
+ 2 | #[derive(Display)] //~ ERROR E-P040
+   |          ^
+   = help: write the impl by hand
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

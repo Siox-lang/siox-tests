@@ -1,0 +1,8 @@
+warning[W-P016]: literal for `incomplete_struct::Data` leaves `right` at the default value
+  --> incomplete_struct.siox:4:12
+   |
+ 4 |     return Data { .left = 1 }; //~ WARNING W-P016
+   |            ^
+   = note: `#[warn(incomplete_struct_literal)]` on by default
+   = help: give every field a value, or copy the rest with `{ ..base, .x = v }`
+exit-status: 0

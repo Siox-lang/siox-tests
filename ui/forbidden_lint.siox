@@ -1,0 +1,4 @@
+module forbidden_lint;
+#[forbid(unused_param)]
+#[allow(unused_param)] //~ ERROR E-P033
+fn value<T>() -> integer { return 1; } //~ ERROR W-P004

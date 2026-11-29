@@ -1,0 +1,5 @@
+module missing_annotation;
+fn value() -> integer {
+    let n = 1; //~ ERROR E-P012
+    return n;
+}

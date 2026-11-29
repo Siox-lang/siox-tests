@@ -1,0 +1,6 @@
+module non_constant_initializer;
+entity E { source: integer in, data: integer out }
+impl E {
+    let stored: integer = source; //~ ERROR E-P021
+    data = stored;
+}

@@ -1,0 +1,8 @@
+warning[W-P002]: `E.child.data` is only assigned under a condition, so it holds its previous value otherwise (inferred latch)
+  --> possible_latch.siox:2:47
+   |
+ 2 | entity Cell { enable: Bit in, source: Bit in, data: Bit out } //~ WARNING W-P002
+   |                                               ^
+   = note: `#[warn(possible_latch)]` on by default
+   = help: give it an unconditional default assignment
+exit-status: 0

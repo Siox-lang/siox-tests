@@ -1,0 +1,8 @@
+error[E-P011]: no module `nonexistent` was loaded
+  --> unresolved_import.siox:2:5
+   |
+ 2 | use nonexistent::Item; //~ ERROR E-P011
+   |     ^
+   = help: a module path is read from the file it names, beside the entry file: `nonexistent.siox` was not found, or declares a different `module`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

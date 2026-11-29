@@ -1,0 +1,8 @@
+error[E-P019]: this statement has no effect
+  --> no_effect.siox:3:5
+   |
+ 3 |     1; //~ ERROR E-P019
+   |     ^
+   = help: a statement has an effect only if it assigns (`y = ...`) or calls something (`assert!(...)`, `s.send(v)`)
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

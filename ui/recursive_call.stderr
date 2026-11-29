@@ -1,0 +1,7 @@
+error[E-P015]: `recurse` recursed deeper than the inline limit, so it has no finite hardware form
+  --> recursive_call.siox:2:44
+   |
+ 2 | fn recurse(n: integer) -> integer { return recurse(n); } //~ ERROR E-P015
+   |                                            ^
+   = help: recursion must terminate at compile time — give it a constant-foldable argument, or rewrite it as a loop
+exit-status: 1

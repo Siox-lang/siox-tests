@@ -1,0 +1,7 @@
+error[E-P013]: `Cell` is an entity instance, not a constant — declare it with `let`
+  --> const_entity.siox:5:5
+   |
+ 5 |     const child: Cell = {}; //~ ERROR E-P013
+   |     ^
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

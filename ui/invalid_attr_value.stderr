@@ -1,0 +1,7 @@
+error[E-P007]: attribute `speed` expects an integer value
+  --> invalid_attr_value.siox:2:31
+   |
+ 2 | attr speed: integer for let = "fast"; //~ ERROR E-P007
+   |                               ^
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

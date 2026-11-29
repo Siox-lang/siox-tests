@@ -1,0 +1,8 @@
+error[E-P032]: `#[keep]` is metadata; `#[...]` is only for compiler directives
+  --> metadata_directive.siox:2:1
+   |
+ 2 | #[keep] //~ ERROR E-P032
+   | ^
+   = help: after the entity, write `attr keep for E = true;`
+parse failed: 1 error(s); later stages skipped
+exit-status: 1

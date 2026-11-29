@@ -1,0 +1,16 @@
+error[E-P033]: `allow(unused_param)` incompatible with previous `forbid`
+  --> forbidden_lint.siox:3:9
+   |
+ 3 | #[allow(unused_param)] //~ ERROR E-P033
+   |         ^
+   = `forbid` level set here (at 2:1)
+   = help: `forbid` cannot be lowered; remove this directive or the `forbid`
+error[W-P004]: unused type parameter: `T`
+  --> forbidden_lint.siox:4:10
+   |
+ 4 | fn value<T>() -> integer { return 1; } //~ ERROR W-P004
+   |          ^
+   = the lint level is defined here (at 2:1)
+   = help: remove it or use it in the signature or body
+semantic analysis failed: 2 error(s); later stages skipped
+exit-status: 1

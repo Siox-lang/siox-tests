@@ -1,0 +1,8 @@
+warning[W-P008]: comparing `std::logic::Logic` to an integer literal
+  --> suspicious_compare.siox:3:12
+   |
+ 3 |     return n == 1; //~ WARNING W-P008
+   |            ^
+   = note: `#[warn(suspicious_logic_compare)]` on by default
+   = help: compare against a variant, e.g. `== Idle`
+exit-status: 0

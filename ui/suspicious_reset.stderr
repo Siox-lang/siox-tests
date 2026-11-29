@@ -1,0 +1,8 @@
+warning[W-P009]: reset signal is edge-detected with `.rising`
+  --> suspicious_reset.siox:4:8
+   |
+ 4 |     if reset.rising() { data = '0'; } //~ WARNING W-P009
+   |        ^
+   = note: `#[warn(suspicious_reset)]` on by default
+   = help: test the reset level inside the design's clocked block instead
+exit-status: 0

@@ -1,0 +1,8 @@
+error[E-P039]: non-exhaustive match on `State`: missing `Run`; a `match` expression needs a value for every case
+  --> non_exhaustive_value.siox:4:12
+   |
+ 4 |     return match n { State::Idle => 1 }; //~ ERROR E-P039
+   |            ^
+   = help: add the missing arms, or a `_` wildcard
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

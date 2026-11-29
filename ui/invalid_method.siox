@@ -1,0 +1,4 @@
+module invalid_method;
+fn value(n: integer) -> integer {
+    return n.nonexistent(); //~ ERROR E-P008
+}

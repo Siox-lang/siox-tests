@@ -1,0 +1,8 @@
+warning[W-P018]: `10..20` and the earlier arm `0..10` share only `10`
+  --> overlapping_ranges.siox:5:9
+   |
+ 5 |         10..20 => 2, //~ WARNING W-P018
+   |         ^
+   = note: `#[warn(overlapping_range_endpoints)]` on by default
+   = help: ranges include both ends, so `10` matches the earlier arm; if that is intended, write `11..20`
+exit-status: 0

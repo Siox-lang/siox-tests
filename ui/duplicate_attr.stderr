@@ -1,0 +1,9 @@
+error[E-P030]: attribute `flag` is bound twice on `value`
+  --> duplicate_attr.siox:6:5
+   |
+ 6 |     attr flag for value = false; //~ ERROR E-P030
+   |     ^
+   = first bound here (at 5:5)
+   = help: a later binding does not override an earlier one; remove one of them
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

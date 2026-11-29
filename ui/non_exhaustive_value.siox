@@ -1,0 +1,5 @@
+module non_exhaustive_value;
+enum State { Idle, Run }
+fn value(n: State) -> integer {
+    return match n { State::Idle => 1 }; //~ ERROR E-P039
+}

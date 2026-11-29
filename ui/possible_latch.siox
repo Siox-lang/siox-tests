@@ -1,0 +1,7 @@
+module possible_latch;
+entity Cell { enable: Bit in, source: Bit in, data: Bit out } //~ WARNING W-P002
+impl Cell { if enable { data = source; } }
+entity E { enable: Bit in, source: Bit in, data: Bit out }
+impl E {
+    let child: Cell = { .enable = enable, .source = source, .data = data };
+}

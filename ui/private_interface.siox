@@ -1,0 +1,3 @@
+module private_interface;
+struct Data { value: integer }
+pub fn expose(data: Data) -> integer { return 1; } //~ ERROR E-P025

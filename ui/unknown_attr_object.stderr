@@ -1,0 +1,7 @@
+error[E-P029]: `attr speed for missing` names no entity in this module
+  --> unknown_attr_object.siox:3:16
+   |
+ 3 | attr speed for missing = 1; //~ ERROR E-P029
+   |                ^
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1

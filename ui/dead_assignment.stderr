@@ -1,0 +1,9 @@
+warning[W-P014]: `data` is assigned again here; the earlier assignment has no effect
+  --> dead_assignment.siox:6:9
+   |
+ 6 |         data = '1'; //~ WARNING W-P014
+   |         ^
+   = this assignment is overridden (at 5:9)
+   = note: `#[warn(dead_assignment)]` on by default
+   = help: remove the dead assignment, or make one of them conditional if you meant a default
+exit-status: 0

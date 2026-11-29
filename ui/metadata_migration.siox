@@ -1,0 +1,14 @@
+// json-fix
+module metadata_migration;
+attr speed: integer for entity = 1;
+attr probe_tag: integer for let = 0;
+#[speed = ((7))] //~ ERROR E-P032
+entity E {}
+#[precedence = 40] //~ ERROR E-P032
+impl BinaryOperator<"combine", Bit, Bit> for Bit {
+    fn apply(rhs: Bit) -> Bit { return self; }
+}
+impl E {
+    #[probe_tag = 7] //~ ERROR E-P032
+    let probe: Bit = '0';
+}

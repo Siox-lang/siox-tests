@@ -1,0 +1,4 @@
+module invalid_attr_target;
+attr flag: Bool for let = false;
+entity E {}
+attr flag for E = true; //~ ERROR E-P006

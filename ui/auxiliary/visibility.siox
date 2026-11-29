@@ -1,0 +1,3 @@
+module auxiliary::visibility;
+struct Hidden { pub value: integer }
+pub struct Visible { pub value: integer }
