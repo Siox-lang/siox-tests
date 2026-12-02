@@ -16,16 +16,16 @@ impl Pll {
 
 entity Top {
     clk: Bit in,
-    a: unsigned[8] out,
-    b: unsigned[8] out,
-    c: unsigned[8] out,
+    a: unsigned<8> out,
+    b: unsigned<8> out,
+    c: unsigned<8> out,
     d: Bit out,
 }
 impl Top {
     attr external_clock for p = true;
     attr speed for probe = 7;
 
-    let probe: unsigned[8];
+    let probe: unsigned<8>;
     let l: Bit;
     let p: Pll = { .clk = clk, .locked = l };
     let q: Pll = { .clk = clk, .locked = d };
@@ -42,9 +42,9 @@ attr speed for Top = 3;          // module level: names the entity
 entity AttrBindingTest {}
 impl AttrBindingTest {
     let clk: Bit;
-    let a: unsigned[8];
-    let b: unsigned[8];
-    let c: unsigned[8];
+    let a: unsigned<8>;
+    let b: unsigned<8>;
+    let c: unsigned<8>;
     let d: Bit;
     let t: Top = { .clk = clk, .a = a, .b = b, .c = c, .d = d };
 

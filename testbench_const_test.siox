@@ -15,22 +15,22 @@ const SHARED: integer = 100;
 entity TestbenchConstTest {}
 impl TestbenchConstTest {
     const COUNT: integer = 7;
-    const TABLE: unsigned[8][3] = [10, 20, 30];
+    const TABLE: unsigned<8>[3] = [10, 20, 30];
     const SPAN: range = 7..0;
     const HALF: real = 0.5;
     const LIMIT: integer = 3;
 
     // as a plain value, and as a local's initializer
-    let n: unsigned[8] = COUNT;
+    let n: unsigned<8> = COUNT;
     assert!(COUNT == 7, "a constant read directly");
     assert!(n == 7, "and as an initializer");
 
     // as a declared width
-    let sized: unsigned[COUNT] = 3;
+    let sized: unsigned<COUNT> = 3;
     assert!(sized'length == 7, "a constant as a width");
 
     // a range constant states a span, not a width
-    let spanned: unsigned[SPAN] = 1;
+    let spanned: unsigned<SPAN> = 1;
     assert!(spanned'length == 8, "a range constant is a span");
 
     // a lookup table

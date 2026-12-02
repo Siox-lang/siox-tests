@@ -1,6 +1,6 @@
 // Array literals where the destination is an aggregate.
 //
-// An array literal seeds a plain `let rom: unsigned[8][4] = [1, 2, 3, 4]`, and
+// An array literal seeds a plain `let rom: unsigned<8>[4] = [1, 2, 3, 4]`, and
 // two shapes next to it seeded nothing at all — silently, with no diagnostic
 // and every element left at zero:
 //
@@ -23,41 +23,41 @@ module array_literal_test;
 
 use std::bits::unsigned;
 
-struct Pair { pub a: unsigned[8], pub b: unsigned[8] }
-struct Holder { pub xs: unsigned[8][2], pub tag: unsigned[8] }
+struct Pair { pub a: unsigned<8>, pub b: unsigned<8> }
+struct Holder { pub xs: unsigned<8>[2], pub tag: unsigned<8> }
 
 // Array arguments bind canonical leaves with a scoped layout. Both signals
 // and literals cross the same value boundary; the callee's reads must not
 // copy the caller's AST or lose the index parameter.
-fn sum2(v: unsigned[8][2]) -> unsigned[8] { return v[0] + v[1]; }
-fn pick(v: unsigned[8][4], i: unsigned[8]) -> unsigned[8] { return v[i]; }
-fn firstA(ps: Pair[2]) -> unsigned[8] { return ps[0].a + ps[1].b; }
-impl Pair { pub fn plusSecond(v: unsigned[8][2]) -> unsigned[8] { return self.a + v[1]; } }
+fn sum2(v: unsigned<8>[2]) -> unsigned<8> { return v[0] + v[1]; }
+fn pick(v: unsigned<8>[4], i: unsigned<8>) -> unsigned<8> { return v[i]; }
+fn firstA(ps: Pair[2]) -> unsigned<8> { return ps[0].a + ps[1].b; }
+impl Pair { pub fn plusSecond(v: unsigned<8>[2]) -> unsigned<8> { return self.a + v[1]; } }
 
 entity Sink {
-    v: unsigned[8][2] in,
-    q: unsigned[8] out
+    v: unsigned<8>[2] in,
+    q: unsigned<8> out
 }
 impl Sink { q = v[0] * 10 + v[1]; }
 
 entity Arrays {
-    decl: unsigned[8] out,      // a plain array literal, which always worked
-    asg: unsigned[8] out,       // assigned rather than initialized
-    port: unsigned[8] out,      // an array literal on a composite port
-    field: unsigned[8] out,     // an array literal as a struct field
-    ofstruct: unsigned[8] out,  // an array of structs
-    ranged: unsigned[8] out,    // a non-zero-based array
-    argSig: unsigned[8] out,    // an array signal as an argument
-    argLit: unsigned[8] out,    // an array literal as an argument
-    argIdx: unsigned[8] out,    // a runtime index from a sibling parameter
-    argStruct: unsigned[8] out, // an array of structs as an argument
-    argMethod: unsigned[8] out  // the same, through a method
+    decl: unsigned<8> out,      // a plain array literal, which always worked
+    asg: unsigned<8> out,       // assigned rather than initialized
+    port: unsigned<8> out,      // an array literal on a composite port
+    field: unsigned<8> out,     // an array literal as a struct field
+    ofstruct: unsigned<8> out,  // an array of structs
+    ranged: unsigned<8> out,    // a non-zero-based array
+    argSig: unsigned<8> out,    // an array signal as an argument
+    argLit: unsigned<8> out,    // an array literal as an argument
+    argIdx: unsigned<8> out,    // a runtime index from a sibling parameter
+    argStruct: unsigned<8> out, // an array of structs as an argument
+    argMethod: unsigned<8> out  // the same, through a method
 }
 impl Arrays {
-    let d: unsigned[8][2] = [1, 2];
+    let d: unsigned<8>[2] = [1, 2];
     decl = d[0] * 10 + d[1];
 
-    let s: unsigned[8][2];
+    let s: unsigned<8>[2];
     s = [5, 6];
     asg = s[0] * 10 + s[1];
 
@@ -72,7 +72,7 @@ impl Arrays {
 
     // A declared range that does not start at zero: the elements are 4 and 5,
     // and the literal seeds those, not 0 and 1.
-    let r: unsigned[8][4..5] = [8, 9];
+    let r: unsigned<8>[4..5] = [8, 9];
     ranged = r[4] * 10 + r[5];
 
     // Across a function boundary, in the forms that reach it.
@@ -80,8 +80,8 @@ impl Arrays {
     argLit = sum2([10, 20]);     // 30
 
     // The index comes from another value parameter, beside the array binding.
-    let q: unsigned[8][4] = [1, 2, 3, 4];
-    let idx: unsigned[8] = 2;
+    let q: unsigned<8>[4] = [1, 2, 3, 4];
+    let idx: unsigned<8> = 2;
     argIdx = pick(q, idx);       // q[2]
 
     argStruct = firstA(ps);      // 4 + 7
@@ -92,10 +92,10 @@ impl Arrays {
 #[test]
 entity ArrayLiteralTest {}
 impl ArrayLiteralTest {
-    let decl: unsigned[8]; let asg: unsigned[8]; let port: unsigned[8];
-    let field: unsigned[8]; let ofstruct: unsigned[8]; let ranged: unsigned[8];
-    let argSig: unsigned[8]; let argLit: unsigned[8]; let argIdx: unsigned[8];
-    let argStruct: unsigned[8]; let argMethod: unsigned[8];
+    let decl: unsigned<8>; let asg: unsigned<8>; let port: unsigned<8>;
+    let field: unsigned<8>; let ofstruct: unsigned<8>; let ranged: unsigned<8>;
+    let argSig: unsigned<8>; let argLit: unsigned<8>; let argIdx: unsigned<8>;
+    let argStruct: unsigned<8>; let argMethod: unsigned<8>;
     let a: Arrays = {
         .decl = decl, .asg = asg, .port = port,
         .field = field, .ofstruct = ofstruct, .ranged = ranged,

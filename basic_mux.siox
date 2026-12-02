@@ -3,16 +3,16 @@ use std::bits::unsigned;
 
 // A combinational select has no clock, state or implicit storage.
 pub entity Mux<W: integer> {
-    select: Bit in, a: unsigned[W] in, b: unsigned[W] in, y: unsigned[W] out
+    select: Bit in, a: unsigned<W> in, b: unsigned<W> in, y: unsigned<W> out
 }
 impl<W: integer> Mux<W> { y = if select { a } else { b }; }
 
 #[test] entity BasicMuxTest {}
 impl BasicMuxTest {
     let select: Bit = '0';
-    let a: unsigned[8] = 0xA5;
-    let b: unsigned[8] = 0x3C;
-    let y: unsigned[8];
+    let a: unsigned<8> = 0xA5;
+    let b: unsigned<8> = 0x3C;
+    let y: unsigned<8>;
     let dut: Mux<W = 8> = { .select = select, .a = a, .b = b, .y = y };
     assert!(y == 0x3C, "select=0 chooses b");
     await 1ns;

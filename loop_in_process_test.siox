@@ -17,32 +17,32 @@ use std::logic::Bit;
 
 entity Regs {
     clk: Bit in,
-    step: unsigned[8] in,
+    step: unsigned<8> in,
     // Same register written three times in one edge: the last write wins.
-    lastWins: unsigned[8] out,
-    lastControl: unsigned[8] out,
+    lastWins: unsigned<8> out,
+    lastControl: unsigned<8> out,
     // A different element per iteration.
-    bank0: unsigned[8] out,
-    bank2: unsigned[8] out,
-    bankControl: unsigned[8] out,
+    bank0: unsigned<8> out,
+    bank2: unsigned<8> out,
+    bankControl: unsigned<8> out,
     // The loop index reaching the value, not just the target.
-    weighted: unsigned[8] out
+    weighted: unsigned<8> out
 }
 impl Regs {
-    let v: unsigned[8] = 99;
+    let v: unsigned<8> = 99;
     if clk.rising() { for i in 0..2 { v = i; } }
     lastWins = v;
 
-    let vc: unsigned[8] = 99;
+    let vc: unsigned<8> = 99;
     if clk.rising() { vc = 0; vc = 1; vc = 2; }
     lastControl = vc;
 
-    let bank: unsigned[8][3];
+    let bank: unsigned<8>[3];
     if clk.rising() { for i in 0..2 { bank[i] = bank[i] + step; } }
     bank0 = bank[0];
     bank2 = bank[2];
 
-    let bankc: unsigned[8][3];
+    let bankc: unsigned<8>[3];
     if clk.rising() {
         bankc[0] = bankc[0] + step;
         bankc[1] = bankc[1] + step;
@@ -51,7 +51,7 @@ impl Regs {
     bankControl = bankc[2];
 
     // The index has to survive substitution into the driven expression.
-    let acc: unsigned[8] = 0;
+    let acc: unsigned<8> = 0;
     if clk.rising() { for i in 1..3 { acc = acc + i; } }
     weighted = acc;
 }
@@ -60,7 +60,7 @@ impl Regs {
 entity LoopInProcessTest {}
 impl LoopInProcessTest {
     let clk: Bit = '0';
-    let step: unsigned[8] = 4;
+    let step: unsigned<8> = 4;
     let r: Regs = { .clk = clk, .step = step };
     await 1ns;
 

@@ -1,7 +1,7 @@
 module examples::nested_array_local_test;
 
 struct WidePair {
-    pub value: unsigned[128],
+    pub value: unsigned<128>,
     pub character: Char
 }
 
@@ -9,11 +9,11 @@ struct WidePair {
 entity NestedArrayLocalTest {}
 
 impl NestedArrayLocalTest {
-    let matrix: unsigned[128][2][2] = [
+    let matrix: unsigned<128>[2][2] = [
         [1, 2],
         [3, 340282366920938463463374607431768211455]
     ];
-    let copied_matrix: unsigned[128][2][2] = matrix;
+    let copied_matrix: unsigned<128>[2][2] = matrix;
     let pairs: WidePair[2] = [
         { .value = 5, .character = 'λ' },
         {

@@ -6,16 +6,16 @@ use std::text::unicode;
 // nothing to close. A hardware initializer is read by the COMPILER
 // (include_bytes! style), so its contents bake into the design. A #[test]
 // local is opened by the generated executable when the test runs instead.
-entity Rom { addr: unsigned[2] in, data: unsigned[8] out }
+entity Rom { addr: unsigned<2> in, data: unsigned<8> out }
 impl Rom {
-    let mem: unsigned[8][4] = read<unsigned[8]>("rom.bin");
+    let mem: unsigned<8>[4] = read<unsigned<8>>("rom.bin");
     data = mem[0];
 }
 
 #[test]
 entity FsTest {}
 impl FsTest {
-    let addr: unsigned[2] = 0; let data: unsigned[8];
+    let addr: unsigned<2> = 0; let data: unsigned<8>;
     let d: Rom = { .addr = addr, .data = data };
 
     // Runtime read in the native test executable.

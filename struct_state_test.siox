@@ -6,13 +6,13 @@ module struct_state_test;
 
 use std::bits::unsigned;
 
-struct Pair { pub a: unsigned[8], pub b: unsigned[8] }
-struct Acc { pub total: unsigned[8], pub count: unsigned[8] }
+struct Pair { pub a: unsigned<8>, pub b: unsigned<8> }
+struct Acc { pub total: unsigned<8>, pub count: unsigned<8> }
 
 entity Swapper {
     clk: Bit in,
-    x: unsigned[8] out,
-    y: unsigned[8] out
+    x: unsigned<8> out,
+    y: unsigned<8> out
 }
 impl Swapper {
     let p: Pair = { .a = 1, .b = 2 };
@@ -27,10 +27,10 @@ impl Swapper {
 entity Accumulate {
     clk: Bit in,
     rst: Bit in,
-    d: unsigned[8] in,
-    sum: unsigned[8] out,
-    n: unsigned[8] out,
-    mean: unsigned[8] out
+    d: unsigned<8> in,
+    sum: unsigned<8> out,
+    n: unsigned<8> out,
+    mean: unsigned<8> out
 }
 impl Accumulate {
     let a: Acc = { .total = 0, .count = 0 };
@@ -48,7 +48,7 @@ entity StructStateTest {}
 impl StructStateTest {
     let clk: Bit = '0';
     let rst: Bit = '1';
-    let d: unsigned[8] = 0;
+    let d: unsigned<8> = 0;
     let sw: Swapper = { .clk = clk };
     let ac: Accumulate = { .clk = clk, .rst = rst, .d = d };
     await 1ns;

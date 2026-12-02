@@ -27,15 +27,15 @@ use std::logic::Logic;
 use std::bits::unsigned;
 
 entity Ops {
-    sel: unsigned[4] in,
-    y: unsigned[8] out
+    sel: unsigned<4> in,
+    y: unsigned<8> out
 }
 
 impl Ops {
-    let mv: unsigned[8] = "0000X100";   // element 3 unknown
-    let hl: unsigned[8] = "0000H100";   // element 3 a weak 1
-    let uv: unsigned[8] = "0000U100";   // element 3 never driven
-    let b: unsigned[8] = "00000101";
+    let mv: unsigned<8> = "0000X100";   // element 3 unknown
+    let hl: unsigned<8> = "0000H100";   // element 3 a weak 1
+    let uv: unsigned<8> = "0000U100";   // element 3 never driven
+    let b: unsigned<8> = "00000101";
 
     y = match sel {
         0 => not mv,
@@ -60,8 +60,8 @@ impl Ops {
 entity XzVectorOpsTest {}
 
 impl XzVectorOpsTest {
-    let sel: unsigned[4] = 0;
-    let y: unsigned[8];
+    let sel: unsigned<4> = 0;
+    let y: unsigned<8>;
     let d: Ops = { .sel = sel, .y = y };
 
     // `not "0000X100"` -> 1111X011: inverted per element, unknown only where

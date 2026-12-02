@@ -16,9 +16,9 @@ module await_forms_test;
 use std::bits::unsigned;
 use std::logic::Bit;
 
-entity Counter { clk: Bit in, count: unsigned[8] out }
+entity Counter { clk: Bit in, count: unsigned<8> out }
 impl Counter {
-    let c: unsigned[8] = 0;
+    let c: unsigned<8> = 0;
     if clk.rising() { c = c + 1; }
     count = c;
 }
@@ -28,8 +28,8 @@ entity AwaitFormsTest {}
 impl AwaitFormsTest {
     let fast: Bit = '0';
     let slow: Bit = '0';
-    let fc: unsigned[8];
-    let sc: unsigned[8];
+    let fc: unsigned<8>;
+    let sc: unsigned<8>;
     let a: Counter = { .clk = fast, .count = fc };
     let b: Counter = { .clk = slow, .count = sc };
 
@@ -80,8 +80,8 @@ entity AwaitTwoClocksTest {}
 impl AwaitTwoClocksTest {
     let fast: Bit = '0';
     let slow: Bit = '0';
-    let fc: unsigned[8];
-    let sc: unsigned[8];
+    let fc: unsigned<8>;
+    let sc: unsigned<8>;
     let a: Counter = { .clk = fast, .count = fc };
     let b: Counter = { .clk = slow, .count = sc };
 

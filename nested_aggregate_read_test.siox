@@ -21,19 +21,19 @@ module nested_aggregate_read_test;
 
 use std::bits::unsigned;
 
-struct Inner { pub lo: unsigned[8], pub hi: unsigned[8] }
-struct Outer { pub tag: unsigned[8], pub inner: Inner }
+struct Inner { pub lo: unsigned<8>, pub hi: unsigned<8> }
+struct Outer { pub tag: unsigned<8>, pub inner: Inner }
 
 entity E {
     seed: Outer in,
     // a struct field read whole
-    copy_lo: unsigned[8] out,
-    copy_hi: unsigned[8] out,
+    copy_lo: unsigned<8> out,
+    copy_hi: unsigned<8> out,
     // an array element read whole, then copied element to element
-    first_lo: unsigned[8] out,
-    second_lo: unsigned[8] out,
+    first_lo: unsigned<8> out,
+    second_lo: unsigned<8> out,
     // the leaf spellings that always worked
-    leaf_tag: unsigned[8] out
+    leaf_tag: unsigned<8> out
 }
 
 impl E {
@@ -59,11 +59,11 @@ entity NestedAggregateReadTest {}
 
 impl NestedAggregateReadTest {
     let seed: Outer = Outer { .tag = 1, .inner = Inner { .lo = 7, .hi = 8 } };
-    let copy_lo: unsigned[8];
-    let copy_hi: unsigned[8];
-    let first_lo: unsigned[8];
-    let second_lo: unsigned[8];
-    let leaf_tag: unsigned[8];
+    let copy_lo: unsigned<8>;
+    let copy_hi: unsigned<8>;
+    let first_lo: unsigned<8>;
+    let second_lo: unsigned<8>;
+    let leaf_tag: unsigned<8>;
 
     let d: E = {
         .seed = seed,

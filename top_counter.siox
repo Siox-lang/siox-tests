@@ -10,11 +10,11 @@ use std::bits::unsigned;
 entity Counter8 {
     clk: Bit in,
     rst: Logic in,
-    count: unsigned[8] out
+    count: unsigned<8> out
 }
 
 impl Counter8 {
-    let value: unsigned[8] = 0;
+    let value: unsigned<8> = 0;
 
     update: process {
         if clk.rising() {

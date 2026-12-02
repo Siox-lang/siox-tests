@@ -5,19 +5,19 @@ module concat_test;
 use std::bits::unsigned;
 
 entity Split {
-    src: unsigned[12] in,
-    hi: unsigned[8] out,
-    lo: unsigned[4] out
+    src: unsigned<12> in,
+    hi: unsigned<8> out,
+    lo: unsigned<4> out
 }
 impl Split {
     { hi, lo } = src;
 }
 
 entity Join {
-    a: unsigned[8] in,
-    b: unsigned[4] in,
+    a: unsigned<8> in,
+    b: unsigned<4> in,
     c: Bit in,
-    wide: unsigned[13] out
+    wide: unsigned<13> out
 }
 impl Join {
     wide = { a, b, c };
@@ -38,18 +38,18 @@ impl ConcatTest {
 
     // The same two forms evaluated in the testbench must agree with the
     // hardware that computed them.
-    let a: unsigned[8] = 0xA5;
-    let b: unsigned[4] = 0xC;
+    let a: unsigned<8> = 0xA5;
+    let b: unsigned<4> = 0xC;
     let c: Bit = '1';
-    let wide: unsigned[13] = { a, b, c };
+    let wide: unsigned<13> = { a, b, c };
     assert!(wide == join.wide, "concat parity with hardware");
 
-    let hi: unsigned[8] = 0;
-    let lo: unsigned[4] = 0;
+    let hi: unsigned<8> = 0;
+    let lo: unsigned<4> = 0;
     { hi, lo } = 0xA5C;
     assert!(hi == split.hi and lo == split.lo, "concat target parity");
 
     // Uneven and repeated parts.
-    let doubled: unsigned[16] = { a, a };
+    let doubled: unsigned<16> = { a, a };
     assert!(doubled == 42405, "a part may appear twice");
 }

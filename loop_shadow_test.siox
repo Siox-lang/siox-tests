@@ -16,8 +16,8 @@ entity LoopShadowTest {}
 impl LoopShadowTest {
     let item: real = 3.5;
     let bits: Bit[2] = "10";
-    let visits: unsigned[4] = 0;
-    let ones: unsigned[4] = 0;
+    let visits: unsigned<4> = 0;
+    let ones: unsigned<4> = 0;
     let signed_value: integer = -8;
     let connected_value: integer<-10..10>;
     let source: SignedSource = { .value = connected_value };

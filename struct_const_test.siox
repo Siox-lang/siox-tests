@@ -9,7 +9,7 @@
 //   * the testbench: "references `K.a`, which siox build cannot translate yet".
 //
 // Nothing folded the declaration, so the constant never entered either engine's
-// table. A scalar `const N: unsigned[8] = 5` folded and worked in both.
+// table. A scalar `const N: unsigned<8> = 5` folded and worked in both.
 //
 // A struct constant is one folded value per field, keyed by the dotted path a
 // read spells, in both engines. Read whole it is those fields together, which
@@ -27,17 +27,17 @@ module struct_const_test;
 
 use std::bits::unsigned;
 
-struct Pair { pub a: unsigned[8], pub b: unsigned[8] }
-struct Limits { pub lo: unsigned[8], pub hi: unsigned[8] }
+struct Pair { pub a: unsigned<8>, pub b: unsigned<8> }
+struct Limits { pub lo: unsigned<8>, pub hi: unsigned<8> }
 
 entity Consts {
-    fa: unsigned[8] out, fb: unsigned[8] out,   // field reads
-    sum: unsigned[8] out,                       // fields in arithmetic
-    wa: unsigned[8] out, wb: unsigned[8] out,   // assigned whole, then read
-    ia: unsigned[8] out, ib: unsigned[8] out,   // used as a `let` initializer
-    pa: unsigned[8] out, pb: unsigned[8] out,   // positional constant
-    cat: unsigned[8] out,                       // the control: still a concat
-    span: unsigned[8] out                       // a second constant, in a guard
+    fa: unsigned<8> out, fb: unsigned<8> out,   // field reads
+    sum: unsigned<8> out,                       // fields in arithmetic
+    wa: unsigned<8> out, wb: unsigned<8> out,   // assigned whole, then read
+    ia: unsigned<8> out, ib: unsigned<8> out,   // used as a `let` initializer
+    pa: unsigned<8> out, pb: unsigned<8> out,   // positional constant
+    cat: unsigned<8> out,                       // the control: still a concat
+    span: unsigned<8> out                       // a second constant, in a guard
 }
 impl Consts {
     const K: Pair = { .a = 4, .b = 5 };
@@ -59,8 +59,8 @@ impl Consts {
 
     // The control: the same brace syntax against a packed vector is still a
     // bit concatenation, because the assigned type decides.
-    let hi: unsigned[4] = 10;   // 1010
-    let lo: unsigned[4] = 3;    // 0011
+    let hi: unsigned<4> = 10;   // 1010
+    let lo: unsigned<4> = 3;    // 0011
     cat = { hi, lo };           // 10100011
 
     // A constant's fields in a condition, which is the point of having one.
@@ -75,11 +75,11 @@ impl StructConstTest {
     // folds its own constant tables, so it needs its own case.
     const U: Pair = { 21, 22 };
 
-    let fa: unsigned[8]; let fb: unsigned[8]; let sum: unsigned[8];
-    let wa: unsigned[8]; let wb: unsigned[8];
-    let ia: unsigned[8]; let ib: unsigned[8];
-    let pa: unsigned[8]; let pb: unsigned[8]; let cat: unsigned[8];
-    let span: unsigned[8];
+    let fa: unsigned<8>; let fb: unsigned<8>; let sum: unsigned<8>;
+    let wa: unsigned<8>; let wb: unsigned<8>;
+    let ia: unsigned<8>; let ib: unsigned<8>;
+    let pa: unsigned<8>; let pb: unsigned<8>; let cat: unsigned<8>;
+    let span: unsigned<8>;
     let c: Consts = {
         .fa = fa, .fb = fb, .sum = sum, .wa = wa, .wb = wb,
         .ia = ia, .ib = ib, .pa = pa, .pb = pb, .cat = cat, .span = span,
@@ -101,16 +101,16 @@ impl StructConstTest {
     assert!(span == 7, "9 - 2, with the comparison on constant fields");
 
     // The testbench engine folds its own constants, and refused this outright.
-    let x: unsigned[8];
-    let y: unsigned[8];
+    let x: unsigned<8>;
+    let y: unsigned<8>;
     x = T.a;
     y = T.a + T.b;
     await 1ns;
     assert!(x == 11, "the testbench reads a struct constant's field");
     assert!(y == 23, "and uses it in arithmetic");
 
-    let u1: unsigned[8];
-    let u2: unsigned[8];
+    let u1: unsigned<8>;
+    let u2: unsigned<8>;
     u1 = U.a;
     u2 = U.b;
     await 1ns;

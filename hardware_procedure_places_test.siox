@@ -5,70 +5,70 @@ use std::logic::{Bit, Logic};
 use std::ops::IndexAssign;
 
 struct Record {
-    pub value: unsigned[128],
-    pub samples: unsigned[128][3..2],
+    pub value: unsigned<128>,
+    pub samples: unsigned<128>[3..2],
     pub tag: Char
 }
 impl Record {
-    pub fn set(value: unsigned[128]) {
+    pub fn set(value: unsigned<128>) {
         self.value = value;
         self.samples = [value, value + 1];
         self.tag = 'λ';
     }
     pub fn increment() { self.value = self.value + 1; }
 }
-fn forward(record: Record, value: unsigned[128]) { record.set(value); }
-fn select_once(record: Record, selector: integer, value: unsigned[128]) {
+fn forward(record: Record, value: unsigned<128>) { record.set(value); }
+fn select_once(record: Record, selector: integer, value: unsigned<128>) {
     selector = 1;
     forward(record, value);
 }
-fn put_array(target: unsigned[128][2], value: unsigned[128][2]) { target = value; }
-fn put_nibble(target: unsigned[4], value: unsigned[4]) { target = value; }
+fn put_array(target: unsigned<128>[2], value: unsigned<128>[2]) { target = value; }
+fn put_nibble(target: unsigned<4>, value: unsigned<4>) { target = value; }
 fn put_bit(target: Logic) { target = '1'; }
 fn put_logic(target: Logic[4], value: Logic[4]) { target = value; }
-fn put_packed_meta(target: unsigned[4], value: unsigned[4]) { target = value; }
-fn forward_meta(target: unsigned[4], value: unsigned[4]) { put_packed_meta(target, value); }
-fn shadow(record: Record, value: unsigned[128]) {
+fn put_packed_meta(target: unsigned<4>, value: unsigned<4>) { target = value; }
+fn forward_meta(target: unsigned<4>, value: unsigned<4>) { put_packed_meta(target, value); }
+fn shadow(record: Record, value: unsigned<128>) {
     if value != 0 {
-        let value: unsigned[128] = 9;
+        let value: unsigned<128> = 9;
         record.value = value;
     } else { record.value = 0; }
 }
 fn identity(record: Record) -> Record { return record; }
 fn local_twice(record: Record) { record.increment(); record.increment(); }
 impl IndexAssign<integer, unsigned> for Record {
-    fn index_assign(index: integer, value: unsigned[128]) {
+    fn index_assign(index: integer, value: unsigned<128>) {
         if index == 0 { self.value = value; } else { self.samples[3] = value; }
     }
 }
-fn custom_index(record: Record, value: unsigned[128]) { record[0] = value; }
-fn repeated(record: Record, last: integer, value: unsigned[128]) {
+fn custom_index(record: Record, value: unsigned<128>) { record[0] = value; }
+fn repeated(record: Record, last: integer, value: unsigned<128>) {
     for i in 0..last { record.value = value + i; }
 }
 
 entity ProcedurePlaces {
     clk: Bit in,
-    k: unsigned[128] in,
+    k: unsigned<128> in,
     index: integer in,
-    selected: unsigned[128] out,
-    untouched: unsigned[128] out,
-    sample: unsigned[128] out,
+    selected: unsigned<128> out,
+    untouched: unsigned<128> out,
+    sample: unsigned<128> out,
     tag: Char out,
-    local_result: unsigned[128] out,
-    shadow_result: unsigned[128] out,
-    array_result: unsigned[128] out,
-    packed_result: unsigned[8] out,
-    dynamic_bit: unsigned[8] out,
+    local_result: unsigned<128> out,
+    shadow_result: unsigned<128> out,
+    array_result: unsigned<128> out,
+    packed_result: unsigned<8> out,
+    dynamic_bit: unsigned<8> out,
     meta_result: Logic[4] out,
-    packed_meta: unsigned[4] out,
-    local_capture: unsigned[128] out,
+    packed_meta: unsigned<4> out,
+    local_capture: unsigned<128> out,
     selector_result: integer out,
-    pure_nested: unsigned[128] out,
+    pure_nested: unsigned<128> out,
     local_tag: Char out,
-    custom_result: unsigned[128] out,
-    custom_sample: unsigned[128] out,
-    loop_result: unsigned[128] out,
-    signal_twice: unsigned[128] out
+    custom_result: unsigned<128> out,
+    custom_sample: unsigned<128> out,
+    loop_result: unsigned<128> out,
+    signal_twice: unsigned<128> out
 }
 impl ProcedurePlaces {
     let rows: Record[-1..0] = [
@@ -100,19 +100,19 @@ impl ProcedurePlaces {
         local_result = 0; shadow_result = 0; local_capture = 0; pure_nested = 0;
         local_tag = 'α';
     }
-    let matrix: unsigned[128][9..8][-1..0] = [[0, 0], [0, 0]];
+    let matrix: unsigned<128>[9..8][-1..0] = [[0, 0], [0, 0]];
     if clk.rising() { put_array(matrix[index], [k + 7, k + 8]); }
     array_result = matrix[-1][8];
-    let packed: unsigned[8] = 0;
+    let packed: unsigned<8> = 0;
     if clk.rising() { put_nibble(packed[7..4], 10); put_nibble(packed[0..3], 12); }
     packed_result = packed;
-    let dynamic: unsigned[8] = 0;
+    let dynamic: unsigned<8> = 0;
     if clk.rising() { put_bit(dynamic[integer(index) + 4]); }
     dynamic_bit = dynamic;
     let meta: Logic[4];
     put_logic(meta, "1XZ0");
     meta_result = meta;
-    let meta_packed: unsigned[4];
+    let meta_packed: unsigned<4>;
     forward_meta(meta_packed, "1XZ0");
     packed_meta = meta_packed;
     let signal: Record = { .value = 0, .samples = [0, 0], .tag = 'α' };
@@ -131,7 +131,7 @@ impl ProcedurePlaces {
 entity HardwareProcedurePlacesTest {}
 impl HardwareProcedurePlacesTest {
     let clk: Bit = '0';
-    let k: unsigned[128] = 170141183460469231731687303715884105728;
+    let k: unsigned<128> = 170141183460469231731687303715884105728;
     let index: integer = -1;
     let dut: ProcedurePlaces = { .clk = clk, .k = k, .index = index };
     process {

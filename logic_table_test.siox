@@ -44,7 +44,7 @@ impl LogicTableTest {
     // `not` on a *vector* is every bit inverted, not a bitwise complement of
     // a wider word — and it has to stay that way inside a conversion, where
     // a second lowering path used to build the raw form and read 0.
-    let v: unsigned[8] = 200;
+    let v: unsigned<8> = 200;
     assert!((not v) == 55, "not over a vector inverts its bits");
-    assert!(unsigned[8](not v) == 55, "and keeps that meaning in a conversion");
+    assert!(unsigned<8>(not v) == 55, "and keeps that meaning in a conversion");
 }

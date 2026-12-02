@@ -21,46 +21,46 @@ module named_struct_literal_test;
 use std::bits::unsigned;
 
 
-struct Pair { pub a: unsigned[8], pub b: unsigned[8] }
-struct Nest { pub inner: Pair, pub tag: unsigned[8] }
+struct Pair { pub a: unsigned<8>, pub b: unsigned<8> }
+struct Nest { pub inner: Pair, pub tag: unsigned<8> }
 
 // A struct-typed `let` may also be initialized from a call. An initializer is a
 // power-on value folded at elaboration, and the scalar path folds one
-// (`let a: unsigned[8] = double(6)` is 12). The struct path folded nothing: the
+// (`let a: unsigned<8> = double(6)` is 12). The struct path folded nothing: the
 // block that does the folding is reached through the local's own signal, and a
 // struct has signals only under `name.field`. So every field powered on at zero
 // and nothing was said, while the same call as a separate assignment was right.
-fn make(v: unsigned[8]) -> Pair { return Pair { .a = v, .b = v + 1 }; }
+fn make(v: unsigned<8>) -> Pair { return Pair { .a = v, .b = v + 1 }; }
 // A positional literal in the two other positions that know their destination's
 // type: a parameter, and a declared return.
-fn take(p: Pair) -> unsigned[8] { return p.a * 10 + p.b; }
+fn take(p: Pair) -> unsigned<8> { return p.a * 10 + p.b; }
 fn give() -> Pair { return { 3, 4 }; }
 impl Pair {
-    pub static fn twice(v: unsigned[8]) -> Pair { return Pair { .a = v * 2, .b = v * 2 + 1 }; }
+    pub static fn twice(v: unsigned<8>) -> Pair { return Pair { .a = v * 2, .b = v * 2 + 1 }; }
 }
 
-entity Counter<W: integer> { d: unsigned[8] in, q: unsigned[8] out }
+entity Counter<W: integer> { d: unsigned<8> in, q: unsigned<8> out }
 impl<W: integer> Counter<W> { q = d + W; }
 
-entity Plain { d: unsigned[8] in, q: unsigned[8] out }
+entity Plain { d: unsigned<8> in, q: unsigned<8> out }
 impl Plain { q = d + 1; }
 
 entity Structs {
-    na: unsigned[8] out, nb: unsigned[8] out,   // named literal
-    ba: unsigned[8] out, bb: unsigned[8] out,   // brace-only literal, the control
-    sa: unsigned[8] out,                        // named literal with a spread
-    ia: unsigned[8] out, it: unsigned[8] out,   // a nested named literal
-    fa: unsigned[8] out, fb: unsigned[8] out,   // free-function call initializer
-    aa: unsigned[8] out, ab: unsigned[8] out,   // associated-function initializer
-    ea: unsigned[8] out, eb: unsigned[8] out,   // the same call, assigned instead
-    da: unsigned[8] out,                        // a default construction
-    qa: unsigned[8] out, qb: unsigned[8] out,   // positional initializer
-    ra: unsigned[8] out, rb: unsigned[8] out,   // positional assignment
-    cat: unsigned[8] out,                       // the control: still a concat
-    parm: unsigned[8] out,                      // positional as a call argument
-    retn: unsigned[8] out,                      // positional returned from a fn
-    conn: unsigned[8] out,                      // positional on a port connection
-    deep: unsigned[8] out                       // positional nested in a literal
+    na: unsigned<8> out, nb: unsigned<8> out,   // named literal
+    ba: unsigned<8> out, bb: unsigned<8> out,   // brace-only literal, the control
+    sa: unsigned<8> out,                        // named literal with a spread
+    ia: unsigned<8> out, it: unsigned<8> out,   // a nested named literal
+    fa: unsigned<8> out, fb: unsigned<8> out,   // free-function call initializer
+    aa: unsigned<8> out, ab: unsigned<8> out,   // associated-function initializer
+    ea: unsigned<8> out, eb: unsigned<8> out,   // the same call, assigned instead
+    da: unsigned<8> out,                        // a default construction
+    qa: unsigned<8> out, qb: unsigned<8> out,   // positional initializer
+    ra: unsigned<8> out, rb: unsigned<8> out,   // positional assignment
+    cat: unsigned<8> out,                       // the control: still a concat
+    parm: unsigned<8> out,                      // positional as a call argument
+    retn: unsigned<8> out,                      // positional returned from a fn
+    conn: unsigned<8> out,                      // positional on a port connection
+    deep: unsigned<8> out                       // positional nested in a literal
 }
 impl Structs {
     let named: Pair = Pair { .a = 6, .b = 7 };
@@ -107,8 +107,8 @@ impl Structs {
 
     // The control: the identical braces against a packed vector stay a bit
     // concatenation, because the assigned type is what decides.
-    let hi: unsigned[4] = 10;   // 1010
-    let lo: unsigned[4] = 3;    // 0011
+    let hi: unsigned<4> = 10;   // 1010
+    let lo: unsigned<4> = 3;    // 0011
     cat = { hi, lo };           // 10100011
 
     // A parameter's declared type, a declared return type, a port's declared
@@ -132,7 +132,7 @@ impl Structs {
 // against.
 entity Feed {
     p: Pair in,
-    q: unsigned[8] out
+    q: unsigned<8> out
 }
 impl Feed {
     q = p.a * 10 + p.b;
@@ -140,9 +140,9 @@ impl Feed {
 
 // The control: entity instantiation, which is what the named-construction
 // classification is actually for.
-entity Instances { g: unsigned[8] out, p: unsigned[8] out, c: unsigned[8] out }
+entity Instances { g: unsigned<8> out, p: unsigned<8> out, c: unsigned<8> out }
 impl Instances {
-    let d: unsigned[8] = 10;
+    let d: unsigned<8> = 10;
     let gen: Counter<W = 5> = Counter<W = 5> { .d = d, .q = g };
     let named: Plain = Plain { .d = d, .q = p };
     let brace: Plain = { .d = d, .q = c };
@@ -151,17 +151,17 @@ impl Instances {
 #[test]
 entity NamedStructLiteralTest {}
 impl NamedStructLiteralTest {
-    let na: unsigned[8]; let nb: unsigned[8];
-    let ba: unsigned[8]; let bb: unsigned[8];
-    let sa: unsigned[8];
-    let ia: unsigned[8]; let it: unsigned[8];
-    let fa: unsigned[8]; let fb: unsigned[8];
-    let aa: unsigned[8]; let ab: unsigned[8];
-    let ea: unsigned[8]; let eb: unsigned[8]; let da: unsigned[8];
-    let qa: unsigned[8]; let qb: unsigned[8];
-    let ra: unsigned[8]; let rb: unsigned[8]; let cat: unsigned[8];
-    let parm: unsigned[8]; let retn: unsigned[8];
-    let conn: unsigned[8]; let deep: unsigned[8];
+    let na: unsigned<8>; let nb: unsigned<8>;
+    let ba: unsigned<8>; let bb: unsigned<8>;
+    let sa: unsigned<8>;
+    let ia: unsigned<8>; let it: unsigned<8>;
+    let fa: unsigned<8>; let fb: unsigned<8>;
+    let aa: unsigned<8>; let ab: unsigned<8>;
+    let ea: unsigned<8>; let eb: unsigned<8>; let da: unsigned<8>;
+    let qa: unsigned<8>; let qb: unsigned<8>;
+    let ra: unsigned<8>; let rb: unsigned<8>; let cat: unsigned<8>;
+    let parm: unsigned<8>; let retn: unsigned<8>;
+    let conn: unsigned<8>; let deep: unsigned<8>;
     let s: Structs = {
         .na = na, .nb = nb, .ba = ba, .bb = bb, .sa = sa, .ia = ia, .it = it,
         .fa = fa, .fb = fb, .aa = aa, .ab = ab, .ea = ea, .eb = eb, .da = da,
@@ -169,7 +169,7 @@ impl NamedStructLiteralTest {
         .parm = parm, .retn = retn, .conn = conn, .deep = deep,
     };
 
-    let g: unsigned[8]; let p: unsigned[8]; let c: unsigned[8];
+    let g: unsigned<8>; let p: unsigned<8>; let c: unsigned<8>;
     let i: Instances = { .g = g, .p = p, .c = c };
 
     await 1ns;

@@ -6,12 +6,12 @@ module examples::array_init_rom_test;
 // runtime index works in both places.
 
 entity Rom {
-    addr: unsigned[2] in,
-    q: unsigned[8] out,
-    fixed: unsigned[8] out
+    addr: unsigned<2> in,
+    q: unsigned<8> out,
+    fixed: unsigned<8> out
 }
 impl Rom {
-    let cells: unsigned[8][4] = [11, 22, 33, 44];
+    let cells: unsigned<8>[4] = [11, 22, 33, 44];
     q = cells[addr];
     fixed = cells[2];
 }
@@ -19,13 +19,13 @@ impl Rom {
 #[test]
 entity ArrayInitRomTest {}
 impl ArrayInitRomTest {
-    let addr: unsigned[2] = 0;
-    let q: unsigned[8];
-    let fixed: unsigned[8];
+    let addr: unsigned<2> = 0;
+    let q: unsigned<8>;
+    let fixed: unsigned<8>;
     let dut: Rom = { .addr = addr, .q = q, .fixed = fixed };
 
     // The same table as a testbench local, read at a runtime index.
-    let table: unsigned[8][4] = [11, 22, 33, 44];
+    let table: unsigned<8>[4] = [11, 22, 33, 44];
     let s: String = "hello";
     let i: integer = 2;
 

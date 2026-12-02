@@ -11,11 +11,11 @@ fn spread(n: integer) -> integer {
     return hi - lo;
 }
 
-entity Counters { clk: Bit in, step: unsigned[4] in, a: unsigned[4] out, b: unsigned[4] out,
+entity Counters { clk: Bit in, step: unsigned<4> in, a: unsigned<4> out, b: unsigned<4> out,
     width: integer out }
 
 impl Counters {
-    let fast, slow: unsigned[4] = 3;
+    let fast, slow: unsigned<4> = 3;
     tick: process {
         if clk.rising() {
             fast = fast + step;
@@ -32,8 +32,8 @@ entity GroupDeclarationTest {}
 
 impl GroupDeclarationTest {
     let clk, idle: Bit = '0';
-    let step: unsigned[4] = 2;
-    let a, b: unsigned[4];
+    let step: unsigned<4> = 2;
+    let a, b: unsigned<4>;
     let width: integer;
     let dut: Counters = { .clk = clk, .step = step, .a = a, .b = b, .width = width };
 

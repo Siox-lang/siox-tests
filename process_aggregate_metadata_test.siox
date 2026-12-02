@@ -2,20 +2,20 @@ module process_aggregate_metadata_test;
 
 use std::bits::unsigned;
 
-type LabelledRow = unsigned[7..4][-2..-1];
+type LabelledRow = unsigned<7..4>[-2..-1];
 type AliasedRow = LabelledRow;
 
 struct Packet {
     pub count: integer,
     pub mark: Logic,
-    pub bits: unsigned[4][-1..0],
-    pub wide: unsigned[128]
+    pub bits: unsigned<4>[-1..0],
+    pub wide: unsigned<128>
 }
 
 entity MetadataBus {
     data: Packet in,
     echoed: Packet out,
-    flipped: unsigned[4][3..2] out
+    flipped: unsigned<4>[3..2] out
 }
 impl MetadataBus {
     echoed = data;
@@ -23,10 +23,10 @@ impl MetadataBus {
 }
 
 entity ResolvedMetadataBus {
-    data: unsigned[4][2] in,
+    data: unsigned<4>[2] in,
     enabled: Bool in,
     index: integer in,
-    result: unsigned[4] out
+    result: unsigned<4> out
 }
 impl ResolvedMetadataBus {
     result = "ZZZZ";
@@ -43,7 +43,7 @@ impl ProcessAggregateMetadataTest {
     };
     let dut: MetadataBus = { .data = data };
     let archive: Packet = data;
-    let clean: unsigned[4][2] = [0, 0];
+    let clean: unsigned<4>[2] = [0, 0];
     let enabled: Bool = false;
     let index: integer = 999;
     let resolved: ResolvedMetadataBus = { .data = clean, .enabled = enabled, .index = index };
@@ -58,7 +58,7 @@ impl ProcessAggregateMetadataTest {
         assert!(local.bits[-1][1] == 'Z', "recursive local copy");
         assert!(local.wide[127] == '1' and local.wide[63] == 'Z' and local.wide[0] == 'X', "multiword aggregate plane copy");
         let pick: integer = 0;
-        let selected: unsigned[4] = local.bits[pick];
+        let selected: unsigned<4> = local.bits[pick];
         assert!(local.bits[0][2] == 'Z', "copied second element plane");
         assert!(selected[3] == '0', "dynamic packed element value");
         assert!(selected[2] == 'Z', "dynamic packed element Z");
@@ -109,7 +109,7 @@ impl ProcessAggregateMetadataTest {
         let outside: integer = 22;
         let guarded: Packet = if pick == 0 { nested[1][0] } else { nested[outside][0] };
         assert!(guarded.wide[63] == 'Z', "inactive checked metadata branch does not fail");
-        let labelled: unsigned[7..4][-2..-1][5..4] = [["1XZ0", "0ZX1"], ["ZX01", "XZ10"]];
+        let labelled: unsigned<7..4>[-2..-1][5..4] = [["1XZ0", "0ZX1"], ["ZX01", "XZ10"]];
         assert!(labelled[5][-2][6] == 'X' and labelled[5][-2][5] == 'Z', "local arrays retain each declared range");
         labelled[4][-1][6] = 'Z';
         assert!(labelled[4][-1][6] == 'Z' and labelled[5][-1][6] == 'Z', "labelled nested writes preserve other regions");

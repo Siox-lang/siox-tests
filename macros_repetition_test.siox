@@ -25,7 +25,7 @@ macro stage($clk: ident, $pairs: tokens...) {
     }
 }
 
-entity Delay { clk: Bit in, a: unsigned[8] in, b: unsigned[8] in, qa: unsigned[8] out, qb: unsigned[8] out }
+entity Delay { clk: Bit in, a: unsigned<8> in, b: unsigned<8> in, qa: unsigned<8> out, qb: unsigned<8> out }
 
 impl Delay {
     stage!(clk, qa = a, qb = b);
@@ -36,10 +36,10 @@ entity MacrosRepetitionTest {}
 
 impl MacrosRepetitionTest {
     let clk: Bit;
-    let a: unsigned[8];
-    let b: unsigned[8];
-    let qa: unsigned[8];
-    let qb: unsigned[8];
+    let a: unsigned<8>;
+    let b: unsigned<8>;
+    let qa: unsigned<8>;
+    let qb: unsigned<8>;
     let dut: Delay = { .clk = clk, .a = a, .b = b, .qa = qa, .qb = qb };
 
     process {

@@ -14,7 +14,7 @@ enum State { Idle, Run, Done }
 entity FormatTest {}
 
 impl FormatTest {
-    let n: unsigned[8] = 42;
+    let n: unsigned<8> = 42;
     let b: Bit = '1';
     let s: State;
     let text: String = "hé🙂";

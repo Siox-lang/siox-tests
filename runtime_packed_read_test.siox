@@ -6,13 +6,13 @@ use std::logic::{Bit, Logic};
 entity PackedReads {
     enabled: Bit in,
     index: integer in,
-    word: unsigned[63..-64] in,
+    word: unsigned<63..-64> in,
     ascending: Logic out,
     descending: Logic out
 }
 
 impl PackedReads {
-    let ascending_word: unsigned[-64..63];
+    let ascending_word: unsigned<-64..63>;
     ascending_word = word;
     if enabled {
         ascending = ascending_word[index];
@@ -29,7 +29,7 @@ entity RuntimePackedReadTest {}
 impl RuntimePackedReadTest {
     let enabled: Bit = '0';
     let index: integer = 999;
-    let word: unsigned[63..-64] = 0;
+    let word: unsigned<63..-64> = 0;
     let ascending: Logic;
     let descending: Logic;
     let dut: PackedReads = {

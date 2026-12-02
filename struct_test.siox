@@ -7,12 +7,12 @@ use std::bits::unsigned;
 // gets its own trace path in the waveform.
 struct Packet {
     pub valid: Bit,
-    pub data: unsigned[8]
+    pub data: unsigned<8>
 }
 
 entity Sink {
     p: Packet in,
-    got: unsigned[8] out
+    got: unsigned<8> out
 }
 
 impl Sink {
@@ -24,7 +24,7 @@ entity SinkTest {}
 
 impl SinkTest {
     let p: Packet;
-    let got: unsigned[8];
+    let got: unsigned<8>;
 
     let dut: Sink = {
         .p = p,

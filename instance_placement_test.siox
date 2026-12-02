@@ -11,13 +11,13 @@ module instance_placement_test;
 
 use std::bits::unsigned;
 
-entity Cell { i: unsigned[8] in, o: unsigned[8] out }
+entity Cell { i: unsigned<8> in, o: unsigned<8> out }
 impl Cell { o = i + 1; }
 
 entity Chain<WIDE: integer> {
-    fromRoot: unsigned[8] out,
-    fromLoop: unsigned[8] out,
-    fromIf: unsigned[8] out
+    fromRoot: unsigned<8> out,
+    fromLoop: unsigned<8> out,
+    fromIf: unsigned<8> out
 }
 impl<WIDE: integer> Chain<WIDE> {
     // Root layer.

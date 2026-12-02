@@ -9,30 +9,30 @@ module testbench_dynamic_array_write_test;
 
 use std::bits::unsigned;
 
-struct Slot { pub tag: unsigned[8], pub val: unsigned[8] }
+struct Slot { pub tag: unsigned<8>, pub val: unsigned<8> }
 
 // The hardware and native engines both select by declared labels.
 entity AggregateLookup {
-    index: unsigned[4] in,
-    value: unsigned[8] out,
+    index: unsigned<4> in,
+    value: unsigned<8> out,
 }
 impl AggregateLookup {
-    let values: unsigned[8][4..2] = [10, 20, 30];
+    let values: unsigned<8>[4..2] = [10, 20, 30];
     value = values[index];
 }
 
 #[test]
 entity TestbenchDynamicArrayWriteTest {}
 impl TestbenchDynamicArrayWriteTest {
-    let hw_index: unsigned[4] = 3;
-    let hw_value: unsigned[8];
+    let hw_index: unsigned<4> = 3;
+    let hw_value: unsigned<8>;
     let hardware: AggregateLookup = { .index = hw_index, .value = hw_value };
     await 1ns;
     assert!(hw_value == 20, "hardware selects by the declared label");
 
     // Scalar elements, a descending non-zero declared range, and a runtime
     // local as the index.
-    let values: unsigned[8][4..2] = [10, 20, 30];
+    let values: unsigned<8>[4..2] = [10, 20, 30];
     let index: integer = 3;
     values[index] = 99;
     assert!(values[4] == 10, "a dynamic scalar write leaves the first element");
@@ -78,14 +78,14 @@ impl TestbenchDynamicArrayWriteTest {
 
     // More than one flattened dimension and a packed bit below a runtime
     // array selection use the same access walk.
-    let matrix: unsigned[8][2][7..6] = [[1, 2], [3, 4]];
+    let matrix: unsigned<8>[2][7..6] = [[1, 2], [3, 4]];
     let row: integer = 6;
     let column: integer = 1;
     matrix[row][column] = 77;
     assert!(matrix[6][0] == 3, "a nested write keeps the sibling column");
     assert!(matrix[6][1] == 77, "and follows both runtime dimensions");
     assert!(matrix[7][1] == 2, "without selecting the other row");
-    let words: unsigned[8][2] = [0, 0];
+    let words: unsigned<8>[2] = [0, 0];
     let word: integer = 1;
     let bit: integer = 5;
     words[word][bit] = '1';

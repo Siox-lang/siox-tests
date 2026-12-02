@@ -11,7 +11,7 @@ use self::Mode::{Fast, Slow};
 
 enum Mode { Fast, Slow }
 
-entity Dut { a: unsigned[8] in, y: unsigned[8] out, z: integer out }
+entity Dut { a: unsigned<8> in, y: unsigned<8> out, z: integer out }
 
 impl Dut {
     y = a;
@@ -22,10 +22,10 @@ impl Dut {
 entity ImportFormsTest {}
 
 impl ImportFormsTest {
-    let a: unsigned[8];
-    let y: unsigned[8];
+    let a: unsigned<8>;
+    let y: unsigned<8>;
     let z: integer;
-    let p: Pair<unsigned[8]>;
+    let p: Pair<unsigned<8>>;
     let w: Word8 = 200;
     let m: Mode = Fast;
     let c: Color = Green;
@@ -34,7 +34,7 @@ impl ImportFormsTest {
 
     process {
         a = 7;
-        p = Pair<unsigned[8]> { .valid = '1', .data = 9 };
+        p = Pair<unsigned<8>> { .valid = '1', .data = 9 };
         await 1ns;
         assert!(y == 7, "an entity through plain imports");
         assert!(z == 11, "the explicit `double` beats the glob; HUES via a module alias");

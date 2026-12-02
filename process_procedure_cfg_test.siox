@@ -5,7 +5,7 @@ use std::logic::{Bit, Logic};
 
 extern "C" { fn putchar(value: integer) -> integer; }
 
-struct Counter { pub n: integer, pub wide: unsigned[128], pub tag: Logic }
+struct Counter { pub n: integer, pub wide: unsigned<128>, pub tag: Logic }
 impl Counter {
     pub fn update(delta: integer) {
         if delta <= 0 { return; }
@@ -35,7 +35,7 @@ fn record(counter: Counter, first: integer, second: integer) {
     if first == 65 { counter.n = first; }
     await 1ns;
     counter.n = counter.n + second;
-    counter.wide = unsigned[128](first + second);
+    counter.wide = unsigned<128>(first + second);
 }
 fn copy_meta(counter: Counter, value: Logic) {
     if counter.n > 0 { counter.tag = value; }

@@ -19,21 +19,21 @@ module composite_self_assign_test;
 
 use std::bits::unsigned;
 
-struct P { pub a: unsigned[8], pub b: unsigned[8] }
-struct Inner { pub p: unsigned[8], pub q: unsigned[8] }
-struct Outer { pub i: Inner, pub k: unsigned[8] }
+struct P { pub a: unsigned<8>, pub b: unsigned<8> }
+struct Inner { pub p: unsigned<8>, pub q: unsigned<8> }
+struct Outer { pub i: Inner, pub k: unsigned<8> }
 
 fn swap(v: P) -> P { return P { .a = v.b, .b = v.a }; }
 
 // A DUT that reads the bus, so a testbench struct connected to it is backed by
 // real signals rather than plain C variables. The emitter writes those through
 // a different branch, and it needs staging for the same reason.
-entity Sink { bus: P in, code: unsigned[8] out }
+entity Sink { bus: P in, code: unsigned<8> out }
 impl Sink { code = bus.a * 16 + bus.b; }
 
 entity Hw {
-    sa: unsigned[8] out, sb: unsigned[8] out,
-    fa: unsigned[8] out, fb: unsigned[8] out
+    sa: unsigned<8> out, sb: unsigned<8> out,
+    fa: unsigned<8> out, fb: unsigned<8> out
 }
 impl Hw {
     // The exchange written as a literal.
@@ -54,7 +54,7 @@ impl CompositeSelfAssignTest {
 
     // A rotation: every element takes another element's *old* value. Writing
     // in order without staging propagates the first write through the rest.
-    let a: unsigned[8][3] = [1, 2, 3];
+    let a: unsigned<8>[3] = [1, 2, 3];
     a = [a[2], a[0], a[1]];
     await 1ns;
     assert!(a[0] == 3, "rotate right: slot 0 takes the old last element");
@@ -107,7 +107,7 @@ impl CompositeSelfAssignTest {
     // fields are signals. Its value has to reach the instance as well as the
     // testbench's own view of it.
     let bus: P = { .a = 1, .b = 2 };
-    let code: unsigned[8];
+    let code: unsigned<8>;
     let d: Sink = { .bus = bus, .code = code };
     await 1ns;
     bus = P { .a = bus.b, .b = bus.a };

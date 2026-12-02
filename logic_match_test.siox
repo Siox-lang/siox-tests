@@ -17,10 +17,10 @@ use std::logic::Logic;
 
 entity Decode {
     l: Logic in,
-    code: unsigned[8] out,
-    viaCompare: unsigned[8] out,
+    code: unsigned<8> out,
+    viaCompare: unsigned<8> out,
     // Alternation and a wildcard over the same domain.
-    driven: unsigned[8] out
+    driven: unsigned<8> out
 }
 impl Decode {
     match l {
@@ -70,7 +70,7 @@ impl LogicMatchTest {
 
     // The same match evaluated on the testbench side, so the two engines are
     // compared on one value rather than each against its own idea of it.
-    let tb: unsigned[8] = 0;
+    let tb: unsigned<8> = 0;
     match l { '0' => tb = 10, '1' => tb = 20, 'Z' => tb = 30, _ => tb = 99, }
     assert!(tb == 99, "the testbench evaluates the same arms");
     assert!(tb == d.code, "hardware and testbench agree");

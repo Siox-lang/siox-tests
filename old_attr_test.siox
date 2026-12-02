@@ -12,18 +12,18 @@ module old_attr_test;
 
 use std::bits::unsigned;
 
-struct Pkt { pub valid: Bit, pub data: unsigned[8] }
+struct Pkt { pub valid: Bit, pub data: unsigned<8> }
 
 entity Edges {
     clk: Bit in,
-    by_method: unsigned[8] out,
-    by_primitive: unsigned[8] out,
-    falling: unsigned[8] out
+    by_method: unsigned<8> out,
+    by_primitive: unsigned<8> out,
+    falling: unsigned<8> out
 }
 impl Edges {
-    let m: unsigned[8] = 0;
-    let p: unsigned[8] = 0;
-    let f: unsigned[8] = 0;
+    let m: unsigned<8> = 0;
+    let p: unsigned<8> = 0;
+    let f: unsigned<8> = 0;
     if clk.rising() { m = m + 1; }
     if clk'event and clk'old == '0' and clk == '1' { p = p + 1; }
     if clk'event and clk'old == '1' and clk == '0' { f = f + 1; }
@@ -34,17 +34,17 @@ impl Edges {
 
 entity Spellings {
     p: Pkt in,
-    xs: unsigned[8][2] in,
-    struct_aggregate: unsigned[8] out,
-    struct_leaf: unsigned[8] out,
-    array_aggregate: unsigned[8] out,
-    array_leaf: unsigned[8] out
+    xs: unsigned<8>[2] in,
+    struct_aggregate: unsigned<8> out,
+    struct_leaf: unsigned<8> out,
+    array_aggregate: unsigned<8> out,
+    array_leaf: unsigned<8> out
 }
 impl Spellings {
-    let sa: unsigned[8] = 0;
-    let sl: unsigned[8] = 0;
-    let aa: unsigned[8] = 0;
-    let al: unsigned[8] = 0;
+    let sa: unsigned<8> = 0;
+    let sl: unsigned<8> = 0;
+    let aa: unsigned<8> = 0;
+    let al: unsigned<8> = 0;
     // A struct is stored as leaf signals, so the spec's aggregate spelling
     // means the leaf one; both must count the same transitions.
     if p.valid'event and p'old.valid == '0' and p.valid == '1' { sa = sa + 1; }
@@ -63,7 +63,7 @@ impl OldAttrTest {
     let clk: Bit = '0';
     let e: Edges = { .clk = clk };
     let pk: Pkt = { .valid = '0', .data = 0 };
-    let xs: unsigned[8][2] = [1, 2];
+    let xs: unsigned<8>[2] = [1, 2];
     let s: Spellings = { .p = pk, .xs = xs };
     await 1ns;
 

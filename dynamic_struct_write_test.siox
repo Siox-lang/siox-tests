@@ -19,19 +19,19 @@ module dynamic_struct_write_test;
 use std::bits::unsigned;
 use std::logic::Bit;
 
-struct Slot { pub tag: unsigned[8], pub val: unsigned[8] }
-struct Ctx { pub count: unsigned[8], pub acc: unsigned[8] }
+struct Slot { pub tag: unsigned<8>, pub val: unsigned<8> }
+struct Ctx { pub count: unsigned<8>, pub acc: unsigned<8> }
 
 entity Table {
     clk: Bit in,
-    idx: unsigned[8] in,
-    din: unsigned[8] in,
-    t0: unsigned[8] out, v0: unsigned[8] out,
-    t1: unsigned[8] out, v1: unsigned[8] out,
-    t2: unsigned[8] out, v2: unsigned[8] out,
+    idx: unsigned<8> in,
+    din: unsigned<8> in,
+    t0: unsigned<8> out, v0: unsigned<8> out,
+    t1: unsigned<8> out, v1: unsigned<8> out,
+    t2: unsigned<8> out, v2: unsigned<8> out,
     // A spread update in a clocked block, beside it: keep one field, change
     // the other, reading the register's own previous value.
-    keep: unsigned[8] out, grown: unsigned[8] out
+    keep: unsigned<8> out, grown: unsigned<8> out
 }
 impl Table {
     let slots: Slot[3] = [{ .tag = 0, .val = 0 },
@@ -56,12 +56,12 @@ impl Table {
 entity DynamicStructWriteTest {}
 impl DynamicStructWriteTest {
     let clk: Bit = '0';
-    let idx: unsigned[8] = 1;
-    let din: unsigned[8] = 5;
-    let t0: unsigned[8]; let v0: unsigned[8];
-    let t1: unsigned[8]; let v1: unsigned[8];
-    let t2: unsigned[8]; let v2: unsigned[8];
-    let keep: unsigned[8]; let grown: unsigned[8];
+    let idx: unsigned<8> = 1;
+    let din: unsigned<8> = 5;
+    let t0: unsigned<8>; let v0: unsigned<8>;
+    let t1: unsigned<8>; let v1: unsigned<8>;
+    let t2: unsigned<8>; let v2: unsigned<8>;
+    let keep: unsigned<8>; let grown: unsigned<8>;
     let tb: Table = {
         .clk = clk, .idx = idx, .din = din,
         .t0 = t0, .v0 = v0, .t1 = t1, .v1 = v1, .t2 = t2, .v2 = v2,

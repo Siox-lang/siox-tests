@@ -26,10 +26,10 @@ use std::logic::Bit;
 
 // Combinational: two disjoint constant bit writes.
 entity Comb {
-    q: unsigned[8] out
+    q: unsigned<8> out
 }
 impl Comb {
-    let word: unsigned[8] = 0;
+    let word: unsigned<8> = 0;
     partial_writes: process {
         word[1] = '1';
         word[3] = '1';
@@ -41,14 +41,14 @@ impl Comb {
 // followed by a bit write.
 entity Clocked {
     clk: Bit in,
-    three: unsigned[8] out,
-    slices: unsigned[8] out,
-    wholeThenBit: unsigned[8] out
+    three: unsigned<8> out,
+    slices: unsigned<8> out,
+    wholeThenBit: unsigned<8> out
 }
 impl Clocked {
-    let a: unsigned[8] = 0;
-    let b: unsigned[8] = 0;
-    let c: unsigned[8] = 0;
+    let a: unsigned<8> = 0;
+    let b: unsigned<8> = 0;
+    let c: unsigned<8> = 0;
     update: process {
         if clk.rising() {
             a[0] = '1';
@@ -74,26 +74,26 @@ impl Clocked {
 // fires, which is what the two clocks here check.
 entity Blocks {
     a: Bit in, b: Bit in,
-    same: unsigned[8] out,     // both blocks on one clock
-    split: unsigned[8] out,    // one block per clock
-    whole: unsigned[8] out     // a whole-signal write, then a bit in another block
+    same: unsigned<8> out,     // both blocks on one clock
+    split: unsigned<8> out,    // one block per clock
+    whole: unsigned<8> out     // a whole-signal write, then a bit in another block
 }
 impl Blocks {
-    let s: unsigned[8] = 0;
+    let s: unsigned<8> = 0;
     same_updates: process {
         if a.rising() { s[1] = '1'; }
         if a.rising() { s[3] = '1'; }
     }
     same = s;
 
-    let p: unsigned[8] = 0;
+    let p: unsigned<8> = 0;
     split_updates: process {
         if a.rising() { p[1] = '1'; }
         if b.rising() { p[3] = '1'; }
     }
     split = p;
 
-    let w: unsigned[8] = 0;
+    let w: unsigned<8> = 0;
     whole_updates: process {
         if a.rising() { w = 15; }
         if b.rising() { w[7] = '1'; }
@@ -107,20 +107,20 @@ impl Blocks {
 // of each kind: before the fix only the last survived, so `k0`..`k2` read back
 // as the initial '0'.
 //
-// It has to be a packed `unsigned[4]`, not a `Logic[4]`: the latter is an array
+// It has to be a packed `unsigned<4>`, not a `Logic[4]`: the latter is an array
 // of four separate signals, whose writes never reach the packed companion path
 // at all.
 entity Meta {
     clk: Bit in,
-    i: unsigned[4] in,
-    j: unsigned[4] in,
+    i: unsigned<4> in,
+    j: unsigned<4> in,
     a: Logic in,
     b: Logic in,
     k0: Logic out, k1: Logic out, k2: Logic out, k3: Logic out,
     r0: Logic out, r1: Logic out, r2: Logic out, r3: Logic out
 }
 impl Meta {
-    let w: unsigned[4] = "0000";
+    let w: unsigned<4> = "0000";
     constant_updates: process {
         if clk.rising() {
             w[0] = '1';
@@ -133,7 +133,7 @@ impl Meta {
 
     // The same, at runtime indices: a metavalue and a clean value, on two
     // different elements of one vector in one block.
-    let v: unsigned[4] = "0000";
+    let v: unsigned<4> = "0000";
     runtime_updates: process {
         if clk.rising() {
             v[i] = a;
@@ -144,9 +144,9 @@ impl Meta {
 }
 
 // Two instances are two driver contexts and must not fold into each other.
-entity Cell { clk: Bit in, q: unsigned[8] out }
+entity Cell { clk: Bit in, q: unsigned<8> out }
 impl Cell {
-    let w: unsigned[8] = 0;
+    let w: unsigned<8> = 0;
     update: process {
         if clk.rising() { w[0] = '1'; }
         if clk.rising() { w[2] = '1'; }
@@ -157,8 +157,8 @@ impl Cell {
 // A plain feed-through, so the testbench can slice-write a *connected signal*
 // and read the result back out of an instance.
 entity Pass {
-    d: unsigned[8] in,
-    q: unsigned[8] out
+    d: unsigned<8> in,
+    q: unsigned<8> out
 }
 impl Pass {
     q = d;
@@ -170,12 +170,12 @@ impl Pass {
 // scanning for one finds only the `word = 0` default. Both writes then started
 // from 0 and the second erased the first.
 entity CombRuntime {
-    i: unsigned[4] in,
-    j: unsigned[4] in,
-    q: unsigned[8] out
+    i: unsigned<4> in,
+    j: unsigned<4> in,
+    q: unsigned<8> out
 }
 impl CombRuntime {
-    let word: unsigned[8] = 0;
+    let word: unsigned<8> = 0;
     update: process {
         word = 0;
         word[i] = '1';
@@ -188,14 +188,14 @@ impl CombRuntime {
 // constant one. `word[i]` and `word[j]` are separate bits whenever i != j.
 entity Runtime {
     clk: Bit in,
-    i: unsigned[4] in,
-    j: unsigned[4] in,
-    two: unsigned[8] out,
-    mixed: unsigned[8] out
+    i: unsigned<4> in,
+    j: unsigned<4> in,
+    two: unsigned<8> out,
+    mixed: unsigned<8> out
 }
 impl Runtime {
-    let w: unsigned[8] = 0;
-    let m: unsigned[8] = 0;
+    let w: unsigned<8> = 0;
+    let m: unsigned<8> = 0;
     update: process {
         if clk.rising() {
             w[i] = '1';
@@ -214,12 +214,12 @@ entity PackedPartialWriteTest {}
 impl PackedPartialWriteTest {
     let clk: Bit = '0';
 
-    let cq: unsigned[8];
+    let cq: unsigned<8>;
     let comb: Comb = { .q = cq };
 
-    let three: unsigned[8];
-    let slices: unsigned[8];
-    let wtb: unsigned[8];
+    let three: unsigned<8>;
+    let slices: unsigned<8>;
+    let wtb: unsigned<8>;
     let seq: Clocked = {
         .clk = clk,
         .three = three,
@@ -227,33 +227,33 @@ impl PackedPartialWriteTest {
         .wholeThenBit = wtb,
     };
 
-    let i: unsigned[4] = 1;
-    let j: unsigned[4] = 3;
-    let two: unsigned[8];
-    let mixed: unsigned[8];
+    let i: unsigned<4> = 1;
+    let j: unsigned<4> = 3;
+    let two: unsigned<8>;
+    let mixed: unsigned<8>;
     let rt: Runtime = { .clk = clk, .i = i, .j = j, .two = two, .mixed = mixed };
 
-    let ri: unsigned[4] = 1;
-    let rj: unsigned[4] = 3;
-    let rq: unsigned[8];
+    let ri: unsigned<4> = 1;
+    let rj: unsigned<4> = 3;
+    let rq: unsigned<8>;
     let cr: CombRuntime = { .i = ri, .j = rj, .q = rq };
 
-    let pd: unsigned[8] = 0;
-    let pq: unsigned[8];
+    let pd: unsigned<8> = 0;
+    let pq: unsigned<8>;
     let pass: Pass = { .d = pd, .q = pq };
 
     let ba: Bit = '0';
     let bb: Bit = '0';
-    let bsame: unsigned[8];
-    let bsplit: unsigned[8];
-    let bwhole: unsigned[8];
+    let bsame: unsigned<8>;
+    let bsplit: unsigned<8>;
+    let bwhole: unsigned<8>;
     let blocks: Blocks = {
         .a = ba, .b = bb,
         .same = bsame, .split = bsplit, .whole = bwhole,
     };
 
-    let mi: unsigned[4] = 0;
-    let mj: unsigned[4] = 2;
+    let mi: unsigned<4> = 0;
+    let mj: unsigned<4> = 2;
     let ma: Logic = 'X';
     let mb: Logic = '1';
     let k0: Logic; let k1: Logic; let k2: Logic; let k3: Logic;
@@ -263,9 +263,9 @@ impl PackedPartialWriteTest {
         .k0 = k0, .k1 = k1, .k2 = k2, .k3 = k3, .r0 = r0, .r1 = r1, .r2 = r2, .r3 = r3,
     };
 
-    let cell1q: unsigned[8];
+    let cell1q: unsigned<8>;
     let cell1: Cell = { .clk = ba, .q = cell1q };
-    let cell2q: unsigned[8];
+    let cell2q: unsigned<8>;
     let cell2: Cell = { .clk = bb, .q = cell2q };
 
     stimulus: process {
@@ -299,10 +299,10 @@ impl PackedPartialWriteTest {
 
     // The testbench engine runs the same statements sequentially in C. It was
     // right while hardware was wrong, so it is the independent check here.
-    let t: unsigned[8] = 0;
+    let t: unsigned<8> = 0;
     t[1] = '1';
     t[3] = '1';
-    let v: unsigned[8] = 15;
+    let v: unsigned<8> = 15;
     v[7] = '1';
     await 1ns;
     assert!(t == 10, "the testbench composes bit writes too");
@@ -314,7 +314,7 @@ impl PackedPartialWriteTest {
     // — no code, no span — after the frontend had accepted it, while hardware
     // has lowered the same statement since ranges landed. Building a stimulus
     // word a nibble at a time is the ordinary way to write one.
-    let u: unsigned[8] = 0;
+    let u: unsigned<8> = 0;
     u[3..0] = "1111";
     u[7..4] = "1010";
     await 1ns;
@@ -322,11 +322,11 @@ impl PackedPartialWriteTest {
     assert!(u == slices, "and places the same bits hardware does");
 
     // A slice wider than a nibble, and a declared range that does not start at
-    // zero: `unsigned[15..8]` puts label 8 at storage bit 0, so `y[11..8]` is
+    // zero: `unsigned<15..8>` puts label 8 at storage bit 0, so `y[11..8]` is
     // the low four bits.
-    let x: unsigned[16] = 0;
+    let x: unsigned<16> = 0;
     x[11..4] = 255;
-    let y: unsigned[15..8] = 0;
+    let y: unsigned<15..8> = 0;
     y[11..8] = "1111";
     await 1ns;
     assert!(x == 4080, "an eight-bit slice at offset four is 255 << 4");

@@ -3,8 +3,8 @@ module examples::generate_if_test;
 use std::bits::unsigned;
 
 entity Inc {
-    a: unsigned[8] in,
-    y: unsigned[8] out
+    a: unsigned<8> in,
+    y: unsigned<8> out
 }
 
 impl Inc {
@@ -15,8 +15,8 @@ impl Inc {
 // inserts an `Inc` between the ports; otherwise the input passes through. The
 // condition is compile-time constant, so only the taken branch is built.
 entity Opt<EN: integer> {
-    a: unsigned[8] in,
-    y: unsigned[8] out
+    a: unsigned<8> in,
+    y: unsigned<8> out
 }
 
 impl<EN: integer> Opt<EN> {
@@ -31,12 +31,12 @@ impl<EN: integer> Opt<EN> {
 // stages out of 3 (the rest pass through) — instance-array elements created
 // conditionally.
 entity Chain<N: integer> {
-    a: unsigned[8] in,
-    y: unsigned[8] out
+    a: unsigned<8> in,
+    y: unsigned<8> out
 }
 
 impl<N: integer> Chain<N> {
-    let w: unsigned[8][4];
+    let w: unsigned<8>[4];
     let stage: Inc[3];
     w[0] = a;
     for i in 0..2 {
@@ -53,9 +53,9 @@ impl<N: integer> Chain<N> {
 entity GenerateIfTest {}
 
 impl GenerateIfTest {
-    let a: unsigned[8];
-    let on: unsigned[8];
-    let off: unsigned[8];
+    let a: unsigned<8>;
+    let on: unsigned<8>;
+    let off: unsigned<8>;
 
     let dut_on: Opt<EN = 1> = { .a = a, .y = on };
     let dut_off: Opt<EN = 0> = { .a = a, .y = off };
@@ -65,8 +65,8 @@ impl GenerateIfTest {
     assert!(off == 40, "EN=0: passthrough");
 
     // Chain<N=2>: two +1 stages, then hold.
-    let ci: unsigned[8];
-    let co: unsigned[8];
+    let ci: unsigned<8>;
+    let co: unsigned<8>;
     let chain: Chain<N = 2> = { .a = ci, .y = co };
     ci = 10;
     assert!(co == 12, "N=2: +1 +1 then passthrough");

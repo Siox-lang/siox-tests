@@ -20,37 +20,37 @@ module engine_differential_test;
 use std::bits::unsigned;
 
 entity D {
-    a: unsigned[8] in, b: unsigned[8] in,
-    add: unsigned[8] out,
-    sub: unsigned[8] out,
-    mul: unsigned[8] out,
-    div: unsigned[8] out,
-    shl: unsigned[8] out,
-    shr: unsigned[8] out,
-    andOp: unsigned[8] out,
-    orOp: unsigned[8] out,
-    xorOp: unsigned[8] out,
-    nandOp: unsigned[8] out,
-    norOp: unsigned[8] out,
-    xnorOp: unsigned[8] out,
-    notOp: unsigned[8] out,
-    eq: unsigned[8] out,
-    ne: unsigned[8] out,
-    lt: unsigned[8] out,
-    le: unsigned[8] out,
-    gt: unsigned[8] out,
-    ge: unsigned[8] out,
-    sliceHi: unsigned[8] out,
-    sliceLo: unsigned[8] out,
-    bit7: unsigned[8] out,
-    concatSlices: unsigned[8] out,
-    nested: unsigned[8] out,
-    prec: unsigned[8] out,
-    chain: unsigned[8] out,
-    selfSub: unsigned[8] out,
-    shlZero: unsigned[8] out,
-    divSelf: unsigned[8] out,
-    mixed: unsigned[8] out
+    a: unsigned<8> in, b: unsigned<8> in,
+    add: unsigned<8> out,
+    sub: unsigned<8> out,
+    mul: unsigned<8> out,
+    div: unsigned<8> out,
+    shl: unsigned<8> out,
+    shr: unsigned<8> out,
+    andOp: unsigned<8> out,
+    orOp: unsigned<8> out,
+    xorOp: unsigned<8> out,
+    nandOp: unsigned<8> out,
+    norOp: unsigned<8> out,
+    xnorOp: unsigned<8> out,
+    notOp: unsigned<8> out,
+    eq: unsigned<8> out,
+    ne: unsigned<8> out,
+    lt: unsigned<8> out,
+    le: unsigned<8> out,
+    gt: unsigned<8> out,
+    ge: unsigned<8> out,
+    sliceHi: unsigned<8> out,
+    sliceLo: unsigned<8> out,
+    bit7: unsigned<8> out,
+    concatSlices: unsigned<8> out,
+    nested: unsigned<8> out,
+    prec: unsigned<8> out,
+    chain: unsigned<8> out,
+    selfSub: unsigned<8> out,
+    shlZero: unsigned<8> out,
+    divSelf: unsigned<8> out,
+    mixed: unsigned<8> out
 }
 impl D {
     add = a + b;
@@ -72,10 +72,10 @@ impl D {
     le = if a <= b { 1 } else { 0 };
     gt = if a > b { 1 } else { 0 };
     ge = if a >= b { 1 } else { 0 };
-    sliceHi = unsigned[8](a[7..4]);
-    sliceLo = unsigned[8](a[3..0]);
-    bit7 = unsigned[8](a[7]);
-    concatSlices = unsigned[8]({a[3..0], b[3..0]});
+    sliceHi = unsigned<8>(a[7..4]);
+    sliceLo = unsigned<8>(a[3..0]);
+    bit7 = unsigned<8>(a[7]);
+    concatSlices = unsigned<8>({a[3..0], b[3..0]});
     nested = (a + b) * 2;
     prec = a + b * 2;
     chain = a - b - 1;
@@ -88,40 +88,40 @@ impl D {
 #[test]
 entity EngineDifferentialTest {}
 impl EngineDifferentialTest {
-    let a: unsigned[8] = 200;
-    let b: unsigned[8] = 13;
+    let a: unsigned<8> = 200;
+    let b: unsigned<8> = 13;
     let d: D = { .a = a, .b = b };
 
-    let t_add: unsigned[8] = a + b;
-    let t_sub: unsigned[8] = a - b;
-    let t_mul: unsigned[8] = a * b;
-    let t_div: unsigned[8] = a / b;
-    let t_shl: unsigned[8] = a << 1;
-    let t_shr: unsigned[8] = a >> 2;
-    let t_andOp: unsigned[8] = a and b;
-    let t_orOp: unsigned[8] = a or b;
-    let t_xorOp: unsigned[8] = a xor b;
-    let t_nandOp: unsigned[8] = a nand b;
-    let t_norOp: unsigned[8] = a nor b;
-    let t_xnorOp: unsigned[8] = a xnor b;
-    let t_notOp: unsigned[8] = not a;
-    let t_eq: unsigned[8] = if a == b { 1 } else { 0 };
-    let t_ne: unsigned[8] = if a != b { 1 } else { 0 };
-    let t_lt: unsigned[8] = if a < b { 1 } else { 0 };
-    let t_le: unsigned[8] = if a <= b { 1 } else { 0 };
-    let t_gt: unsigned[8] = if a > b { 1 } else { 0 };
-    let t_ge: unsigned[8] = if a >= b { 1 } else { 0 };
-    let t_sliceHi: unsigned[8] = unsigned[8](a[7..4]);
-    let t_sliceLo: unsigned[8] = unsigned[8](a[3..0]);
-    let t_bit7: unsigned[8] = unsigned[8](a[7]);
-    let t_concatSlices: unsigned[8] = unsigned[8]({a[3..0], b[3..0]});
-    let t_nested: unsigned[8] = (a + b) * 2;
-    let t_prec: unsigned[8] = a + b * 2;
-    let t_chain: unsigned[8] = a - b - 1;
-    let t_selfSub: unsigned[8] = a - a;
-    let t_shlZero: unsigned[8] = a << 0;
-    let t_divSelf: unsigned[8] = a / a;
-    let t_mixed: unsigned[8] = (a >> 1) + (b << 1);
+    let t_add: unsigned<8> = a + b;
+    let t_sub: unsigned<8> = a - b;
+    let t_mul: unsigned<8> = a * b;
+    let t_div: unsigned<8> = a / b;
+    let t_shl: unsigned<8> = a << 1;
+    let t_shr: unsigned<8> = a >> 2;
+    let t_andOp: unsigned<8> = a and b;
+    let t_orOp: unsigned<8> = a or b;
+    let t_xorOp: unsigned<8> = a xor b;
+    let t_nandOp: unsigned<8> = a nand b;
+    let t_norOp: unsigned<8> = a nor b;
+    let t_xnorOp: unsigned<8> = a xnor b;
+    let t_notOp: unsigned<8> = not a;
+    let t_eq: unsigned<8> = if a == b { 1 } else { 0 };
+    let t_ne: unsigned<8> = if a != b { 1 } else { 0 };
+    let t_lt: unsigned<8> = if a < b { 1 } else { 0 };
+    let t_le: unsigned<8> = if a <= b { 1 } else { 0 };
+    let t_gt: unsigned<8> = if a > b { 1 } else { 0 };
+    let t_ge: unsigned<8> = if a >= b { 1 } else { 0 };
+    let t_sliceHi: unsigned<8> = unsigned<8>(a[7..4]);
+    let t_sliceLo: unsigned<8> = unsigned<8>(a[3..0]);
+    let t_bit7: unsigned<8> = unsigned<8>(a[7]);
+    let t_concatSlices: unsigned<8> = unsigned<8>({a[3..0], b[3..0]});
+    let t_nested: unsigned<8> = (a + b) * 2;
+    let t_prec: unsigned<8> = a + b * 2;
+    let t_chain: unsigned<8> = a - b - 1;
+    let t_selfSub: unsigned<8> = a - a;
+    let t_shlZero: unsigned<8> = a << 0;
+    let t_divSelf: unsigned<8> = a / a;
+    let t_mixed: unsigned<8> = (a >> 1) + (b << 1);
 
     await 1ns;
 
@@ -201,21 +201,21 @@ impl EngineDifferentialTest {
     assert!(t_ge == 1, "testbench: `if a >= b {{ 1 }} else {{ 0 }}` is 1");
     assert!(d.ge == t_ge, "both engines agree on `if a >= b {{ 1 }} else {{ 0 }}`");
 
-    assert!(d.sliceHi == 12, "hardware: `unsigned[8](a[7..4])` is 12");
-    assert!(t_sliceHi == 12, "testbench: `unsigned[8](a[7..4])` is 12");
-    assert!(d.sliceHi == t_sliceHi, "both engines agree on `unsigned[8](a[7..4])`");
+    assert!(d.sliceHi == 12, "hardware: `unsigned<8>(a[7..4])` is 12");
+    assert!(t_sliceHi == 12, "testbench: `unsigned<8>(a[7..4])` is 12");
+    assert!(d.sliceHi == t_sliceHi, "both engines agree on `unsigned<8>(a[7..4])`");
 
-    assert!(d.sliceLo == 8, "hardware: `unsigned[8](a[3..0])` is 8");
-    assert!(t_sliceLo == 8, "testbench: `unsigned[8](a[3..0])` is 8");
-    assert!(d.sliceLo == t_sliceLo, "both engines agree on `unsigned[8](a[3..0])`");
+    assert!(d.sliceLo == 8, "hardware: `unsigned<8>(a[3..0])` is 8");
+    assert!(t_sliceLo == 8, "testbench: `unsigned<8>(a[3..0])` is 8");
+    assert!(d.sliceLo == t_sliceLo, "both engines agree on `unsigned<8>(a[3..0])`");
 
-    assert!(d.bit7 == 1, "hardware: `unsigned[8](a[7])` is 1");
-    assert!(t_bit7 == 1, "testbench: `unsigned[8](a[7])` is 1");
-    assert!(d.bit7 == t_bit7, "both engines agree on `unsigned[8](a[7])`");
+    assert!(d.bit7 == 1, "hardware: `unsigned<8>(a[7])` is 1");
+    assert!(t_bit7 == 1, "testbench: `unsigned<8>(a[7])` is 1");
+    assert!(d.bit7 == t_bit7, "both engines agree on `unsigned<8>(a[7])`");
 
-    assert!(d.concatSlices == 141, "hardware: `unsigned[8]({{a[3..0], b[3..0]}})` is 141");
-    assert!(t_concatSlices == 141, "testbench: `unsigned[8]({{a[3..0], b[3..0]}})` is 141");
-    assert!(d.concatSlices == t_concatSlices, "both engines agree on `unsigned[8]({{a[3..0], b[3..0]}})`");
+    assert!(d.concatSlices == 141, "hardware: `unsigned<8>({{a[3..0], b[3..0]}})` is 141");
+    assert!(t_concatSlices == 141, "testbench: `unsigned<8>({{a[3..0], b[3..0]}})` is 141");
+    assert!(d.concatSlices == t_concatSlices, "both engines agree on `unsigned<8>({{a[3..0], b[3..0]}})`");
 
     assert!(d.nested == 170, "hardware: `(a + b) * 2` is 170");
     assert!(t_nested == 170, "testbench: `(a + b) * 2` is 170");

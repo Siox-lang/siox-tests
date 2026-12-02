@@ -6,15 +6,15 @@ module examples::const_array_test;
 // lowered to an unlowered `Unknown` and the testbench read was reported as
 // untranslatable.
 
-const TAB: unsigned[8][4] = [5, 6, 7, 8];
+const TAB: unsigned<8>[4] = [5, 6, 7, 8];
 const WIDTH: integer = 8;
-const SCALED: unsigned[8][2] = [WIDTH, WIDTH * 2];
+const SCALED: unsigned<8>[2] = [WIDTH, WIDTH * 2];
 
 entity Lookup {
-    addr: unsigned[2] in,
-    fixed: unsigned[8] out,
-    dynamic: unsigned[8] out,
-    scaled: unsigned[8] out
+    addr: unsigned<2> in,
+    fixed: unsigned<8> out,
+    dynamic: unsigned<8> out,
+    scaled: unsigned<8> out
 }
 impl Lookup {
     fixed = TAB[2];
@@ -25,10 +25,10 @@ impl Lookup {
 #[test]
 entity ConstArrayTest {}
 impl ConstArrayTest {
-    let addr: unsigned[2] = 1;
-    let fixed: unsigned[8];
-    let dynamic: unsigned[8];
-    let scaled: unsigned[8];
+    let addr: unsigned<2> = 1;
+    let fixed: unsigned<8>;
+    let dynamic: unsigned<8>;
+    let scaled: unsigned<8>;
     let dut: Lookup = { .addr = addr, .fixed = fixed, .dynamic = dynamic, .scaled = scaled };
 
     assert!(TAB[0] == 5, "a const table reads in a testbench");
