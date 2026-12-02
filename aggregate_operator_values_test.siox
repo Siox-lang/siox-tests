@@ -30,23 +30,23 @@ entity Operands {
     pairs: Pair[-1..0] in,
     other: Pair[5..4] in,
     joined: Pair[3..2] out,
-    wide: unsigned[128][-1..0] in,
-    masked: unsigned[128][4..3] out,
-    inverted: unsigned[128][2..1] out,
-    flipped: unsigned[4][3..2] out,
-    literal_meta: unsigned[4][7..6] out
+    wide: unsigned<128>[-1..0] in,
+    masked: unsigned<128>[4..3] out,
+    inverted: unsigned<128>[2..1] out,
+    flipped: unsigned<4>[3..2] out,
+    literal_meta: unsigned<4>[7..6] out
 }
 impl Operands {
-    let meta: unsigned[4][-1..0] = ["1XZ0", "0ZX1"];
+    let meta: unsigned<4>[-1..0] = ["1XZ0", "0ZX1"];
     y = not (returned(a) and if pick == '1' { b } else { ['0', 'X', 'Z'] });
     literal = a and ['1', '1', '0'];
     called = combine(a, b);
     selected = matrix[index] and b;
     nested = not matrix;
     joined = pairs and other;
-    masked = wide and [unsigned[128](0 - 1), unsigned[128](2)];
+    masked = wide and [unsigned<128>(0 - 1), unsigned<128>(2)];
     inverted = not wide;
-    flipped = meta xor [unsigned[4](15), unsigned[4](15)];
+    flipped = meta xor [unsigned<4>(15), unsigned<4>(15)];
     literal_meta = meta and ["1111", "1XZ0"];
 }
 
@@ -60,8 +60,8 @@ impl AggregateOperatorValuesTest {
     let index: integer = -1;
     let pairs: Pair[-1..0] = [Pair { .n = 3, .mark = 'X' }, Pair { .n = 7, .mark = 'Z' }];
     let other: Pair[5..4] = [Pair { .n = 4, .mark = '0' }, Pair { .n = 5, .mark = '1' }];
-    let k: unsigned[128] = 1 << 127;
-    let wide: unsigned[128][-1..0] = [k, 0 - 1];
+    let k: unsigned<128> = 1 << 127;
+    let wide: unsigned<128>[-1..0] = [k, 0 - 1];
     let dut: Operands = {
         .a = a, .b = b, .pick = pick, .matrix = matrix, .index = index,
         .pairs = pairs, .other = other, .wide = wide

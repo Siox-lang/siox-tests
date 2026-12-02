@@ -10,11 +10,11 @@ use std::math::{min, max};
 
 // The usual reason to call it: an address width from a memory depth.
 entity Memory<DEPTH: integer> {
-    addr: unsigned[clog2(DEPTH)] in,
-    q: unsigned[8] out
+    addr: unsigned<clog2(DEPTH)> in,
+    q: unsigned<8> out
 }
 impl<DEPTH: integer> Memory<DEPTH> {
-    q = unsigned[8](addr);
+    q = unsigned<8>(addr);
 }
 
 #[test]
@@ -48,7 +48,7 @@ impl StdNumericTest {
     assert!(min(5, 5) == 5 and max(5, 5) == 5, "equal operands");
 
     // The width actually applied to a port, not just the number returned.
-    let addr: unsigned[4] = 9;
+    let addr: unsigned<4> = 9;
     let m: Memory<DEPTH = 10> = { .addr = addr };
     await 1ns;
     assert!(m.q == 9, "clog2(10) = 4 bits carries the value");

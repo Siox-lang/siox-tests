@@ -15,7 +15,7 @@
 // the values are signed. A design could therefore pass its own testbench and
 // be wrong in hardware, which is the worst shape this can take.
 //
-// The existing coverage missed it because it exercised `abs` on a `signed[8]`
+// The existing coverage missed it because it exercised `abs` on a `signed<8>`
 // (which dispatches signed's `Ord` and never reaches this path) and on a
 // literal (which const-folds).
 //
@@ -37,38 +37,38 @@ fn clamp(v: integer, lo: integer, hi: integer) -> integer {
 
 entity Calc {
     // std's helpers on a negative kernel integer.
-    stdAbs: signed[16] out,
-    stdMin: signed[16] out,
-    stdMax: signed[16] out,
+    stdAbs: signed<16> out,
+    stdMin: signed<16> out,
+    stdMax: signed<16> out,
     // The same, written by hand.
-    ownAbs: signed[16] out,
-    ownNeg: unsigned[8] out,
-    ownClampLow: signed[16] out,
-    ownClampHigh: signed[16] out,
-    ownClampMid: signed[16] out,
+    ownAbs: signed<16> out,
+    ownNeg: unsigned<8> out,
+    ownClampLow: signed<16> out,
+    ownClampHigh: signed<16> out,
+    ownClampMid: signed<16> out,
     // The control: the identical comparison with no call around it, which was
     // always right and must stay so.
-    inlineNeg: unsigned[8] out,
+    inlineNeg: unsigned<8> out,
     // And a positive argument, so the fix cannot be "always signed" hiding a
     // second error.
-    posAbs: signed[16] out
+    posAbs: signed<16> out
 }
 impl Calc {
     let n: integer = 0 - 5;
     let p: integer = 7;
 
-    stdAbs = signed[16](abs(n));
-    stdMin = signed[16](min(127, n));
-    stdMax = signed[16](max(0 - 128, n));
+    stdAbs = signed<16>(abs(n));
+    stdMin = signed<16>(min(127, n));
+    stdMax = signed<16>(max(0 - 128, n));
 
-    ownAbs = signed[16](myabs(n));
+    ownAbs = signed<16>(myabs(n));
     ownNeg = if isneg(n) == 1 { 1 } else { 0 };
-    ownClampLow  = signed[16](clamp(n, 0 - 2, 3));
-    ownClampHigh = signed[16](clamp(200, 0 - 2, 3));
-    ownClampMid  = signed[16](clamp(1, 0 - 2, 3));
+    ownClampLow  = signed<16>(clamp(n, 0 - 2, 3));
+    ownClampHigh = signed<16>(clamp(200, 0 - 2, 3));
+    ownClampMid  = signed<16>(clamp(1, 0 - 2, 3));
 
     inlineNeg = if n < 0 { 1 } else { 0 };
-    posAbs = signed[16](myabs(p));
+    posAbs = signed<16>(myabs(p));
 }
 
 #[test]
@@ -104,7 +104,7 @@ impl IntegerParamSignedTest {
     assert!(myabs(n) == 5, "and on a user abs");
     assert!(min(127, n) == -5, "and on min");
     assert!(clamp(n, 0 - 2, 3) == -2, "and on clamping up to the low bound");
-    assert!(signed[16](abs(n)) == c.stdAbs, "both engines agree on abs");
-    assert!(signed[16](myabs(n)) == c.ownAbs, "and on a user abs");
-    assert!(signed[16](min(127, n)) == c.stdMin, "and on min");
+    assert!(signed<16>(abs(n)) == c.stdAbs, "both engines agree on abs");
+    assert!(signed<16>(myabs(n)) == c.ownAbs, "and on a user abs");
+    assert!(signed<16>(min(127, n)) == c.stdMin, "and on min");
 }

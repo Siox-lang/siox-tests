@@ -2,10 +2,10 @@ module examples::register;
 use std::bits::unsigned;
 
 pub entity Register<W: integer> {
-    clk: Bit in, reset: Bit in, d: unsigned[W] in, q: unsigned[W] out
+    clk: Bit in, reset: Bit in, d: unsigned<W> in, q: unsigned<W> out
 }
 impl<W: integer> Register<W> {
-    let state: unsigned[W] = 0;
+    let state: unsigned<W> = 0;
     capture: process {
         if clk.rising() {
             if reset { state = 0; } else { state = d; }
@@ -18,8 +18,8 @@ impl<W: integer> Register<W> {
 impl RegisterExampleTest {
     let clk: Bit = '0';
     let reset: Bit = '0';
-    let d: unsigned[8] = 0;
-    let q: unsigned[8];
+    let d: unsigned<8> = 0;
+    let q: unsigned<8>;
     let dut: Register<W = 8> = { .clk = clk, .reset = reset, .d = d, .q = q };
     assert!(q == 0, "initial register state");
     d = 42;

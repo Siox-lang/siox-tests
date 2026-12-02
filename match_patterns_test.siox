@@ -7,7 +7,7 @@ module match_patterns_test;
 
 const DEPTH: integer = 8;
 
-fn decode(op: unsigned[4]) -> integer {
+fn decode(op: unsigned<4>) -> integer {
     match op {
         "00--" => { return 1; }
         "01-1" => { return 2; }
@@ -24,7 +24,7 @@ fn bucket(n: integer) -> integer {
     return 9;
 }
 
-entity Decoder { op: unsigned[4] in, n: integer in, kind: integer out, slot: integer out }
+entity Decoder { op: unsigned<4> in, n: integer in, kind: integer out, slot: integer out }
 
 impl Decoder {
     kind = decode(op);
@@ -35,7 +35,7 @@ impl Decoder {
 entity MatchPatternsTest {}
 
 impl MatchPatternsTest {
-    let op: unsigned[4] = 0;
+    let op: unsigned<4> = 0;
     let n: integer = 0;
     let kind: integer;
     let slot: integer;
@@ -49,7 +49,7 @@ impl MatchPatternsTest {
         op = "0X11"; n = 12; await 1ns;
         assert!(kind == 0 and slot == 2, "a metavalue falls through to _");
 
-        let h: unsigned[4] = "0H11";
+        let h: unsigned<4> = "0H11";
         assert!(decode(h) == 2 and bucket(8) == 2, "testbench agrees");
         let t: time = 15ns;
         let window: integer = match t { 0ns..9ns => 1, 10ns..19ns => 2, _ => 3 };

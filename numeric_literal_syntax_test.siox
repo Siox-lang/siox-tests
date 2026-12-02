@@ -8,10 +8,10 @@ const REAL_VALUE: real = 1_000.25_5;
 entity NumericLiteralSyntaxTest {}
 
 impl NumericLiteralSyntaxTest {
-    let wide: unsigned[1_28] = 0xffff_ffff_ffff_ffff_ffff_ffff_ffff_ffff;
+    let wide: unsigned<1_28> = 0xffff_ffff_ffff_ffff_ffff_ffff_ffff_ffff;
     let based_range: Bit[0x3..0x0] = "1010";
-    let named_width: unsigned[WIDTH] = 0;
-    let based_width: unsigned[0x80] = 0;
+    let named_width: unsigned<WIDTH> = 0;
+    let based_width: unsigned<0x80> = 0;
     let real_value: real = REAL_VALUE;
 
     assert!(wide'length == 128, "underscored width");

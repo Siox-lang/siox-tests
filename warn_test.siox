@@ -1,12 +1,12 @@
 module examples::warn_test;
 
-entity Chk { x: unsigned[8] in, y: unsigned[8] out }
+entity Chk { x: unsigned<8> in, y: unsigned<8> out }
 impl Chk { y = x; }
 
 #[test]
 entity WarnTest {}
 impl WarnTest {
-    let x: unsigned[8] = 200; let y: unsigned[8];
+    let x: unsigned<8> = 200; let y: unsigned<8>;
     let d: Chk = { .x = x, .y = y };
     await 1ns;
     // A non-fatal check: x is high but the test still passes.

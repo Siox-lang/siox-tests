@@ -2,70 +2,70 @@
 module hardware_array_calls_test;
 use std::bits::unsigned;
 
-struct Tagged { pub word: unsigned[128], pub tag: Char }
+struct Tagged { pub word: unsigned<128>, pub tag: Char }
 
-const TABLE: unsigned[8][2] = [13, 17];
+const TABLE: unsigned<8>[2] = [13, 17];
 extern "C" { fn labs(x: integer) -> integer; }
 fn twice_integer(v: integer[2]) -> integer { return v[0] + v[0]; }
 fn identity<T>(value: T) -> T { return value; }
 
-fn pick(v: unsigned[8][2], i: integer) -> unsigned[8] { return v[i]; }
-fn relay(v: unsigned[8][2], i: integer) -> unsigned[8] { return pick(v, i); }
-fn make(a: unsigned[8]) -> unsigned[8][2] {
+fn pick(v: unsigned<8>[2], i: integer) -> unsigned<8> { return v[i]; }
+fn relay(v: unsigned<8>[2], i: integer) -> unsigned<8> { return pick(v, i); }
+fn make(a: unsigned<8>) -> unsigned<8>[2] {
     if a > 0 { return [a, a + 1]; }
     return [7, 8];
 }
-fn through_local(v: unsigned[8][2], i: integer) -> unsigned[8] {
-    let saved: unsigned[8][2] = v;
+fn through_local(v: unsigned<8>[2], i: integer) -> unsigned<8> {
+    let saved: unsigned<8>[2] = v;
     return relay(saved, i);
 }
-fn bit_pick(v: unsigned[8][2], i: integer, bit: integer) -> unsigned[1] {
-    return unsigned[1](v[i][bit]);
+fn bit_pick(v: unsigned<8>[2], i: integer, bit: integer) -> unsigned<1> {
+    return unsigned<1>(v[i][bit]);
 }
-fn nibble(v: unsigned[7..0][2], i: integer) -> unsigned[4] { return v[i][..4]; }
-fn reversed(v: unsigned[8][2], i: integer) -> unsigned[4] { return v[i][0..3]; }
+fn nibble(v: unsigned<7..0>[2], i: integer) -> unsigned<4> { return v[i][..4]; }
+fn reversed(v: unsigned<8>[2], i: integer) -> unsigned<4> { return v[i][0..3]; }
 fn select_tagged(v: Tagged[2], i: integer) -> Tagged { return v[i]; }
 fn tag(v: Tagged) -> Char { return v.tag; }
-fn nested(v: unsigned[128][-1..0][3..2], row: integer, col: integer) -> unsigned[128] {
+fn nested(v: unsigned<128>[-1..0][3..2], row: integer, col: integer) -> unsigned<128> {
     return v[row][col];
 }
-fn nested_alias(v: unsigned[128][-1..0][3..2], row: integer, col: integer) -> unsigned[128] {
-    let selected: unsigned[128][-1..0] = v[row];
+fn nested_alias(v: unsigned<128>[-1..0][3..2], row: integer, col: integer) -> unsigned<128> {
+    let selected: unsigned<128>[-1..0] = v[row];
     return selected[col];
 }
-fn bounds(v: unsigned[128][-1..0][3..2], row: integer) -> Bool {
+fn bounds(v: unsigned<128>[-1..0][3..2], row: integer) -> Bool {
     return v'left == 3 and v'right == 2 and v'ascending == false
         and v'length == 2 and v[row]'left == -1 and v[row]'right == 0;
 }
 impl Tagged {
-    pub fn combine(v: unsigned[8][2], i: integer) -> unsigned[128] {
-        return self.word + unsigned[128](pick(v, i));
+    pub fn combine(v: unsigned<8>[2], i: integer) -> unsigned<128> {
+        return self.word + unsigned<128>(pick(v, i));
     }
 }
 
 entity ArrayCalls {
-    a: unsigned[8] in,
+    a: unsigned<8> in,
     index: integer in,
     enabled: Bool in,
     n: integer in,
-    via_return: unsigned[8] out,
-    via_local: unsigned[8] out,
-    via_literal: unsigned[8] out,
-    via_constant: unsigned[8] out,
+    via_return: unsigned<8> out,
+    via_local: unsigned<8> out,
+    via_literal: unsigned<8> out,
+    via_constant: unsigned<8> out,
     via_foreign: integer out,
     negative_literal: integer out,
-    selected_bit: unsigned[1] out,
-    selected_nibble: unsigned[4] out,
-    reversed_nibble: unsigned[4] out,
+    selected_bit: unsigned<1> out,
+    selected_nibble: unsigned<4> out,
+    reversed_nibble: unsigned<4> out,
     selected_tag: Char out,
-    wide: unsigned[128] out,
-    wide_alias: unsigned[128] out,
-    via_method: unsigned[128] out,
+    wide: unsigned<128> out,
+    wide_alias: unsigned<128> out,
+    via_method: unsigned<128> out,
     shape_ok: Bool out
 }
 impl ArrayCalls {
-    let data: unsigned[8][2] = [4, 9];
-    let matrix: unsigned[128][-1..0][3..2] = [
+    let data: unsigned<8>[2] = [4, 9];
+    let matrix: unsigned<128>[-1..0][3..2] = [
         [170141183460469231731687303715884105729, 170141183460469231731687303715884105730],
         [170141183460469231731687303715884105731, 170141183460469231731687303715884105732]
     ];
@@ -100,7 +100,7 @@ impl ArrayCalls {
 #[test]
 entity HardwareArrayCallsTest {}
 impl HardwareArrayCallsTest {
-    let a: unsigned[8] = 10;
+    let a: unsigned<8> = 10;
     let index: integer = 999;
     let enabled: Bool = false;
     let n: integer = -10;

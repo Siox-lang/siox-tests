@@ -4,12 +4,12 @@ use std::bits::unsigned;
 use std::ops::{Index, IndexAssign, Range};
 
 struct Pair {
-    pub first: unsigned[8],
-    pub second: unsigned[8]
+    pub first: unsigned<8>,
+    pub second: unsigned<8>
 }
 
 impl Index<integer, unsigned> for Pair {
-    fn index(index: integer) -> unsigned[8] {
+    fn index(index: integer) -> unsigned<8> {
         if index == 0 {
             return self.first;
         }
@@ -18,7 +18,7 @@ impl Index<integer, unsigned> for Pair {
 }
 
 impl Index<Range, unsigned> for Pair {
-    fn index(index: Range) -> unsigned[8] {
+    fn index(index: Range) -> unsigned<8> {
         if index.left == 0 and index.right == 0 {
             return self.first;
         }
@@ -27,7 +27,7 @@ impl Index<Range, unsigned> for Pair {
 }
 
 impl IndexAssign<integer, unsigned> for Pair {
-    fn index_assign(index: integer, value: unsigned[8]) {
+    fn index_assign(index: integer, value: unsigned<8>) {
         if index == 0 {
             self.first = value;
         } else {
@@ -37,11 +37,11 @@ impl IndexAssign<integer, unsigned> for Pair {
 }
 
 entity IndexedPair {
-    first: unsigned[8] in,
-    second: unsigned[8] in,
-    select: unsigned[1] in,
-    selected: unsigned[8] out,
-    ranged: unsigned[8] out
+    first: unsigned<8> in,
+    second: unsigned<8> in,
+    select: unsigned<1> in,
+    selected: unsigned<8> out,
+    ranged: unsigned<8> out
 }
 
 impl IndexedPair {
@@ -56,11 +56,11 @@ impl IndexedPair {
 entity IndexOverloadTest {}
 
 impl IndexOverloadTest {
-    let first: unsigned[8];
-    let second: unsigned[8];
-    let select: unsigned[1];
-    let selected: unsigned[8];
-    let ranged: unsigned[8];
+    let first: unsigned<8>;
+    let second: unsigned<8>;
+    let select: unsigned<1>;
+    let selected: unsigned<8>;
+    let ranged: unsigned<8>;
 
     let dut: IndexedPair = {
         .first = first,

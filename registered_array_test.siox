@@ -26,29 +26,29 @@ module registered_array_test;
 use std::bits::unsigned;
 use std::logic::Bit;
 
-fn constant2() -> unsigned[8][2] { return [3, 4]; }
-fn scaled2(k: unsigned[8]) -> unsigned[8][2] { return [k, k * 2]; }
-fn passthru2(v: unsigned[8][2]) -> unsigned[8][2] { return v; }
+fn constant2() -> unsigned<8>[2] { return [3, 4]; }
+fn scaled2(k: unsigned<8>) -> unsigned<8>[2] { return [k, k * 2]; }
+fn passthru2(v: unsigned<8>[2]) -> unsigned<8>[2] { return v; }
 
 entity Regs {
     clk: Bit in,
-    din: unsigned[8] in,
-    fromArray: unsigned[16] out,   // registered from another array
-    fromLit: unsigned[16] out,     // registered from a literal
-    fromCall: unsigned[16] out,    // registered from a call
-    fromScaled: unsigned[16] out,  // registered from a call with an argument
-    fromThru: unsigned[16] out,    // a call that returns its own parameter
-    stage: unsigned[16] out,       // a two-deep pipeline of arrays
-    combCall: unsigned[16] out     // the same call, driven combinationally
+    din: unsigned<8> in,
+    fromArray: unsigned<16> out,   // registered from another array
+    fromLit: unsigned<16> out,     // registered from a literal
+    fromCall: unsigned<16> out,    // registered from a call
+    fromScaled: unsigned<16> out,  // registered from a call with an argument
+    fromThru: unsigned<16> out,    // a call that returns its own parameter
+    stage: unsigned<16> out,       // a two-deep pipeline of arrays
+    combCall: unsigned<16> out     // the same call, driven combinationally
 }
 impl Regs {
-    let src: unsigned[8][2] = [7, 8];
+    let src: unsigned<8>[2] = [7, 8];
 
-    let a: unsigned[8][2] = [0, 0];
-    let b: unsigned[8][2] = [0, 0];
-    let c: unsigned[8][2] = [0, 0];
-    let d: unsigned[8][2] = [0, 0];
-    let e: unsigned[8][2] = [0, 0];
+    let a: unsigned<8>[2] = [0, 0];
+    let b: unsigned<8>[2] = [0, 0];
+    let c: unsigned<8>[2] = [0, 0];
+    let d: unsigned<8>[2] = [0, 0];
+    let e: unsigned<8>[2] = [0, 0];
 
     if clk.rising() {
         a = src;
@@ -57,37 +57,37 @@ impl Regs {
         d = scaled2(din);
         e = passthru2(src);
     }
-    fromArray = unsigned[16](a[0]) * 10 + unsigned[16](a[1]);
-    fromLit = unsigned[16](b[0]) * 10 + unsigned[16](b[1]);
-    fromCall = unsigned[16](c[0]) * 10 + unsigned[16](c[1]);
-    fromScaled = unsigned[16](d[0]) * 10 + unsigned[16](d[1]);
-    fromThru = unsigned[16](e[0]) * 10 + unsigned[16](e[1]);
+    fromArray = unsigned<16>(a[0]) * 10 + unsigned<16>(a[1]);
+    fromLit = unsigned<16>(b[0]) * 10 + unsigned<16>(b[1]);
+    fromCall = unsigned<16>(c[0]) * 10 + unsigned<16>(c[1]);
+    fromScaled = unsigned<16>(d[0]) * 10 + unsigned<16>(d[1]);
+    fromThru = unsigned<16>(e[0]) * 10 + unsigned<16>(e[1]);
 
     // The combinational counterpart of `fromCall` uses the same canonical
     // aggregate writer and needs direct native coverage too.
-    let cb: unsigned[8][2];
+    let cb: unsigned<8>[2];
     cb = constant2();
-    combCall = unsigned[16](cb[0]) * 10 + unsigned[16](cb[1]);
+    combCall = unsigned<16>(cb[0]) * 10 + unsigned<16>(cb[1]);
 
     // A pipeline: one array feeding the next on the same edge, which is what
     // makes the pre-commit read matter — `p2` must take `p1`'s *old* value.
-    let p1: unsigned[8][2] = [0, 0];
-    let p2: unsigned[8][2] = [0, 0];
+    let p1: unsigned<8>[2] = [0, 0];
+    let p2: unsigned<8>[2] = [0, 0];
     if clk.rising() {
         p1 = [din, din];
         p2 = p1;
     }
-    stage = unsigned[16](p2[0]) * 10 + unsigned[16](p2[1]);
+    stage = unsigned<16>(p2[0]) * 10 + unsigned<16>(p2[1]);
 }
 
 #[test]
 entity RegisteredArrayTest {}
 impl RegisteredArrayTest {
     let clk: Bit = '0';
-    let din: unsigned[8] = 5;
-    let fromArray: unsigned[16]; let fromLit: unsigned[16]; let fromCall: unsigned[16];
-    let fromScaled: unsigned[16]; let fromThru: unsigned[16]; let stage: unsigned[16];
-    let combCall: unsigned[16];
+    let din: unsigned<8> = 5;
+    let fromArray: unsigned<16>; let fromLit: unsigned<16>; let fromCall: unsigned<16>;
+    let fromScaled: unsigned<16>; let fromThru: unsigned<16>; let stage: unsigned<16>;
+    let combCall: unsigned<16>;
     let r: Regs = {
         .clk = clk, .din = din,
         .fromArray = fromArray, .fromLit = fromLit, .fromCall = fromCall,

@@ -6,12 +6,12 @@ module examples::hierarchy_test;
 
 use std::bits::unsigned;
 
-entity Add1 { a: unsigned[8] in, y: unsigned[8] out }
+entity Add1 { a: unsigned<8> in, y: unsigned<8> out }
 impl Add1 { y = a + 1; }
 
-entity Add2 { a: unsigned[8] in, y: unsigned[8] out }
+entity Add2 { a: unsigned<8> in, y: unsigned<8> out }
 impl Add2 {
-    let mid: unsigned[8];
+    let mid: unsigned<8>;
     let s1: Add1 = { .a = a, .y = mid };
     let s2: Add1 = { .a = mid, .y = y };
 }
@@ -19,8 +19,8 @@ impl Add2 {
 #[test]
 entity HierTest {}
 impl HierTest {
-    let a: unsigned[8] = 10;
-    let y: unsigned[8];
+    let a: unsigned<8> = 10;
+    let y: unsigned<8>;
     let dut: Add2 = { .a = a, .y = y };
     await 1ns;
     assert!(y == 12, "10 + 2 == 12 through two nested Add1 instances");

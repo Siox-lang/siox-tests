@@ -26,7 +26,7 @@ module connected_struct_initializer_test;
 
 use std::bits::unsigned;
 
-struct Packet { pub id: unsigned[8], pub payload: unsigned[32] }
+struct Packet { pub id: unsigned<8>, pub payload: unsigned<32> }
 
 entity Pass {
     inp: Packet in,

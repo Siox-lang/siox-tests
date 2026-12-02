@@ -1,7 +1,7 @@
 module initializer_cfg_test;
 use std::bits::unsigned;
 
-struct Packet { pub n: integer, pub data: unsigned[128], pub mark: Logic }
+struct Packet { pub n: integer, pub data: unsigned<128>, pub mark: Logic }
 fn accumulate(seed: integer) -> integer {
     let total: integer = seed;
     for i in 0..3 { total = total + i; }
@@ -20,7 +20,7 @@ fn publish(target: Bit) -> integer {
     await target == '1';
     return 9;
 }
-entity Probe { packet: Packet in, n: integer out, data: unsigned[128] out, mark: Logic out }
+entity Probe { packet: Packet in, n: integer out, data: unsigned<128> out, mark: Logic out }
 impl Probe { n = packet.n; data = packet.data; mark = packet.mark; }
 
 #[test] entity InitializerCfgTest {}

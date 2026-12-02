@@ -29,14 +29,14 @@ extern "C" {
 }
 
 entity Calc {
-    rootIsFour: unsigned[8] out,
-    absIsTwoAndAHalf: unsigned[8] out,
-    powIsExact: unsigned[8] out,
-    rootAsInt: unsigned[8] out,
-    powScaled: unsigned[8] out,
-    mixedArgs: unsigned[8] out,
-    integerOnly: unsigned[8] out,
-    twoReals: unsigned[8] out
+    rootIsFour: unsigned<8> out,
+    absIsTwoAndAHalf: unsigned<8> out,
+    powIsExact: unsigned<8> out,
+    rootAsInt: unsigned<8> out,
+    powScaled: unsigned<8> out,
+    mixedArgs: unsigned<8> out,
+    integerOnly: unsigned<8> out,
+    twoReals: unsigned<8> out
 }
 impl Calc {
     // A C call is a driver, not a foldable initializer (`E-P021`), so each
@@ -44,7 +44,7 @@ impl Calc {
     let r: real;
     r = sqrt(16.0);
     rootIsFour = if r == 4.0 { 1 } else { 0 };
-    rootAsInt = unsigned[8](integer(r));
+    rootAsInt = unsigned<8>(integer(r));
 
     let a: real;
     a = fabs(0.0 - 2.5);
@@ -53,22 +53,22 @@ impl Calc {
     let p: real;
     p = pow(2.0, 10.0);
     powIsExact = if p == 1024.0 { 1 } else { 0 };
-    powScaled = unsigned[8](integer(p / 8.0));
+    powScaled = unsigned<8>(integer(p / 8.0));
 
     // One double and one int in the same call: the two travel in different
     // registers under the C ABI, so a marshalling slip shows up here and not
     // in the single-type calls above.
     let m: real;
     m = scalbln(3.0, 4);
-    mixedArgs = unsigned[8](integer(m));
+    mixedArgs = unsigned<8>(integer(m));
 
     let i: integer;
     i = labs(0 - 7);
-    integerOnly = unsigned[8](i);
+    integerOnly = unsigned<8>(i);
 
     let f: real;
     f = fmax(2.5, 7.5);
-    twoReals = unsigned[8](integer(f));
+    twoReals = unsigned<8>(integer(f));
 }
 
 #[test]

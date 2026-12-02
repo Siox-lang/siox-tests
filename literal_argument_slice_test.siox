@@ -8,16 +8,16 @@ module literal_argument_slice_test;
 
 use std::bits::unsigned;
 
-fn hi(x: unsigned[8]) -> unsigned[4] { return x[7..4]; }
-fn top(x: unsigned[15..8]) -> unsigned[4] { return x[15..12]; }
-fn msb(x: unsigned[8]) -> Logic { return x[7]; }
+fn hi(x: unsigned<8>) -> unsigned<4> { return x[7..4]; }
+fn top(x: unsigned<15..8>) -> unsigned<4> { return x[15..12]; }
+fn msb(x: unsigned<8>) -> Logic { return x[7]; }
 fn first(x: Logic[4]) -> Logic { return x[0]; }
 
 #[test]
 entity LiteralArgumentSlice {}
 impl LiteralArgumentSlice {
     process {
-        let v: unsigned[8] = 0xA5;
+        let v: unsigned<8> = 0xA5;
         let w: Logic[4] = "0101";
         assert!(hi(0xA5) == hi(v));
         assert!(hi(0xA5) == 10);

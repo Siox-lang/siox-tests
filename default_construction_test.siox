@@ -9,26 +9,26 @@ use std::bits::{unsigned, signed};
 // there, and `Enum::new()` resolved as a variant lookup and failed.
 
 enum Phase { Idle, Run, Done }
-struct Pair { pub a: unsigned[8], pub b: signed[8] }
+struct Pair { pub a: unsigned<8>, pub b: signed<8> }
 
-entity Defaults { e: Phase out, u: unsigned[8] out, s: signed[8] out }
+entity Defaults { e: Phase out, u: unsigned<8> out, s: signed<8> out }
 impl Defaults {
     e = Phase();
-    u = unsigned[8]();
-    s = signed[8]();
+    u = unsigned<8>();
+    s = signed<8>();
 }
 
 #[test]
 entity DefaultConstructionTest {}
 impl DefaultConstructionTest {
     let e: Phase;
-    let u: unsigned[8];
-    let s: signed[8];
+    let u: unsigned<8>;
+    let s: signed<8>;
     let dut: Defaults = { .e = e, .u = u, .s = s };
 
     // Implicit: the declaration alone.
     let ie: Phase;
-    let iu: unsigned[8];
+    let iu: unsigned<8>;
     let ip: Pair;
     assert!(ie == Phase::Idle, "an enum defaults to its first variant");
     assert!(iu == 0, "a vector defaults to zero");
@@ -37,15 +37,15 @@ impl DefaultConstructionTest {
     // Explicit, both spellings, same values.
     let xe: Phase = Phase();
     let ne: Phase = Phase::new();
-    let xu: unsigned[8] = unsigned[8]();
-    let xs: signed[8] = signed[8]();
+    let xu: unsigned<8> = unsigned<8>();
+    let xs: signed<8> = signed<8>();
     let xp: Pair = Pair();
     let np: Pair = Pair::new();
     assert!(xe == Phase::Idle, "T() builds the default");
     assert!(ne == Phase::Idle, "T::new() is the same default");
     assert!(xe == ie, "explicit and implicit agree");
-    assert!(xu == 0, "unsigned[8]() is 0");
-    assert!(xs == 0, "signed[8]() is 0");
+    assert!(xu == 0, "unsigned<8>() is 0");
+    assert!(xs == 0, "signed<8>() is 0");
     assert!(xp.a == 0 and np.b == 0, "struct defaults, both spellings");
 
     await 1ns;

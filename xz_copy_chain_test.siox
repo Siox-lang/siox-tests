@@ -33,7 +33,7 @@ entity Chain {
     from_signal: Logic out,
     from_signal_twice: Logic out,
     // the whole vector, for the testbench to read the same element itself
-    vec: unsigned[4] out
+    vec: unsigned<4> out
 }
 
 impl Chain {
@@ -42,10 +42,10 @@ impl Chain {
     // rather than only when it names a metavalue, reads a clean `'1'` back as
     // `'0'` -- and a vector of only `'0'`s and one `'X'` cannot tell the two
     // rules apart.
-    let mv: unsigned[4] = "1X01";
-    let t: unsigned[4];
-    let u: unsigned[4];
-    let v: unsigned[4];
+    let mv: unsigned<4> = "1X01";
+    let t: unsigned<4>;
+    let u: unsigned<4>;
+    let v: unsigned<4>;
 
     t = mv;   // one hop from the literal
     u = t;    // two hops -- this is the one that used to read back '1'
@@ -64,7 +64,7 @@ impl XzCopyChainTest {
     let from_literal: Logic;
     let from_signal: Logic;
     let from_signal_twice: Logic;
-    let vec: unsigned[4];
+    let vec: unsigned<4>;
 
     let d: Chain = {
         .from_literal = from_literal,

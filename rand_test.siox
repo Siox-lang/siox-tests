@@ -13,33 +13,33 @@ entity RandTest {}
 
 impl RandTest {
     // A user nullary function is the same shape and was equally affected.
-    let k: unsigned[8] = answer();
+    let k: unsigned<8> = answer();
     assert!(k == 42, "a nullary user fn returns its value");
 
     seed(7);
-    let a: unsigned[16] = rand();
-    let b: unsigned[16] = rand();
+    let a: unsigned<16> = rand();
+    let b: unsigned<16> = rand();
     seed(7);
-    let c: unsigned[16] = rand();
+    let c: unsigned<16> = rand();
 
     assert!(a == c, "reseeding reproduces the sequence");
     assert!(a != b, "successive draws advance");
 
     // randint stays inside its inclusive bounds.
-    let r: unsigned[8] = randint(10, 20);
+    let r: unsigned<8> = randint(10, 20);
     assert!(r >= 10, "randint lower bound");
     assert!(r <= 20, "randint upper bound");
 
     // The inclusive full-u64 span used to wrap `(right - left) + 1` to zero
     // and crash in the generated C modulo. It is exactly one raw draw.
     seed(9);
-    let full: unsigned[64] = randint(0, 18446744073709551615);
+    let full: unsigned<64> = randint(0, 18446744073709551615);
     seed(9);
-    let raw: unsigned[64] = rand();
+    let raw: unsigned<64> = rand();
     assert!(full == raw, "full-domain randint avoids a zero modulo");
 
     // Bounds are left/right, so a descending pair names the same value set.
-    let descending: unsigned[8] = randint(20, 10);
+    let descending: unsigned<8> = randint(20, 10);
     assert!(descending >= 10, "descending randint lower bound");
     assert!(descending <= 20, "descending randint upper bound");
 

@@ -1,16 +1,16 @@
 module generic_struct_width_test;
 
-// A struct's value parameters size its fields (`unsigned[D]`,
-// `unsigned[D / 8]`). Through a view-typed port, the instance used to see
+// A struct's value parameters size its fields (`unsigned<D>`,
+// `unsigned<D / 8>`). Through a view-typed port, the instance used to see
 // those fields at width 0: only type parameters were substituted.
 
 use std::bits::unsigned;
 
 struct Bus<A: integer, D: integer> {
-    pub addr: unsigned[A],
-    pub data: unsigned[D],
-    pub strobe: unsigned[D / 8],
-    pub echo: unsigned[D]
+    pub addr: unsigned<A>,
+    pub data: unsigned<D>,
+    pub strobe: unsigned<D / 8>,
+    pub echo: unsigned<D>
 }
 
 view Device<A: integer, D: integer> for Bus<A, D> {
@@ -20,7 +20,7 @@ view Device<A: integer, D: integer> for Bus<A, D> {
 entity Echo { bus: Bus<12, 32> Device }
 impl Echo {
     bus.strobe = 0xF;
-    bus.echo = bus.data + unsigned[32](bus.addr);
+    bus.echo = bus.data + unsigned<32>(bus.addr);
 }
 
 #[test]

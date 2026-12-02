@@ -11,15 +11,15 @@ module generic_standalone_test;
 use std::bits::unsigned;
 
 entity Scaler<N: integer> {
-    a: unsigned[8] in,
+    a: unsigned<8> in,
     // type position: the parameter sets a width
-    wide: unsigned[N] out,
+    wide: unsigned<N> out,
     // value position: the parameter is arithmetic
-    scaled: unsigned[8] out,
+    scaled: unsigned<8> out,
     over: Bit out
 }
 impl<N: integer> Scaler<N> {
-    wide = unsigned[N](a);
+    wide = unsigned<N>(a);
     scaled = a * N + N;
     over = if a > N { '1' } else { '0' };
 }
@@ -27,8 +27,8 @@ impl<N: integer> Scaler<N> {
 // A second generic entity that *is* instantiated, to check the parameter
 // still carries its real value rather than quietly becoming unknown.
 entity Adder<K: integer> {
-    a: unsigned[8] in,
-    y: unsigned[8] out
+    a: unsigned<8> in,
+    y: unsigned<8> out
 }
 impl<K: integer> Adder<K> {
     y = a + K;
@@ -37,7 +37,7 @@ impl<K: integer> Adder<K> {
 #[test]
 entity GenericStandaloneTest {}
 impl GenericStandaloneTest {
-    let a: unsigned[8] = 3;
+    let a: unsigned<8> = 3;
     let three: Adder<K = 3> = { .a = a };
     let ten: Adder<K = 10> = { .a = a };
     await 1ns;

@@ -25,22 +25,22 @@ use std::logic::Bit;
 use std::bits::unsigned;
 
 entity Cmp {
-    sel: unsigned[4] in,
+    sel: unsigned<4> in,
     lt: Bit out, le: Bit out, gt: Bit out, ge: Bit out, eq: Bit out, ne: Bit out
 }
 
 impl Cmp {
     // Numerically 8 on the value plane, so an unguarded `<` against 12 answers
     // true rather than false.
-    let x: unsigned[8] = "0000X000";
-    let u: unsigned[8] = "0000U100";
-    let z: unsigned[8] = "0000Z100";
-    let h: unsigned[8] = "0000H000";   // weak 1: numerically 8, and definite
-    let b: unsigned[8] = "00001100";   // 12
+    let x: unsigned<8> = "0000X000";
+    let u: unsigned<8> = "0000U100";
+    let z: unsigned<8> = "0000Z100";
+    let h: unsigned<8> = "0000H000";   // weak 1: numerically 8, and definite
+    let b: unsigned<8> = "00001100";   // 12
 
     // `a` is driven, not declared with a literal: its companion does not exist
     // until propagation.
-    let a: unsigned[8];
+    let a: unsigned<8>;
     a = match sel {
         0 => x,
         1 => u,
@@ -60,7 +60,7 @@ impl Cmp {
 entity XzCompareTest {}
 
 impl XzCompareTest {
-    let sel: unsigned[4] = 0;
+    let sel: unsigned<4> = 0;
     let lt: Bit; let le: Bit; let gt: Bit; let ge: Bit; let eq: Bit; let ne: Bit;
     let d: Cmp = {
         .sel = sel, .lt = lt, .le = le, .gt = gt, .ge = ge, .eq = eq, .ne = ne

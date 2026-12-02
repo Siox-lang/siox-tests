@@ -21,35 +21,35 @@ module aggregate_event_test;
 use std::bits::unsigned;
 use std::logic::Bit;
 
-struct Pkt { pub valid: Bit, pub data: unsigned[8] }
+struct Pkt { pub valid: Bit, pub data: unsigned<8> }
 
 // Nesting, because the leaves of an aggregate are found by walking the
 // flattened signal names: a struct inside a struct, and a struct holding an
 // array, both have to reach every leaf and no others.
-struct Inner { pub a: unsigned[8], pub b: unsigned[8] }
+struct Inner { pub a: unsigned<8>, pub b: unsigned<8> }
 struct Outer { pub flag: Bit, pub inner: Inner }
 
 entity Watch {
     p: Pkt in,
-    xs: unsigned[8][3] in,
+    xs: unsigned<8>[3] in,
     o: Outer in,
     // A sibling whose name shares a prefix with `o`, which a careless scan
     // over flattened names would sweep into `o`'s leaves.
-    op: unsigned[8] in,
-    structAgg: unsigned[8] out,
-    structLeaves: unsigned[8] out,
-    arrayAgg: unsigned[8] out,
-    arrayLeaves: unsigned[8] out,
-    outerAgg: unsigned[8] out,
-    outerLeaves: unsigned[8] out,
-    innerAgg: unsigned[8] out,
-    innerLeaves: unsigned[8] out
+    op: unsigned<8> in,
+    structAgg: unsigned<8> out,
+    structLeaves: unsigned<8> out,
+    arrayAgg: unsigned<8> out,
+    arrayLeaves: unsigned<8> out,
+    outerAgg: unsigned<8> out,
+    outerLeaves: unsigned<8> out,
+    innerAgg: unsigned<8> out,
+    innerLeaves: unsigned<8> out
 }
 impl Watch {
-    let sa: unsigned[8] = 0;
-    let sl: unsigned[8] = 0;
-    let aa: unsigned[8] = 0;
-    let al: unsigned[8] = 0;
+    let sa: unsigned<8> = 0;
+    let sl: unsigned<8> = 0;
+    let aa: unsigned<8> = 0;
+    let al: unsigned<8> = 0;
 
     if p'event { sa = sa + 1; }
     if p.valid'event or p.data'event { sl = sl + 1; }
@@ -57,10 +57,10 @@ impl Watch {
     if xs'event { aa = aa + 1; }
     if xs[0]'event or xs[1]'event or xs[2]'event { al = al + 1; }
 
-    let oa: unsigned[8] = 0;
-    let ol: unsigned[8] = 0;
-    let ia: unsigned[8] = 0;
-    let il: unsigned[8] = 0;
+    let oa: unsigned<8> = 0;
+    let ol: unsigned<8> = 0;
+    let ia: unsigned<8> = 0;
+    let il: unsigned<8> = 0;
 
     if o'event { oa = oa + 1; }
     if o.flag'event or o.inner.a'event or o.inner.b'event { ol = ol + 1; }
@@ -84,9 +84,9 @@ impl Watch {
 entity AggregateEventTest {}
 impl AggregateEventTest {
     let pk: Pkt = { .valid = '0', .data = 0 };
-    let xs: unsigned[8][3] = [1, 2, 3];
+    let xs: unsigned<8>[3] = [1, 2, 3];
     let o: Outer = { .flag = '0', .inner = { .a = 0, .b = 0 } };
-    let op: unsigned[8] = 0;
+    let op: unsigned<8> = 0;
     let w: Watch = { .p = pk, .xs = xs, .o = o, .op = op };
     await 1ns;
 

@@ -10,12 +10,12 @@ use std::fixed::{sfixed, ufixed};
 use std::math::{abs, rem, mod, min, max};
 
 entity SignedOps {
-    a: signed[8] in,
-    m: signed[8] in,
-    magnitude: signed[8] out,
-    remainder: signed[8] out,
-    modulus: signed[8] out,
-    least: signed[8] out
+    a: signed<8> in,
+    m: signed<8> in,
+    magnitude: signed<8> out,
+    remainder: signed<8> out,
+    modulus: signed<8> out,
+    least: signed<8> out
 }
 impl SignedOps {
     magnitude = abs(a);
@@ -27,18 +27,18 @@ impl SignedOps {
 #[test]
 entity AbsRemModTest {}
 impl AbsRemModTest {
-    let a: signed[8] = 0 - 7;
-    let m: signed[8] = 2;
-    let magnitude: signed[8];
-    let remainder: signed[8];
-    let modulus: signed[8];
-    let least: signed[8];
+    let a: signed<8> = 0 - 7;
+    let m: signed<8> = 2;
+    let magnitude: signed<8>;
+    let remainder: signed<8>;
+    let modulus: signed<8>;
+    let least: signed<8>;
     let ops: SignedOps = {
         .a = a, .m = m,
         .magnitude = magnitude, .remainder = remainder, .modulus = modulus,
         .least = least
     };
-    let u: unsigned[8] = 23;
+    let u: unsigned<8> = 23;
     let s: sfixed<8, 4> = sfixed<8, 4>(0.0 - 1.25);
     let f: ufixed<8, 4> = ufixed<8, 4>(2.5);
 

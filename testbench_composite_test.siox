@@ -11,7 +11,7 @@
 //     initializer.
 //   * `x = constant2();` — an array assigned from a call was "unknown signal
 //     `x`". The call-to-literal reduction asked only whether the return named a
-//     field-aggregate struct, and `unsigned[8][2]` heads on `unsigned`, a
+//     field-aggregate struct, and `unsigned<8>[2]` heads on `unsigned`, a
 //     newtype with no named fields.
 //   * `sum2(d)` — an array signal as an argument was "no value named `d`", and
 //   * `sum2([7, 8])` — an array literal as one was "unsupported testbench
@@ -23,31 +23,31 @@ module testbench_composite_test;
 
 use std::bits::unsigned;
 
-struct Pair { pub a: unsigned[8], pub b: unsigned[8] }
+struct Pair { pub a: unsigned<8>, pub b: unsigned<8> }
 
-fn constant2() -> unsigned[8][2] { return [3, 4]; }
-fn sum2(v: unsigned[8][2]) -> unsigned[8] { return v[0] + v[1]; }
-fn makePair(k: unsigned[8]) -> Pair { return Pair { .a = k, .b = k + 1 }; }
-fn takesPair(p: Pair) -> unsigned[8] { return p.a * 10 + p.b; }
+fn constant2() -> unsigned<8>[2] { return [3, 4]; }
+fn sum2(v: unsigned<8>[2]) -> unsigned<8> { return v[0] + v[1]; }
+fn makePair(k: unsigned<8>) -> Pair { return Pair { .a = k, .b = k + 1 }; }
+fn takesPair(p: Pair) -> unsigned<8> { return p.a * 10 + p.b; }
 
 entity Hw {
-    call: unsigned[8] out,    // an array from a call
-    arg: unsigned[8] out,     // an array signal as an argument
-    argLit: unsigned[8] out,  // an array literal as an argument
-    copy: unsigned[8] out,    // an array copied from another
-    structCall: unsigned[8] out,
-    structArg: unsigned[8] out    // a struct literal as an argument
+    call: unsigned<8> out,    // an array from a call
+    arg: unsigned<8> out,     // an array signal as an argument
+    argLit: unsigned<8> out,  // an array literal as an argument
+    copy: unsigned<8> out,    // an array copied from another
+    structCall: unsigned<8> out,
+    structArg: unsigned<8> out    // a struct literal as an argument
 }
 impl Hw {
-    let c: unsigned[8][2];
+    let c: unsigned<8>[2];
     c = constant2();
     call = c[0] * 10 + c[1];
 
-    let d: unsigned[8][2] = [7, 8];
+    let d: unsigned<8>[2] = [7, 8];
     arg = sum2(d);
     argLit = sum2([1, 2]);
 
-    let cp: unsigned[8][2];
+    let cp: unsigned<8>[2];
     cp = d;
     copy = cp[0] * 10 + cp[1];
 
@@ -60,8 +60,8 @@ impl Hw {
 #[test]
 entity TestbenchCompositeTest {}
 impl TestbenchCompositeTest {
-    let call: unsigned[8]; let arg: unsigned[8]; let argLit: unsigned[8];
-    let copy: unsigned[8]; let structCall: unsigned[8]; let structArg: unsigned[8];
+    let call: unsigned<8>; let arg: unsigned<8>; let argLit: unsigned<8>;
+    let copy: unsigned<8>; let structCall: unsigned<8>; let structArg: unsigned<8>;
     let h: Hw = {
         .call = call, .arg = arg, .argLit = argLit,
         .copy = copy, .structCall = structCall, .structArg = structArg,
@@ -77,19 +77,19 @@ impl TestbenchCompositeTest {
     assert!(structArg == 56, "5 and 6, a struct literal as an argument");
 
     // The testbench engine, evaluating the same forms in C.
-    let tc: unsigned[8][2];
+    let tc: unsigned<8>[2];
     tc = constant2();
-    let td: unsigned[8][2] = [7, 8];
-    let tcp: unsigned[8][2];
+    let td: unsigned<8>[2] = [7, 8];
+    let tcp: unsigned<8>[2];
     tcp = td;
     let tp: Pair = makePair(6);
-    let tcall: unsigned[8]; let targ: unsigned[8]; let targLit: unsigned[8];
-    let tcopy: unsigned[8]; let tstruct: unsigned[8];
+    let tcall: unsigned<8>; let targ: unsigned<8>; let targLit: unsigned<8>;
+    let tcopy: unsigned<8>; let tstruct: unsigned<8>;
     // No spelling of a struct literal reached a struct parameter here: named,
     // named with its own type, and positional all came back as an unsupported
     // expression, the positional one complaining about the width of a part
     // because braces with no field names lex as a concatenation.
-    let targNamed: unsigned[8]; let targTyped: unsigned[8]; let targPos: unsigned[8];
+    let targNamed: unsigned<8>; let targTyped: unsigned<8>; let targPos: unsigned<8>;
     tcall = tc[0] * 10 + tc[1];
     targ = sum2(td);
     targLit = sum2([1, 2]);

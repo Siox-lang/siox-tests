@@ -3,10 +3,10 @@ module tests::partial_range;
 use std::bits::unsigned;
 
 entity PartialRange {
-    value: unsigned[7..0] in,
-    upper: unsigned[4] out,
-    lower: unsigned[4] out,
-    whole: unsigned[8] out
+    value: unsigned<7..0> in,
+    upper: unsigned<4> out,
+    lower: unsigned<4> out,
+    whole: unsigned<8> out
 }
 
 impl PartialRange {
@@ -19,10 +19,10 @@ impl PartialRange {
 entity PartialRangeTest {}
 
 impl PartialRangeTest {
-    let value: unsigned[8];
-    let upper: unsigned[4];
-    let lower: unsigned[4];
-    let whole: unsigned[8];
+    let value: unsigned<8>;
+    let upper: unsigned<4>;
+    let lower: unsigned<4>;
+    let whole: unsigned<8>;
 
     let dut: PartialRange = {
         .value = value,

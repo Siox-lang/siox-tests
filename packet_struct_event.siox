@@ -2,11 +2,11 @@ module examples::packet_struct_event;
 use std::bits::unsigned;
 
 pub enum Kind { Idle, Data }
-pub struct Payload { pub data: unsigned[128], pub kind: Kind }
+pub struct Payload { pub data: unsigned<128>, pub kind: Kind }
 pub struct Packet { pub valid: Bit, pub payload: Payload }
-pub entity PacketMonitor { packet: Packet in, changes: unsigned[8] out, previous: Packet out }
+pub entity PacketMonitor { packet: Packet in, changes: unsigned<8> out, previous: Packet out }
 impl PacketMonitor {
-    let count: unsigned[8] = 0;
+    let count: unsigned<8> = 0;
     let before: Packet;
     observe: process {
         if packet'event { count = count + 1; before = packet'old; }
@@ -57,7 +57,7 @@ impl PacketArrayHistoryTest {
 #[test] entity PacketStructEventTest {}
 impl PacketStructEventTest {
     let packet: Packet = { .valid = '0', .payload = { .data = 0, .kind = Kind::Idle } };
-    let changes: unsigned[8];
+    let changes: unsigned<8>;
     let previous: Packet;
     let dut: PacketMonitor = { .packet = packet, .changes = changes, .previous = previous };
     assert!(changes == 0, "packet starts at its recursive default");

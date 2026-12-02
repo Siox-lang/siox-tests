@@ -6,12 +6,12 @@ const BYTE_RANGE: range = 7..0;
 entity RangedLocalTest {}
 
 impl RangedLocalTest {
-    let wide: unsigned[127..0] = 340282366920938463463374607431768211455;
+    let wide: unsigned<127..0> = 340282366920938463463374607431768211455;
     let descending: Bit[3..0] = "1010";
     let ascending: Bit[0..3] = "0110";
     let named: Bit[BYTE_RANGE] = "11001010";
     let signed_bounds: Bit[1..-1] = "101";
-    let ones: unsigned[4] = 0;
+    let ones: unsigned<4> = 0;
 
     assert!(wide'length == 128, "wide range length");
     assert!(wide'left == 127, "wide range left");

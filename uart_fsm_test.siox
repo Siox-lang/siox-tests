@@ -27,14 +27,14 @@ entity Uart {
     clk: Bit in,
     rst: Bit in,
     send: Bit in,
-    dataIn: unsigned[8] in,
+    dataIn: unsigned<8> in,
     tx: Logic out,
     busy: Bit out
 }
 impl Uart {
     let state: TxState = TxState::Idle;
-    let sh: unsigned[8] = 0;
-    let cnt: unsigned[4] = 0;
+    let sh: unsigned<8> = 0;
+    let cnt: unsigned<4> = 0;
     let txr: Logic = '1';
 
     if clk.rising() {
@@ -71,7 +71,7 @@ impl UartFsmTest {
     let clk: Bit = '0';
     let rst: Bit = '0';
     let send: Bit = '0';
-    let d: unsigned[8] = 0;
+    let d: unsigned<8> = 0;
     let tx: Logic;
     let busy: Bit;
     let u: Uart = { .clk = clk, .rst = rst, .send = send, .dataIn = d,
@@ -112,7 +112,7 @@ impl UartResetTest {
     let clk: Bit = '0';
     let rst: Bit = '0';
     let send: Bit = '0';
-    let d: unsigned[8] = 0;
+    let d: unsigned<8> = 0;
     let tx: Logic;
     let busy: Bit;
     let u: Uart = { .clk = clk, .rst = rst, .send = send, .dataIn = d,

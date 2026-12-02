@@ -16,16 +16,16 @@ module registered_struct_test;
 use std::bits::unsigned;
 use std::logic::Bit;
 
-struct Entry { pub tag: unsigned[4], pub data: unsigned[8] }
+struct Entry { pub tag: unsigned<4>, pub data: unsigned<8> }
 
 // One pipeline stage: the whole entry is registered on the edge, as a unit.
 entity Stage {
     clk: Bit in,
     en: Bit in,
-    tagIn: unsigned[4] in,
-    dataIn: unsigned[8] in,
-    tagOut: unsigned[4] out,
-    dataOut: unsigned[8] out
+    tagIn: unsigned<4> in,
+    dataIn: unsigned<8> in,
+    tagOut: unsigned<4> out,
+    dataOut: unsigned<8> out
 }
 impl Stage {
     let held: Entry;
@@ -41,10 +41,10 @@ impl Stage {
 entity Slots {
     clk: Bit in,
     sel: Bit in,
-    tagIn: unsigned[4] in,
-    dataIn: unsigned[8] in,
-    d0: unsigned[8] out, t0: unsigned[4] out,
-    d1: unsigned[8] out, t1: unsigned[4] out
+    tagIn: unsigned<4> in,
+    dataIn: unsigned<8> in,
+    d0: unsigned<8> out, t0: unsigned<4> out,
+    d1: unsigned<8> out, t1: unsigned<4> out
 }
 impl Slots {
     let mem: Entry[2];
@@ -61,10 +61,10 @@ entity RegisteredStructTest {}
 impl RegisteredStructTest {
     let clk: Bit = '0';
     let en: Bit = '0';
-    let ti: unsigned[4] = 0;
-    let di: unsigned[8] = 0;
-    let to: unsigned[4];
-    let dof: unsigned[8];
+    let ti: unsigned<4> = 0;
+    let di: unsigned<8> = 0;
+    let to: unsigned<4>;
+    let dof: unsigned<8>;
     let s: Stage = { .clk = clk, .en = en, .tagIn = ti, .dataIn = di,
                      .tagOut = to, .dataOut = dof };
     clk = not clk after 5ns;
@@ -101,10 +101,10 @@ entity RegisteredStructArrayTest {}
 impl RegisteredStructArrayTest {
     let clk: Bit = '0';
     let sel: Bit = '0';
-    let ti: unsigned[4] = 0;
-    let di: unsigned[8] = 0;
-    let d0: unsigned[8]; let t0: unsigned[4];
-    let d1: unsigned[8]; let t1: unsigned[4];
+    let ti: unsigned<4> = 0;
+    let di: unsigned<8> = 0;
+    let d0: unsigned<8>; let t0: unsigned<4>;
+    let d1: unsigned<8>; let t1: unsigned<4>;
     let s: Slots = { .clk = clk, .sel = sel, .tagIn = ti, .dataIn = di,
                      .d0 = d0, .t0 = t0, .d1 = d1, .t1 = t1 };
     clk = not clk after 5ns;
@@ -135,19 +135,19 @@ impl RegisteredStructArrayTest {
 // that, `mem[N] = Entry { .. }` reports "cannot assign to `mem[N]`".
 entity Filled<N: integer> {
     clk: Bit in,
-    base: unsigned[8] in,
-    at0: unsigned[8] out,
-    at2: unsigned[8] out,
-    tag2: unsigned[4] out,
-    picked: unsigned[8] out,
-    pickedTag: unsigned[4] out
+    base: unsigned<8> in,
+    at0: unsigned<8> out,
+    at2: unsigned<8> out,
+    tag2: unsigned<4> out,
+    picked: unsigned<8> out,
+    pickedTag: unsigned<4> out
 }
 impl<N: integer> Filled<N> {
     // Unrolled: every element written by one whole-struct assignment.
     let mem: Entry[3];
     if clk.rising() {
         for i in 0..2 {
-            mem[i] = Entry { .tag = unsigned[4](i), .data = base + unsigned[8](i) };
+            mem[i] = Entry { .tag = unsigned<4>(i), .data = base + unsigned<8>(i) };
         }
     }
     at0 = mem[0].data;
@@ -165,9 +165,9 @@ impl<N: integer> Filled<N> {
 entity RegisteredStructIndexTest {}
 impl RegisteredStructIndexTest {
     let clk: Bit = '0';
-    let base: unsigned[8] = 100;
-    let at0: unsigned[8]; let at2: unsigned[8]; let tag2: unsigned[4];
-    let picked: unsigned[8]; let pickedTag: unsigned[4];
+    let base: unsigned<8> = 100;
+    let at0: unsigned<8>; let at2: unsigned<8>; let tag2: unsigned<4>;
+    let picked: unsigned<8>; let pickedTag: unsigned<4>;
     let f: Filled<N = 2> = { .clk = clk, .base = base, .at0 = at0, .at2 = at2,
                              .tag2 = tag2, .picked = picked, .pickedTag = pickedTag };
     clk = not clk after 5ns;

@@ -13,11 +13,11 @@ use std::bits::unsigned;
 const OK: Bit = '1';
 const WEAK_HIGH: Logic = 'H';
 
-struct Bus { pub sel: Bit, pub wdata: unsigned[8], pub rdata: unsigned[8] }
+struct Bus { pub sel: Bit, pub wdata: unsigned<8>, pub rdata: unsigned<8> }
 view Requester for Bus { sel out, wdata out, rdata in }
 view Completer for Bus { sel in, wdata in, rdata out }
 
-entity Fan { which: unsigned[1] in, wdata: unsigned[8] in, rdata: unsigned[8] out,
+entity Fan { which: unsigned<1> in, wdata: unsigned<8> in, rdata: unsigned<8> out,
              down: Bus[2] Requester, ok: Bit out, pull: Logic out }
 impl Fan {
     for i in 0..1 {
@@ -29,15 +29,15 @@ impl Fan {
     pull = WEAK_HIGH;
 }
 
-entity Leaf { bus: Bus Completer, k: unsigned[8] in }
+entity Leaf { bus: Bus Completer, k: unsigned<8> in }
 impl Leaf { bus.rdata = if bus.sel { bus.wdata + k } else { 0 }; }
 
 #[test]
 entity LibraryGapsTest {}
 impl LibraryGapsTest {
-    let which: unsigned[1] = 1;
-    let wdata: unsigned[8] = 10;
-    let rdata: unsigned[8];
+    let which: unsigned<1> = 1;
+    let wdata: unsigned<8> = 10;
+    let rdata: unsigned<8>;
     let ok: Bit;
     let pull: Logic;
     let wires: Bus[2];

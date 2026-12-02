@@ -8,21 +8,21 @@ module tuple_values_test;
 use std::bits::unsigned;
 
 type Pair<A, B> = (A, B);
-type Tagged = (unsigned[8], Bit);
+type Tagged = (unsigned<8>, Bit);
 
-fn divmod(a: unsigned[8], b: unsigned[8]) -> (unsigned[8], unsigned[8]) {
+fn divmod(a: unsigned<8>, b: unsigned<8>) -> (unsigned<8>, unsigned<8>) {
     return (a / b, a % b);
 }
 
 fn swap<T>(a: T, b: T) -> (T, T) { return (b, a); }
 
-fn split(x: unsigned[8]) -> ((unsigned[4], unsigned[4]), Logic) {
+fn split(x: unsigned<8>) -> ((unsigned<4>, unsigned<4>), Logic) {
     return ((x[7..4], x[3..0]), x[0]);
 }
 
-fn tag(v: unsigned[8]) -> Pair<unsigned[8], Bit> { return (v, '1'); }
+fn tag(v: unsigned<8>) -> Pair<unsigned<8>, Bit> { return (v, '1'); }
 
-entity Div { a: unsigned[8] in, qr: (unsigned[8], unsigned[8]) out, q: unsigned[8] out }
+entity Div { a: unsigned<8> in, qr: (unsigned<8>, unsigned<8>) out, q: unsigned<8> out }
 impl Div {
     qr = divmod(a, 7);
     q = qr.0;
@@ -31,9 +31,9 @@ impl Div {
 #[test]
 entity TupleValues {}
 impl TupleValues {
-    let a: unsigned[8] = 23;
-    let qr: (unsigned[8], unsigned[8]);
-    let q: unsigned[8];
+    let a: unsigned<8> = 23;
+    let qr: (unsigned<8>, unsigned<8>);
+    let q: unsigned<8>;
     let d: Div = { .a = a, .qr = qr, .q = q };
     process {
         await 1ns;
@@ -41,12 +41,12 @@ impl TupleValues {
         assert!(q == 3);
         assert!(qr.1 == 2);
 
-        let p: (unsigned[8], unsigned[8]) = swap(3, 4);
+        let p: (unsigned<8>, unsigned<8>) = swap(3, 4);
         assert!(p == (4, 3));
         assert!(p != (3, 4));
 
-        let x: unsigned[8] = 0xA5;
-        let n: ((unsigned[4], unsigned[4]), Logic) = split(x);
+        let x: unsigned<8> = 0xA5;
+        let n: ((unsigned<4>, unsigned<4>), Logic) = split(x);
         assert!(n.0.0 == 10);
         assert!(n.0.1 == 5);
         assert!(n.1 == '1');

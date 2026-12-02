@@ -3,27 +3,27 @@ use std::bits::{signed, unsigned};
 use std::logic::Logic;
 enum Color { Red, Green, Blue }
 
-fn neg(v: signed[8]) -> signed[8] { return 0 - v; }
+fn neg(v: signed<8>) -> signed<8> { return 0 - v; }
 fn pick() -> Color { return Color::Green; }
 fn lg() -> Logic { return 'Z'; }
 
 // The same call in hardware: the DUT compares a call result, so both engines
 // exercise the return type's width and family.
-entity Cmp { v: signed[8] in, lt: unsigned[8] out }
+entity Cmp { v: signed<8> in, lt: unsigned<8> out }
 impl Cmp { lt = if neg(v) < 0 { 1 } else { 0 }; }
 
 #[test]
 entity T {}
 impl T {
-    let s: signed[8] = 5;
+    let s: signed<8> = 5;
     await 1ns;
     // Each call's declared return type should apply at the call site.
     // A call's declared return type applies at the call site: a signed result
     // is a value not a bit pattern, and an enum result is its symbol. Bound to
     // a typed local these were already right; used directly they were not.
-    let lt: unsigned[8];
+    let lt: unsigned<8>;
     let c: Cmp = { .v = s, .lt = lt };
-    let ns: signed[8] = neg(s);
+    let ns: signed<8> = neg(s);
     assert!(ns < 0, "a signed return is negative through a local");
     assert!(neg(s) == ns, "and the direct call agrees");
     // Ordering, not just equality: the result wraps to its declared width, so

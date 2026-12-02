@@ -1,9 +1,9 @@
 module examples::division_zero_test;
 
 entity Divider {
-    numerator: unsigned[16] in,
-    denominator: unsigned[16] in,
-    quotient: unsigned[16] out
+    numerator: unsigned<16> in,
+    denominator: unsigned<16> in,
+    quotient: unsigned<16> out
 }
 
 impl Divider {
@@ -14,9 +14,9 @@ impl Divider {
 entity DivisionZeroTest {}
 
 impl DivisionZeroTest {
-    let numerator: unsigned[16];
-    let denominator: unsigned[16];
-    let quotient: unsigned[16];
+    let numerator: unsigned<16>;
+    let denominator: unsigned<16>;
+    let quotient: unsigned<16>;
     let dut: Divider = {
         .numerator = numerator,
         .denominator = denominator,

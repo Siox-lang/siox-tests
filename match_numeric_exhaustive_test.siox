@@ -6,10 +6,10 @@ module examples::match_numeric_exhaustive_test;
 // present, so the exhaustive spelling produced a design that could not run.
 
 entity Decode {
-    s: unsigned[2] in,
-    alt: unsigned[8] out,
-    span: unsigned[8] out,
-    whole: unsigned[8] out
+    s: unsigned<2> in,
+    alt: unsigned<8> out,
+    span: unsigned<8> out,
+    whole: unsigned<8> out
 }
 impl Decode {
     // Alternation and range arms, together covering 0..3.
@@ -23,10 +23,10 @@ impl Decode {
 #[test]
 entity MatchNumericExhaustiveTest {}
 impl MatchNumericExhaustiveTest {
-    let s: unsigned[2] = 0;
-    let alt: unsigned[8];
-    let span: unsigned[8];
-    let whole: unsigned[8];
+    let s: unsigned<2> = 0;
+    let alt: unsigned<8>;
+    let span: unsigned<8>;
+    let whole: unsigned<8>;
     let dut: Decode = { .s = s, .alt = alt, .span = span, .whole = whole };
 
     await 1ns;

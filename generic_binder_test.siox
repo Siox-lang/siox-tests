@@ -8,23 +8,23 @@ module generic_binder_test;
 use std::bits::unsigned;
 
 entity Reg<W: integer> {
-    d: unsigned[8] in,
-    q: unsigned[8] out,
+    d: unsigned<8> in,
+    q: unsigned<8> out,
     width: integer out
 }
 
 // Deliberately renamed: the entity calls it `W`, this implementation calls
 // it `M`, and both the value and the width have to follow the rename.
 impl<M: integer> Reg<M> {
-    let store: unsigned[M] = 0;
-    store = unsigned[M](d);
-    q = unsigned[8](store);
+    let store: unsigned<M> = 0;
+    store = unsigned<M>(d);
+    q = unsigned<8>(store);
     width = store'length;
 }
 
 entity Scale<K: integer> {
-    a: unsigned[8] in,
-    y: unsigned[8] out
+    a: unsigned<8> in,
+    y: unsigned<8> out
 }
 impl<K: integer> Scale<K> {
     y = a * K + K;
@@ -32,10 +32,10 @@ impl<K: integer> Scale<K> {
 
 // A renamed binder has to reach *elaboration* too, not just lowering: the
 // argument an instance passes to a child is evaluated there.
-entity Inner<K: integer> { y: unsigned[8] out }
+entity Inner<K: integer> { y: unsigned<8> out }
 impl<K: integer> Inner<K> { y = K * 2; }
 
-entity Outer<N: integer> { y: unsigned[8] out }
+entity Outer<N: integer> { y: unsigned<8> out }
 impl<M: integer> Outer<M> {
     let child: Inner<K = M> = {};
     y = child.y + M;
@@ -44,8 +44,8 @@ impl<M: integer> Outer<M> {
 // Binders bind by position, so this one names the entity's first parameter
 // `B` and its second `A`.
 entity Pair<LO: integer, HI: integer> {
-    lo_out: unsigned[8] out,
-    hi_out: unsigned[8] out
+    lo_out: unsigned<8> out,
+    hi_out: unsigned<8> out
 }
 impl<A: integer, B: integer> Pair<B, A> {
     lo_out = B;
@@ -55,11 +55,11 @@ impl<A: integer, B: integer> Pair<B, A> {
 #[test]
 entity GenericBinderTest {}
 impl GenericBinderTest {
-    let d: unsigned[8] = 200;
+    let d: unsigned<8> = 200;
     let narrow: Reg<W = 4> = { .d = d };
     let wide: Reg<W = 8> = { .d = d };
 
-    let a: unsigned[8] = 3;
+    let a: unsigned<8> = 3;
     let by3: Scale<K = 3> = { .a = a };
     let by5: Scale<K = 5> = { .a = a };
     let nested: Outer<N = 5> = {};

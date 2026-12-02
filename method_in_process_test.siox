@@ -17,25 +17,25 @@ module method_in_process_test;
 use std::bits::unsigned;
 use std::logic::Bit;
 
-struct Counter { pub n: unsigned[8] }
+struct Counter { pub n: unsigned<8> }
 impl Counter {
-    pub fn bump(by: unsigned[8]) { self.n = self.n + by; }
-    pub fn set(x: unsigned[8]) { self.n = x; }
+    pub fn bump(by: unsigned<8>) { self.n = self.n + by; }
+    pub fn set(x: unsigned<8>) { self.n = x; }
 }
 
 // A free function mutating through its argument.
-fn store(c: Counter, x: unsigned[8]) { c.n = x; }
+fn store(c: Counter, x: unsigned<8>) { c.n = x; }
 
 entity Dev {
     clk: Bit in,
     en: Bit in,
-    step: unsigned[8] in,
-    viaMethod: unsigned[8] out,
-    viaControl: unsigned[8] out,
-    viaFree: unsigned[8] out,
-    viaGuarded: unsigned[8] out,
-    guardControl: unsigned[8] out,
-    viaLoop: unsigned[8] out
+    step: unsigned<8> in,
+    viaMethod: unsigned<8> out,
+    viaControl: unsigned<8> out,
+    viaFree: unsigned<8> out,
+    viaGuarded: unsigned<8> out,
+    guardControl: unsigned<8> out,
+    viaLoop: unsigned<8> out
 }
 impl Dev {
     // The shape that produced nothing at all.
@@ -74,7 +74,7 @@ entity MethodInProcessTest {}
 impl MethodInProcessTest {
     let clk: Bit = '0';
     let en: Bit = '0';
-    let step: unsigned[8] = 4;
+    let step: unsigned<8> = 4;
     let d: Dev = { .clk = clk, .en = en, .step = step };
     await 1ns;
 

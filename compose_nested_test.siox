@@ -1,10 +1,10 @@
 module examples::compose_nested_test;
-struct A { pub x: Bit, pub y: unsigned[4] }
-struct B { pub a: A, pub z: unsigned[4] }
-struct C { pub items: A[2], pub tag: unsigned[4] }
-struct D { pub label: Char[3], pub code: unsigned[4] }
+struct A { pub x: Bit, pub y: unsigned<4> }
+struct B { pub a: A, pub z: unsigned<4> }
+struct C { pub items: A[2], pub tag: unsigned<4> }
+struct D { pub label: Char[3], pub code: unsigned<4> }
 
-entity E { v: Bit in, oy: unsigned[4] out, oz: unsigned[4] out }
+entity E { v: Bit in, oy: unsigned<4> out, oz: unsigned<4> out }
 impl E {
     let base: B;
     base = B { .a = A { .x = v, .y = 9 }, .z = 2 };
@@ -17,7 +17,7 @@ impl E {
 entity T {}
 impl T {
     let v: Bit = '1';
-    let oy: unsigned[4]; let oz: unsigned[4];
+    let oy: unsigned<4>; let oz: unsigned<4>;
     let e: E = { .v = v, .oy = oy, .oz = oz };
     // a composed struct as a testbench local
     let loc: B;

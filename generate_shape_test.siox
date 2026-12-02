@@ -20,11 +20,11 @@ use std::logic::Bit;
 // is sized by the same parameter that bounds the loop.
 entity Delay<N: integer> {
     clk: Bit in,
-    d: unsigned[8] in,
-    q: unsigned[8] out
+    d: unsigned<8> in,
+    q: unsigned<8> out
 }
 impl<N: integer> Delay<N> {
-    let s: unsigned[8][N];
+    let s: unsigned<8>[N];
     for i in 0..(N - 1) {
         if clk.rising() {
             if i == 0 { s[0] = d; } else { s[i] = s[i - 1]; }
@@ -34,35 +34,35 @@ impl<N: integer> Delay<N> {
 }
 
 entity Shapes {
-    grid: unsigned[16] out,
-    squares: unsigned[16] out,
-    descending: unsigned[16] out,
-    single: unsigned[16] out,
-    inner: unsigned[16] out
+    grid: unsigned<16> out,
+    squares: unsigned<16> out,
+    descending: unsigned<16> out,
+    single: unsigned<16> out,
+    inner: unsigned<16> out
 }
 impl Shapes {
     // A loop inside a loop. Cell (i, j) holds i * 10 + j, flattened as i*3+j.
     // Sum over i, j in 0..2: 3 * 10 * (0+1+2) + 3 * (0+1+2) = 90 + 9 = 99.
-    let c: unsigned[16][9];
+    let c: unsigned<16>[9];
     for i in 0..2 {
-        for j in 0..2 { c[i * 3 + j] = unsigned[16](i * 10 + j); }
+        for j in 0..2 { c[i * 3 + j] = unsigned<16>(i * 10 + j); }
     }
     grid = c[0]+c[1]+c[2]+c[3]+c[4]+c[5]+c[6]+c[7]+c[8];
 
     // The index as a value, not a subscript: 0+1+4+9+16 = 30.
-    let sq: unsigned[16][5];
-    for i in 0..4 { sq[i] = unsigned[16](i * i); }
+    let sq: unsigned<16>[5];
+    for i in 0..4 { sq[i] = unsigned<16>(i * i); }
     squares = sq[0]+sq[1]+sq[2]+sq[3]+sq[4];
 
     // A range counts down when its bounds do — `3..0` is 3, 2, 1, 0, the same
     // rule that makes `Logic[7..0]` descending. Writing i+1 at each gives
     // 4+3+2+1 = 10, and every element is written exactly once.
-    let dn: unsigned[16][4];
-    for i in 3..0 { dn[i] = unsigned[16](i + 1); }
+    let dn: unsigned<16>[4];
+    for i in 3..0 { dn[i] = unsigned<16>(i + 1); }
     descending = dn[0]+dn[1]+dn[2]+dn[3];
 
     // A range whose bounds are equal is one iteration, not none.
-    let one: unsigned[16][4];
+    let one: unsigned<16>[4];
     single_value: process {
         for k in 0..3 { one[k] = 0; }
         for k in 2..2 { one[k] = 5; }
@@ -72,8 +72,8 @@ impl Shapes {
     // A loop nested inside a clocked block, which unrolls by a different path
     // than a clocked block nested inside a loop. No clock here, so this reads
     // back its power-on value; it exists to pin that the shape elaborates.
-    let acc: unsigned[16][4];
-    for k in 0..3 { acc[k] = unsigned[16](k + 1); }
+    let acc: unsigned<16>[4];
+    for k in 0..3 { acc[k] = unsigned<16>(k + 1); }
     inner = acc[0]+acc[1]+acc[2]+acc[3];
 }
 
@@ -92,8 +92,8 @@ impl GenerateShapeTest {
     // The delay line: a clocked block inside a generate loop. Three stages, so
     // a value fed at edge k emerges at edge k+2.
     let clk: Bit = '0';
-    let d: unsigned[8] = 0;
-    let q: unsigned[8];
+    let d: unsigned<8> = 0;
+    let q: unsigned<8>;
     let u: Delay<N = 3> = { .clk = clk, .d = d, .q = q };
     clk = not clk after 5ns;
 
@@ -116,8 +116,8 @@ impl GenerateShapeTest {
 entity GenerateOneStageTest {}
 impl GenerateOneStageTest {
     let clk: Bit = '0';
-    let d: unsigned[8] = 0;
-    let q: unsigned[8];
+    let d: unsigned<8> = 0;
+    let q: unsigned<8>;
     let u: Delay<N = 1> = { .clk = clk, .d = d, .q = q };
     clk = not clk after 5ns;
 

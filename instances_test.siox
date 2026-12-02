@@ -7,14 +7,14 @@ module examples::instances_test;
 use std::logic::Logic;
 use std::bits::unsigned;
 
-entity Ctr { clk: Bit in, n: unsigned[8] out }
-impl Ctr { let v: unsigned[8] = 0; if clk.rising() { v = v + 1; } n = v; }
+entity Ctr { clk: Bit in, n: unsigned<8> out }
+impl Ctr { let v: unsigned<8> = 0; if clk.rising() { v = v + 1; } n = v; }
 
 #[test]
 entity MI {}
 impl MI {
     let fast: Logic = '0'; let slow: Logic = '0';
-    let nf: unsigned[8]; let ns: unsigned[8];
+    let nf: unsigned<8>; let ns: unsigned<8>;
     let cf: Ctr = { .clk = fast, .n = nf };
     let cs: Ctr = { .clk = slow, .n = ns };
     fast = not fast after 2ns;
