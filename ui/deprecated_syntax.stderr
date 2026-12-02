@@ -1,0 +1,7 @@
+warning[W-P022]: `unsigned[..]` is written `unsigned<..>`: a vector's bounds go in angle brackets
+  --> deprecated_syntax.siox:3:21
+   |
+ 3 | fn widen(x: unsigned[8]) -> integer { //~ WARNING W-P022
+   |                     ^
+   = help: write `unsigned<8>` for a width or `unsigned<7..0>` for a range; `[..]` after it makes an array of them
+exit-status: 0

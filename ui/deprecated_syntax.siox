@@ -1,0 +1,5 @@
+module deprecated_syntax;
+use std::bits::unsigned;
+fn widen(x: unsigned[8]) -> integer { //~ WARNING W-P022
+    return integer(x);
+}
