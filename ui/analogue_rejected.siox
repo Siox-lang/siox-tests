@@ -1,4 +1,4 @@
 module analogue_rejected;
 fn derivative(x: real) -> real {
-    return x'ddt; //~ ERROR E-P010
+    return x::ddt; //~ ERROR E-P010
 }

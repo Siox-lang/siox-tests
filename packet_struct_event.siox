@@ -9,7 +9,7 @@ impl PacketMonitor {
     let count: unsigned<8> = 0;
     let before: Packet;
     observe: process {
-        if packet'event { count = count + 1; before = packet'old; }
+        if packet::event { count = count + 1; before = packet::old; }
     }
     changes = count;
     previous = before;
@@ -25,7 +25,7 @@ impl PacketArrayMonitor {
     let all: Packet[-1..0];
     let saved: Packet;
     process {
-        if packets'event { all = packets'old; saved = packets[index]'old; }
+        if packets::event { all = packets::old; saved = packets[index]::old; }
     }
     history = all;
     selected = saved;

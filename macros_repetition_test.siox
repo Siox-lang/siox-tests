@@ -1,6 +1,6 @@
 // Macro repetition: a `...` parameter takes the remaining arguments,
 // `for macro` unrolls over them (with `join` separating repetitions), `$xs`
-// forwards the list, and `$xs'length` counts it. Everything unrolls at
+// forwards the list, and `$xs::length` counts it. Everything unrolls at
 // expansion time; the hardware below contains no loop.
 module macros_repetition_test;
 
@@ -10,7 +10,7 @@ macro any($first: expr, $rest: expr...) { $first for macro $c in $rest { or $c }
 
 macro all_of($cs: expr...) { for macro $c in $cs join and { $c } }
 
-macro count($xs: tokens...) { $xs'length }
+macro count($xs: tokens...) { $xs::length }
 
 macro sum($xs: expr...) { 0 for macro $x in $xs { + $x } }
 

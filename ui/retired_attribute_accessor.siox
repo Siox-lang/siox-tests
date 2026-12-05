@@ -1,0 +1,7 @@
+// json-fix
+module retired_attribute_accessor;
+
+entity Top { data: integer[8] in, width: integer out }
+impl Top {
+    width = data'length; //~ ERROR E-P041
+}

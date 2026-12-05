@@ -34,8 +34,8 @@ fn nested_alias(v: unsigned<128>[-1..0][3..2], row: integer, col: integer) -> un
     return selected[col];
 }
 fn bounds(v: unsigned<128>[-1..0][3..2], row: integer) -> Bool {
-    return v'left == 3 and v'right == 2 and v'ascending == false
-        and v'length == 2 and v[row]'left == -1 and v[row]'right == 0;
+    return v::left == 3 and v::right == 2 and v::ascending == false
+        and v::length == 2 and v[row]::left == -1 and v[row]::right == 0;
 }
 impl Tagged {
     pub fn combine(v: unsigned<8>[2], i: integer) -> unsigned<128> {

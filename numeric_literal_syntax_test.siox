@@ -14,13 +14,13 @@ impl NumericLiteralSyntaxTest {
     let based_width: unsigned<0x80> = 0;
     let real_value: real = REAL_VALUE;
 
-    assert!(wide'length == 128, "underscored width");
+    assert!(wide::length == 128, "underscored width");
     assert!(wide == 0xffff_ffff_ffff_ffff_ffff_ffff_ffff_ffff, "underscored wide value");
-    assert!(based_range'length == 4, "based range length");
-    assert!(based_range'left == LEFT, "based range left");
+    assert!(based_range::length == 4, "based range length");
+    assert!(based_range::left == LEFT, "based range left");
     assert!(based_range[0x3] == '1', "based logical index");
-    assert!(named_width'length == 128, "named underscored width");
-    assert!(based_width'length == 128, "based width");
+    assert!(named_width::length == 128, "named underscored width");
+    assert!(based_width::length == 128, "based width");
     assert!(real_value == 1000.255, "underscored real literal");
     real_value = 2_000.12_5;
     assert!(real_value == 2_000.12_5, "underscored real reassignment");

@@ -80,7 +80,7 @@ impl ProcessAggregateMetadataTest {
         local.mark = 'X';
         assert!(local.bits[0][3] == 'Z' and local.bits[-1][1] == 'Z', "projected write retains other planes");
         archive = local;
-        assert!(archive'old.bits[0][2] == 'Z' and archive'old.bits[0][1] == 'X', "old storage retains its previous planes");
+        assert!(archive::old.bits[0][2] == 'Z' and archive::old.bits[0][1] == 'X', "old storage retains its previous planes");
         data = local;
         await 1ns;
         assert!(dut.echoed.count == 12 and dut.echoed.mark == 'X', "whole aggregate publication");

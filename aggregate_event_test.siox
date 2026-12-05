@@ -51,24 +51,24 @@ impl Watch {
     let aa: unsigned<8> = 0;
     let al: unsigned<8> = 0;
 
-    if p'event { sa = sa + 1; }
-    if p.valid'event or p.data'event { sl = sl + 1; }
+    if p::event { sa = sa + 1; }
+    if p.valid::event or p.data::event { sl = sl + 1; }
 
-    if xs'event { aa = aa + 1; }
-    if xs[0]'event or xs[1]'event or xs[2]'event { al = al + 1; }
+    if xs::event { aa = aa + 1; }
+    if xs[0]::event or xs[1]::event or xs[2]::event { al = al + 1; }
 
     let oa: unsigned<8> = 0;
     let ol: unsigned<8> = 0;
     let ia: unsigned<8> = 0;
     let il: unsigned<8> = 0;
 
-    if o'event { oa = oa + 1; }
-    if o.flag'event or o.inner.a'event or o.inner.b'event { ol = ol + 1; }
+    if o::event { oa = oa + 1; }
+    if o.flag::event or o.inner.a::event or o.inner.b::event { ol = ol + 1; }
 
     // The inner struct is an aggregate in its own right, and must see only
     // its own leaves — not the outer's `flag`.
-    if o.inner'event { ia = ia + 1; }
-    if o.inner.a'event or o.inner.b'event { il = il + 1; }
+    if o.inner::event { ia = ia + 1; }
+    if o.inner.a::event or o.inner.b::event { il = il + 1; }
 
     structAgg = sa;
     structLeaves = sl;

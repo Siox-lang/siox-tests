@@ -25,8 +25,8 @@ impl Edges {
     let p: unsigned<8> = 0;
     let f: unsigned<8> = 0;
     if clk.rising() { m = m + 1; }
-    if clk'event and clk'old == '0' and clk == '1' { p = p + 1; }
-    if clk'event and clk'old == '1' and clk == '0' { f = f + 1; }
+    if clk::event and clk::old == '0' and clk == '1' { p = p + 1; }
+    if clk::event and clk::old == '1' and clk == '0' { f = f + 1; }
     by_method = m;
     by_primitive = p;
     falling = f;
@@ -47,10 +47,10 @@ impl Spellings {
     let al: unsigned<8> = 0;
     // A struct is stored as leaf signals, so the spec's aggregate spelling
     // means the leaf one; both must count the same transitions.
-    if p.valid'event and p'old.valid == '0' and p.valid == '1' { sa = sa + 1; }
-    if p.valid'event and p.valid'old == '0' and p.valid == '1' { sl = sl + 1; }
-    if xs[0]'event and xs'old[0] != xs[0] { aa = aa + 1; }
-    if xs[0]'event and xs[0]'old != xs[0] { al = al + 1; }
+    if p.valid::event and p::old.valid == '0' and p.valid == '1' { sa = sa + 1; }
+    if p.valid::event and p.valid::old == '0' and p.valid == '1' { sl = sl + 1; }
+    if xs[0]::event and xs::old[0] != xs[0] { aa = aa + 1; }
+    if xs[0]::event and xs[0]::old != xs[0] { al = al + 1; }
     struct_aggregate = sa;
     struct_leaf = sl;
     array_aggregate = aa;

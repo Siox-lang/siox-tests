@@ -16,9 +16,9 @@ impl AttributeDesign {
     let first: Annotated = { .d = d };
     let second: Annotated = { .d = d };
     let plain: Plain = { .d = d, .q = q };
-    overridden = first'depth;
-    inherited = second'depth;
-    defaulted = plain'depth;
+    overridden = first::depth;
+    inherited = second::depth;
+    defaulted = plain::depth;
 }
 
 #[test] entity AttributeUsageTest {}
@@ -31,7 +31,7 @@ impl AttributeUsageTest {
     assert!(overridden == 7, "instance binding overrides entity binding");
     assert!(inherited == 16, "unbound instance inherits its entity binding");
     assert!(defaulted == 4, "unbound entity uses attribute declaration default");
-    assert!(dut'top == true and q == 25, "tool metadata remains readable without changing behavior");
+    assert!(dut::top == true and q == 25, "tool metadata remains readable without changing behavior");
     await 1ns;
     d = 26;
     assert!(q == 26 and overridden == 7, "metadata does not replace ordinary signal logic");

@@ -8,7 +8,7 @@ impl EnumMonitor {
     let count: unsigned<8> = 0;
     let before: Mode = Mode::Idle;
     observe: process {
-        if mode'event { count = count + 1; before = mode'old; }
+        if mode::event { count = count + 1; before = mode::old; }
     }
     changes = count;
     previous = before;
