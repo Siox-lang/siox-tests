@@ -37,7 +37,7 @@ impl RangeAttrTest {
     let dut: Bounds = { .dn = dn, .up = up, .l = l, .r = r, .h = h, .lo = lo, .asc = asc };
 
     // Testbench side: a descending range keeps left above right, while
-    // `'high`/`'low` are ordered by value whichever way it was written.
+    // `::high`/`::low` are ordered by value whichever way it was written.
     assert!(dn::left == 7 and dn::right == 0, "descending keeps its direction");
     assert!(dn::high == 7 and dn::low == 0, "high and low are ordered by value");
     assert!(dn::ascending == false, "and it is not ascending");

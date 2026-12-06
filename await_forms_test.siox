@@ -56,9 +56,9 @@ impl AwaitFormsTest {
     await fast.falling();
     assert!(fc == 4, "a falling edge does not advance a rising-edge counter");
 
-    // `'event` is either edge: from a falling, the next event is a rising.
+    // `::event` is either edge: from a falling, the next event is a rising.
     await fast::event;
-    assert!(fc == 5, "`'event` takes the next edge of either direction");
+    assert!(fc == 5, "`::event` takes the next edge of either direction");
 
     // The condition form stops at the first moment it holds — not one edge
     // late, which is the failure a coarse scheduler would show.

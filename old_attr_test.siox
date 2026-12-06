@@ -1,11 +1,11 @@
-// `'event` and `'old` are the two compiler primitives every edge helper is
+// `::event` and `::old` are the two compiler primitives every edge helper is
 // built from, and nothing exercised them directly. Two properties:
 //
 //  * the primitives compose to exactly what `clk.rising()` does, and
-//  * the aggregate spellings the spec writes (`p'old.valid`, `xs'old[0]`)
+//  * the aggregate spellings the spec writes (`p::old.valid`, `xs::old[0]`)
 //    mean the same as the leaf spellings they push down to.
 //
-// Each detector keeps its `'event` term. Without one the condition is not an
+// Each detector keeps its `::event` term. Without one the condition is not an
 // edge, the counter feeds itself combinationally, and the count has no
 // settled value — the compiler says so, and the numbers below would drift.
 module old_attr_test;
@@ -72,7 +72,7 @@ impl OldAttrTest {
         clk = '0'; await 1ns;
     }
     assert!(e.by_method == 5, "five rising edges");
-    assert!(e.by_primitive == e.by_method, "'event/'old compose to .rising()");
+    assert!(e.by_primitive == e.by_method, "::event/::old compose to .rising()");
     assert!(e.falling == 5, "and the falling composition counts its own");
 
     pk.valid = '1'; await 1ns;
@@ -80,12 +80,12 @@ impl OldAttrTest {
     pk.valid = '1'; await 1ns;
     pk.valid = '0'; await 1ns;
     assert!(s.struct_leaf == 2, "two rising transitions on the leaf");
-    assert!(s.struct_aggregate == s.struct_leaf, "`p'old.valid` is `p.valid'old`");
+    assert!(s.struct_aggregate == s.struct_leaf, "`p::old.valid` is `p.valid::old`");
 
     xs[0] = 5; await 1ns;
     xs[0] = 9; await 1ns;
     // Three, not two: the port starts at its default and the connection
     // driving it to the local's initial value is itself a change.
     assert!(s.array_leaf == 3, "the initial drive counts alongside two writes");
-    assert!(s.array_aggregate == s.array_leaf, "`xs'old[0]` is `xs[0]'old`");
+    assert!(s.array_aggregate == s.array_leaf, "`xs::old[0]` is `xs[0]::old`");
 }

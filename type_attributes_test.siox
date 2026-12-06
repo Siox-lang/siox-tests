@@ -1,7 +1,7 @@
 module type_attributes_test;
 
 // Type attributes: `pub attr name: T = <shape of self>;` in an
-// implementation answers for every value (`x'name`) and for `Self`, in
+// implementation answers for every value (`x::name`) and for `Self`, in
 // hardware and a testbench. std's fixed and float formats use them.
 
 use std::fixed::{ufixed, sfixed};

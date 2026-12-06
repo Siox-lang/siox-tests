@@ -1,8 +1,8 @@
 module examples::length_expr_test;
 // A testbench local's width may be any constant expression, not only a
 // literal or a named constant. The native harness read only those two forms,
-// so `w'length` on `unsigned<2 + 1>` or `unsigned<clog2(8)>` failed the build
-// ("`w'length` is not known here") while the direct runtime and hardware read
+// so `w::length` on `unsigned<2 + 1>` or `unsigned<clog2(8)>` failed the build
+// ("`w::length` is not known here") while the direct runtime and hardware read
 // 3 -- and the width also governs how assignments wrap.
 use std::bits::unsigned;
 use std::numeric::clog2;
