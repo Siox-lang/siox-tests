@@ -31,8 +31,8 @@ impl NewtypeVectorTest {
     // The declared width comes from the base, not from its element type.
     let by: Byte;
     let wd: Word;
-    assert!(by'length == 8, "a newtype over unsigned<8> is eight bits");
-    assert!(wd'length == 16, "and over unsigned<16>, sixteen");
+    assert!(by::length == 8, "a newtype over unsigned<8> is eight bits");
+    assert!(wd::length == 16, "and over unsigned<16>, sixteen");
 
     // The constructor keeps the value in a testbench too.
     let made: Byte = Byte(200);
