@@ -31,9 +31,9 @@ impl Top {
     let q: Pll = { .clk = clk, .locked = d };
 
     probe = 1;
-    a = p'speed;                 // `p` is unbound: its entity's 250
-    b = probe'speed;             // bound on the `let`: 7
-    c = q'speed + probe;         // a second instance: 250, plus 1
+    a = p::speed;                 // `p` is unbound: its entity's 250
+    b = probe::speed;             // bound on the `let`: 7
+    c = q::speed + probe;         // a second instance: 250, plus 1
 }
 
 attr speed for Top = 3;          // module level: names the entity
@@ -53,8 +53,8 @@ impl AttrBindingTest {
         assert!(a == 250, "an instance falls back to its entity's binding");
         assert!(b == 7, "a binding on a `let`");
         assert!(c == 251, "a read is an ordinary constant in an expression");
-        assert!(t'speed == 3, "a module-level binding on an entity");
-        if t'external_clock {
+        assert!(t::speed == 3, "a module-level binding on an entity");
+        if t::external_clock {
             assert!(false, "an unbound instance reads the declared default");
         }
     }

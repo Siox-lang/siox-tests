@@ -97,7 +97,7 @@ impl FloatTest {
         assert!(real(hr) == 2.0, "0.5 * 3 + 0.5 in binary16");
         // Internally the word is indexed as VHDL's float is: the exponent
         // above index 0, the mantissa below it.
-        assert!(x'high == 8 and x'low == 0 - 23 and x'length == 32, "binary32's index range");
+        assert!(x::high == 8 and x::low == 0 - 23 and x::length == 32, "binary32's index range");
         assert!(integer(h) == 14336, "0.5 is 0x3800 in binary16");
 
     }

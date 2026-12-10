@@ -26,7 +26,7 @@ impl GenericNewtypeWidthTest {
 
     check: process {
         await 1ns;
-        assert!(a'length == 8, "Word<8> is eight bits");
+        assert!(a::length == 8, "Word<8> is eight bits");
         assert!(s == 18, "250 + 24 wraps at eight bits");
     }
 }

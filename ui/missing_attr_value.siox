@@ -3,5 +3,5 @@ attr speed: integer for let;
 entity E { data: integer out }
 impl E {
     let value: integer = 1;
-    data = value'speed; //~ ERROR E-P031
+    data = value::speed; //~ ERROR E-P031
 }

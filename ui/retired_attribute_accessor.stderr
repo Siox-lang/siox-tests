@@ -1,0 +1,7 @@
+error[E-P041]: attribute access uses `::`, not `'`
+  --> retired_attribute_accessor.siox:6:17
+   |
+ 6 |     width = data'length; //~ ERROR E-P041
+   |                 ^
+parse failed: 1 error(s); later stages skipped
+exit-status: 1

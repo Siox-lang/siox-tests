@@ -27,7 +27,7 @@ impl FsTest {
     assert!(unicode(s[1]) == 105, "banner 'i'");
     assert!(s == "Hi", "runtime string value");
     // The runtime-owned string retains the decoded code-point length.
-    assert!(s'length == 2, "banner.txt is 2 chars");
+    assert!(s::length == 2, "banner.txt is 2 chars");
     assert!(exists("rom.bin") == true, "exists");
     assert!(exists("nope.bin") == false, "not exists");
 }

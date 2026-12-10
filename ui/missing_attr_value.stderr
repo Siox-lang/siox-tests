@@ -1,7 +1,7 @@
-error[E-P031]: `value'speed` has no value
+error[E-P031]: `value::speed` has no value
   --> missing_attr_value.siox:6:12
    |
- 6 |     data = value'speed; //~ ERROR E-P031
+ 6 |     data = value::speed; //~ ERROR E-P031
    |            ^
    = help: bind it (`attr speed for value = …;`) or give the declaration a default (`attr speed: … for … = …;`)
 semantic analysis failed: 1 error(s); later stages skipped

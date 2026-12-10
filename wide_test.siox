@@ -22,7 +22,7 @@ impl WideAdder {
     shifted = a << 65;
     product = a * b;
     below = a < b;
-    if a'event {
+    if a::event {
         events = events + 1;
     }
 }

@@ -19,7 +19,7 @@ impl<M: integer> Reg<M> {
     let store: unsigned<M> = 0;
     store = unsigned<M>(d);
     q = unsigned<8>(store);
-    width = store'length;
+    width = store::length;
 }
 
 entity Scale<K: integer> {

@@ -1,7 +1,7 @@
 module type_attributes_test;
 
 // Type attributes: `pub attr name: T = <shape of self>;` in an
-// implementation answers for every value (`x'name`) and for `Self`, in
+// implementation answers for every value (`x::name`) and for `Self`, in
 // hardware and a testbench. std's fixed and float formats use them.
 
 use std::fixed::{ufixed, sfixed};
@@ -10,10 +10,10 @@ use std::float::float;
 struct Word<W: integer, F: integer>(Logic[W - F - 1 .. 0 - F]);
 
 impl Word {
-    pub attr whole: integer = self'high + 1;
-    attr twice: integer = self'whole * 2;      // defined through another
+    pub attr whole: integer = self::high + 1;
+    attr twice: integer = self::whole * 2;      // defined through another
     // `Self` is the type the call names; `v` keeps its own format.
-    pub static fn compare(v: Word) -> integer { return Self'whole * 100 + v'whole * 10 + v'twice; }
+    pub static fn compare(v: Word) -> integer { return Self::whole * 100 + v::whole * 10 + v::twice; }
 }
 
 entity Formats {
@@ -22,9 +22,9 @@ entity Formats {
 }
 
 impl Formats {
-    ints = x'integers;
-    fracs = x'fractions;
-    bias = z'bias;
+    ints = x::integers;
+    fracs = x::fractions;
+    bias = z::bias;
     mixed = Word<6, 2>::compare(w);
 }
 
@@ -44,7 +44,7 @@ impl TypeAttributesTest {
         assert!(mixed == 484, "Self is Word<6, 2>, the argument Word<10, 3>");
         let s: sfixed<12, 5> = sfixed<12, 5>(1.0);
         let d: float<64, 52> = float<64, 52>(1.0);
-        assert!(s'integers == 7 and s'fractions == 5, "sfixed<12, 5>");
-        assert!(d'exponent == 11 and d'mantissa == 52 and d'bias == 1023, "binary64");
+        assert!(s::integers == 7 and s::fractions == 5, "sfixed<12, 5>");
+        assert!(d::exponent == 11 and d::mantissa == 52 and d::bias == 1023, "binary64");
     }
 }

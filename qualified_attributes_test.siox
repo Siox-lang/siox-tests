@@ -1,0 +1,44 @@
+module qualified_attributes_test;
+
+use std::bits::unsigned;
+use std::logic::Bit;
+
+attr tag: integer for entity = 7;
+
+enum State { Idle, length }
+
+struct Meter { pub value: integer }
+impl Meter {
+    pub attr width: integer = 8;
+    pub static fn make(value: integer) -> Meter { return Meter { .value = value }; }
+    pub fn read() -> integer { return self.value; }
+}
+
+enum Packet { Empty, Value(unsigned<Meter::width>) }
+
+#[test]
+entity QualifiedAttributes {}
+impl QualifiedAttributes {
+    let bit: Bit = '1';
+    checks: process {
+        let meter: Meter = Meter::make(41);
+        let row: integer[4] = [1, 2, 3, 4];
+        let letter: Char = 'a';
+        let packet: Packet = Packet::Value(7);
+        match packet {
+            Packet::Empty => { assert!(false, "expected payload"); }
+            Packet::Value(value) => { assert!(value == 7, "attribute-sized payload"); }
+        }
+        assert!(QualifiedAttributes::tag == 7, "metadata attribute");
+        assert!(Meter::width == 8, "type attribute");
+        assert!(meter.read() == 41, "instance method");
+        assert!(meter.value == 41, "instance value");
+        assert!(integer(State::length) == 1, "variant is not an attribute");
+        assert!(row::length == 4, "value attribute");
+        assert!(row[1..3]::length == 3, "inclusive ranges are unchanged");
+        assert!(unsigned<8>::length == 8, "applied type attribute");
+        assert!(("é🦀")::length == 2, "computed Unicode value attribute");
+        assert!(letter == 'a' and bit == '1', "character literals are unchanged");
+        finish();
+    }
+}

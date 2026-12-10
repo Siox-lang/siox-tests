@@ -4,5 +4,5 @@ warning[W-P019]: this loop bound is not a constant: the loop simulates, but has 
  6 |         for i in 0..count { data = i; } //~ WARNING W-P019
    |                     ^
    = note: `#[warn(non_constant_loop_bound)]` on by default
-   = help: an RTL loop unrolls at elaboration: bound it by a constant, a generic parameter or an argument's shape (`x'length`)
+   = help: an RTL loop unrolls at elaboration: bound it by a constant, a generic parameter or an argument's shape (`x::length`)
 exit-status: 0

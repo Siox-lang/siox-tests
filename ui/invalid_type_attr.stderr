@@ -1,4 +1,4 @@
-error[E-P037]: `'high` is already a system attribute, so a type attribute cannot use it
+error[E-P037]: `::high` is already a system attribute, so a type attribute cannot use it
   --> invalid_type_attr.siox:4:10
    |
  4 |     attr high: integer = 1; //~ ERROR E-P037
