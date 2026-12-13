@@ -46,7 +46,7 @@ entity Generated {
 }
 
 impl Generated {
-    let w: Beat[4];
+    let w: [Beat; 4];
     w[0] = seed;
     for i in 0..2 {
         let s: Bump = { .i = w[i], .o = w[i+1] };
@@ -63,7 +63,7 @@ entity Unrolled {
 }
 
 impl Unrolled {
-    let w: Beat[4];
+    let w: [Beat; 4];
     w[0] = seed;
     let s0: Bump = { .i = w[0], .o = w[1] };
     let s1: Bump = { .i = w[1], .o = w[2] };
@@ -80,7 +80,7 @@ entity Conditional {
 }
 
 impl Conditional {
-    let w: Beat[2];
+    let w: [Beat; 2];
     w[0] = seed;
     if 1 == 1 {
         let s: Bump = { .i = w[0], .o = w[1] };
@@ -99,8 +99,8 @@ entity Mixed {
 }
 
 impl Mixed {
-    let w: Beat[2];
-    let d: unsigned<8>[2];
+    let w: [Beat; 2];
+    let d: [unsigned<8>; 2];
     w[0] = seed;
     d[0] = seed.v;
     for i in 0..0 {

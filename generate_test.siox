@@ -12,7 +12,7 @@ impl Inc { y = x + 1; }
 // element signal. Net effect: out = in + 3.
 entity Chain { a: unsigned<8> in, b: unsigned<8> out }
 impl Chain {
-    let wires: unsigned<8>[4];
+    let wires: [unsigned<8>; 4];
     wires[0] = a;
     for i in 0..2 {
         let inc: Inc = { .x = wires[i], .y = wires[i+1] };

@@ -9,20 +9,20 @@ struct WidePair {
 entity NestedArrayLocalTest {}
 
 impl NestedArrayLocalTest {
-    let matrix: unsigned<128>[2][2] = [
+    let matrix: [[unsigned<128>; 2]; 2] = [
         [1, 2],
         [3, 340282366920938463463374607431768211455]
     ];
-    let copied_matrix: unsigned<128>[2][2] = matrix;
-    let pairs: WidePair[2] = [
+    let copied_matrix: [[unsigned<128>; 2]; 2] = matrix;
+    let pairs: [WidePair; 2] = [
         { .value = 5, .character = 'λ' },
         {
             .value = 340282366920938463463374607431768211455,
             .character = 'β'
         }
     ];
-    let words: Char[3][2] = ["abc", "def"];
-    let copied_words: Char[3][2] = words;
+    let words: [[Char; 3]; 2] = ["abc", "def"];
+    let copied_words: [[Char; 3]; 2] = words;
 
     assert!(
         matrix[1][1] == 340282366920938463463374607431768211455,

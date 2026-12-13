@@ -31,7 +31,7 @@ struct Outer { pub flag: Bit, pub inner: Inner }
 
 entity Watch {
     p: Pkt in,
-    xs: unsigned<8>[3] in,
+    xs: [unsigned<8>; 3] in,
     o: Outer in,
     // A sibling whose name shares a prefix with `o`, which a careless scan
     // over flattened names would sweep into `o`'s leaves.
@@ -84,7 +84,7 @@ impl Watch {
 entity AggregateEventTest {}
 impl AggregateEventTest {
     let pk: Pkt = { .valid = '0', .data = 0 };
-    let xs: unsigned<8>[3] = [1, 2, 3];
+    let xs: [unsigned<8>; 3] = [1, 2, 3];
     let o: Outer = { .flag = '0', .inner = { .a = 0, .b = 0 } };
     let op: unsigned<8> = 0;
     let w: Watch = { .p = pk, .xs = xs, .o = o, .op = op };

@@ -12,9 +12,9 @@ impl Inc { y = x + 1; }
 
 entity Pipeline { a: unsigned<8> in, b: unsigned<8> out, probe: unsigned<8> out }
 impl Pipeline {
-    let w: unsigned<8>[4];
+    let w: [unsigned<8>; 4];
     w[0] = a;
-    let stage: Inc[3];
+    let stage: [Inc; 3];
     for i in 0..2 {
         stage[i] = Inc { .x = w[i], .y = w[i+1] };
     }

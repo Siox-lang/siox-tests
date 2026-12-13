@@ -17,7 +17,7 @@ entity AggregateLookup {
     value: unsigned<8> out,
 }
 impl AggregateLookup {
-    let values: unsigned<8>[4..2] = [10, 20, 30];
+    let values: [unsigned<8>; 4..2] = [10, 20, 30];
     value = values[index];
 }
 
@@ -32,7 +32,7 @@ impl TestbenchDynamicArrayWriteTest {
 
     // Scalar elements, a descending non-zero declared range, and a runtime
     // local as the index.
-    let values: unsigned<8>[4..2] = [10, 20, 30];
+    let values: [unsigned<8>; 4..2] = [10, 20, 30];
     let index: integer = 3;
     values[index] = 99;
     assert!(values[4] == 10, "a dynamic scalar write leaves the first element");
@@ -50,7 +50,7 @@ impl TestbenchDynamicArrayWriteTest {
     // A field and then the whole struct through a runtime index. The final
     // update swaps fields from the selected element, proving that all RHS
     // leaves are read before either destination leaf is written.
-    let slots: Slot[5..6] = [
+    let slots: [Slot; 5..6] = [
         { .tag = 1, .val = 2 },
         { .tag = 3, .val = 4 },
     ];
@@ -78,14 +78,14 @@ impl TestbenchDynamicArrayWriteTest {
 
     // More than one flattened dimension and a packed bit below a runtime
     // array selection use the same access walk.
-    let matrix: unsigned<8>[2][7..6] = [[1, 2], [3, 4]];
+    let matrix: [[unsigned<8>; 2]; 7..6] = [[1, 2], [3, 4]];
     let row: integer = 6;
     let column: integer = 1;
     matrix[row][column] = 77;
     assert!(matrix[6][0] == 3, "a nested write keeps the sibling column");
     assert!(matrix[6][1] == 77, "and follows both runtime dimensions");
     assert!(matrix[7][1] == 2, "without selecting the other row");
-    let words: unsigned<8>[2] = [0, 0];
+    let words: [unsigned<8>; 2] = [0, 0];
     let word: integer = 1;
     let bit: integer = 5;
     words[word][bit] = '1';

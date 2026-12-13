@@ -7,8 +7,8 @@ struct CharacterBox { pub value: Char }
 // Fixed text is a `Char` array; each element reads as its Unicode code point.
 // Exercised on all three engines, including the native binary.
 entity Echo {
-    s: Char[3] in,
-    o: Char[3] out
+    s: [Char; 3] in,
+    o: [Char; 3] out
 }
 
 impl Echo {
@@ -19,9 +19,9 @@ impl Echo {
 entity CharReadTest {}
 
 impl CharReadTest {
-    let s: Char[3] = "Hi!";
-    let o: Char[3];
-    let scratch: Char[3] = "abc";
+    let s: [Char; 3] = "Hi!";
+    let o: [Char; 3];
+    let scratch: [Char; 3] = "abc";
     let local: Char = 'λ';
     let boxed: CharacterBox = { .value = 'λ' };
 

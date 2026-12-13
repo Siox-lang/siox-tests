@@ -8,7 +8,7 @@ use std::text::unicode;
 // local is opened by the generated executable when the test runs instead.
 entity Rom { addr: unsigned<2> in, data: unsigned<8> out }
 impl Rom {
-    let mem: unsigned<8>[4] = read<unsigned<8>>("rom.bin");
+    let mem: [unsigned<8>; 4] = read<unsigned<8>>("rom.bin");
     data = mem[0];
 }
 

@@ -32,11 +32,11 @@ impl LocalValues {
         word = local;
         snapshot = saved;
 
-        let pairs: Pair[2] = [
+        let pairs: [Pair; 2] = [
             { .value = a, .tag = 'λ' },
             { .value = 3, .tag = 'β' }
         ];
-        let matrix: unsigned<8>[2][2] = [[a, 2], [3, 4]];
+        let matrix: [[unsigned<8>; 2]; 2] = [[a, 2], [3, 4]];
         matrix[1][index] = local;
         pairs[1].value = matrix[1][index];
         selected = pairs[1].value;

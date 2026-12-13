@@ -20,7 +20,7 @@ entity Chain<DEBUG: integer> {
     side: unsigned<8> out,
 }
 impl<DEBUG: integer> Chain<DEBUG> {
-    let w: unsigned<8>[0..3];
+    let w: [unsigned<8>; 0..3];
     w[0] = a;
     stages: for k in 0..2 {
         let s: Stage = { .i = w[k], .o = w[k + 1] };
@@ -32,7 +32,7 @@ impl<DEBUG: integer> Chain<DEBUG> {
     }
     y = w[3];
 
-    let v: unsigned<8>[0..1];
+    let v: [unsigned<8>; 0..1];
     v[0] = a;
     for k in 0..0 {
         let x: Stage = { .i = v[k], .o = v[k + 1] };

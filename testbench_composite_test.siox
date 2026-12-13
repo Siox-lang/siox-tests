@@ -25,8 +25,8 @@ use std::bits::unsigned;
 
 struct Pair { pub a: unsigned<8>, pub b: unsigned<8> }
 
-fn constant2() -> unsigned<8>[2] { return [3, 4]; }
-fn sum2(v: unsigned<8>[2]) -> unsigned<8> { return v[0] + v[1]; }
+fn constant2() -> [unsigned<8>; 2] { return [3, 4]; }
+fn sum2(v: [unsigned<8>; 2]) -> unsigned<8> { return v[0] + v[1]; }
 fn makePair(k: unsigned<8>) -> Pair { return Pair { .a = k, .b = k + 1 }; }
 fn takesPair(p: Pair) -> unsigned<8> { return p.a * 10 + p.b; }
 
@@ -39,15 +39,15 @@ entity Hw {
     structArg: unsigned<8> out    // a struct literal as an argument
 }
 impl Hw {
-    let c: unsigned<8>[2];
+    let c: [unsigned<8>; 2];
     c = constant2();
     call = c[0] * 10 + c[1];
 
-    let d: unsigned<8>[2] = [7, 8];
+    let d: [unsigned<8>; 2] = [7, 8];
     arg = sum2(d);
     argLit = sum2([1, 2]);
 
-    let cp: unsigned<8>[2];
+    let cp: [unsigned<8>; 2];
     cp = d;
     copy = cp[0] * 10 + cp[1];
 
@@ -77,10 +77,10 @@ impl TestbenchCompositeTest {
     assert!(structArg == 56, "5 and 6, a struct literal as an argument");
 
     // The testbench engine, evaluating the same forms in C.
-    let tc: unsigned<8>[2];
+    let tc: [unsigned<8>; 2];
     tc = constant2();
-    let td: unsigned<8>[2] = [7, 8];
-    let tcp: unsigned<8>[2];
+    let td: [unsigned<8>; 2] = [7, 8];
+    let tcp: [unsigned<8>; 2];
     tcp = td;
     let tp: Pair = makePair(6);
     let tcall: unsigned<8>; let targ: unsigned<8>; let targLit: unsigned<8>;

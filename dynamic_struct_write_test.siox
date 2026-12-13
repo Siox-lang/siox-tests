@@ -34,7 +34,7 @@ entity Table {
     keep: unsigned<8> out, grown: unsigned<8> out
 }
 impl Table {
-    let slots: Slot[3] = [{ .tag = 0, .val = 0 },
+    let slots: [Slot; 3] = [{ .tag = 0, .val = 0 },
                           { .tag = 0, .val = 0 },
                           { .tag = 0, .val = 0 }];
     if clk.rising() {

@@ -24,8 +24,8 @@ entity Probe {
 impl Probe {
     let bits: unsigned<4> = "1010";      // = 10, no prefix
     let meta: unsigned<4> = "1X10";      // element 2 is 'X'
-    let word: Ascii[8] = "Hello Si";  // each char -> Ascii variant
-    let chan: Nibble[4] = "rgba";
+    let word: [Ascii; 8] = "Hello Si";  // each char -> Ascii variant
+    let chan: [Nibble; 4] = "rgba";
 
     lv = bits;
     mvx = meta[2];

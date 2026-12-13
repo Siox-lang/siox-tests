@@ -43,7 +43,7 @@ impl E {
 
     // An array of structs: fill element 0 from a whole-value write, then copy
     // element 0 to element 1 as a whole value.
-    let w: Inner[2];
+    let w: [Inner; 2];
     w[0] = cp;
     w[1] = w[0];
 

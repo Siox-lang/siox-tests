@@ -54,7 +54,7 @@ impl CompositeSelfAssignTest {
 
     // A rotation: every element takes another element's *old* value. Writing
     // in order without staging propagates the first write through the rest.
-    let a: unsigned<8>[3] = [1, 2, 3];
+    let a: [unsigned<8>; 3] = [1, 2, 3];
     a = [a[2], a[0], a[1]];
     await 1ns;
     assert!(a[0] == 3, "rotate right: slot 0 takes the old last element");
@@ -120,7 +120,7 @@ impl CompositeSelfAssignTest {
     // through a recursion: each element is itself a composite, and copying
     // element 1 into element 0 must not disturb the read of element 0 that
     // supplies element 1.
-    let arr: P[2] = [{ .a = 1, .b = 2 }, { .a = 3, .b = 4 }];
+    let arr: [P; 2] = [{ .a = 1, .b = 2 }, { .a = 3, .b = 4 }];
     arr = [arr[1], arr[0]];
     await 1ns;
     assert!(arr[0].a == 3, "element 0 takes the old element 1: a");

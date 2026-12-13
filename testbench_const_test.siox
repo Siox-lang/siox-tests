@@ -15,7 +15,7 @@ const SHARED: integer = 100;
 entity TestbenchConstTest {}
 impl TestbenchConstTest {
     const COUNT: integer = 7;
-    const TABLE: unsigned<8>[3] = [10, 20, 30];
+    const TABLE: [unsigned<8>; 3] = [10, 20, 30];
     const SPAN: range = 7..0;
     const HALF: real = 0.5;
     const LIMIT: integer = 3;

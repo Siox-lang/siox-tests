@@ -47,11 +47,11 @@ impl WideTest {
     let narrow_box: NarrowWideBox = {
         .value = 1208925819614629174706175
     };
-    let local_words: unsigned<128>[2] = [
+    let local_words: [unsigned<128>; 2] = [
         340282366920938463463374607431768211455,
         1
     ];
-    let copied_words: unsigned<128>[2] = local_words;
+    let copied_words: [unsigned<128>; 2] = local_words;
     let dut: WideAdder = {
         .a = a,
         .b = b,

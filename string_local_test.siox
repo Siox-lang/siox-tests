@@ -12,8 +12,8 @@ entity StringLocalTest {}
 impl StringLocalTest {
     // Both kinds of text: growable `String` and fixed `Char[5]`.
     let u: String = "hello";
-    let s: Char[5] = "hello";
-    let other: Char[5] = "world";
+    let s: [Char; 5] = "hello";
+    let other: [Char; 5] = "world";
     let copy: String = u;
     let empty: String = "";
     let other_empty: String = "";

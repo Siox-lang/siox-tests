@@ -36,8 +36,8 @@ entity Chain<N: integer> {
 }
 
 impl<N: integer> Chain<N> {
-    let w: unsigned<8>[4];
-    let stage: Inc[3];
+    let w: [unsigned<8>; 4];
+    let stage: [Inc; 3];
     w[0] = a;
     for i in 0..2 {
         if i < N {

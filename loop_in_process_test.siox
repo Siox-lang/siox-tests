@@ -37,12 +37,12 @@ impl Regs {
     if clk.rising() { vc = 0; vc = 1; vc = 2; }
     lastControl = vc;
 
-    let bank: unsigned<8>[3];
+    let bank: [unsigned<8>; 3];
     if clk.rising() { for i in 0..2 { bank[i] = bank[i] + step; } }
     bank0 = bank[0];
     bank2 = bank[2];
 
-    let bankc: unsigned<8>[3];
+    let bankc: [unsigned<8>; 3];
     if clk.rising() {
         bankc[0] = bankc[0] + step;
         bankc[1] = bankc[1] + step;

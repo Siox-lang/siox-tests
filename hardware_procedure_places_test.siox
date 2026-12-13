@@ -6,7 +6,7 @@ use std::ops::IndexAssign;
 
 struct Record {
     pub value: unsigned<128>,
-    pub samples: unsigned<128>[3..2],
+    pub samples: [unsigned<128>; 3..2],
     pub tag: Char
 }
 impl Record {
@@ -22,10 +22,10 @@ fn select_once(record: Record, selector: integer, value: unsigned<128>) {
     selector = 1;
     forward(record, value);
 }
-fn put_array(target: unsigned<128>[2], value: unsigned<128>[2]) { target = value; }
+fn put_array(target: [unsigned<128>; 2], value: [unsigned<128>; 2]) { target = value; }
 fn put_nibble(target: unsigned<4>, value: unsigned<4>) { target = value; }
 fn put_bit(target: Logic) { target = '1'; }
-fn put_logic(target: Logic[4], value: Logic[4]) { target = value; }
+fn put_logic(target: [Logic; 4], value: [Logic; 4]) { target = value; }
 fn put_packed_meta(target: unsigned<4>, value: unsigned<4>) { target = value; }
 fn forward_meta(target: unsigned<4>, value: unsigned<4>) { put_packed_meta(target, value); }
 fn shadow(record: Record, value: unsigned<128>) {
@@ -59,7 +59,7 @@ entity ProcedurePlaces {
     array_result: unsigned<128> out,
     packed_result: unsigned<8> out,
     dynamic_bit: unsigned<8> out,
-    meta_result: Logic[4] out,
+    meta_result: [Logic; 4] out,
     packed_meta: unsigned<4> out,
     local_capture: unsigned<128> out,
     selector_result: integer out,
@@ -71,7 +71,7 @@ entity ProcedurePlaces {
     signal_twice: unsigned<128> out
 }
 impl ProcedurePlaces {
-    let rows: Record[-1..0] = [
+    let rows: [Record; -1..0] = [
         { .value = 0, .samples = [0, 0], .tag = 'α' },
         { .value = 0, .samples = [0, 0], .tag = 'β' }
     ];
@@ -90,7 +90,7 @@ impl ProcedurePlaces {
         shadow(record, k);
         shadow_result = record.value;
         let selector: integer = 0;
-        let locals: Record[-1..0] = [record, record];
+        let locals: [Record; -1..0] = [record, record];
         select_once(locals[selector - 1], selector, k + 3);
         local_capture = locals[-1].value;
         let copied: Record = identity(locals[-1]);
@@ -100,7 +100,7 @@ impl ProcedurePlaces {
         local_result = 0; shadow_result = 0; local_capture = 0; pure_nested = 0;
         local_tag = 'α';
     }
-    let matrix: unsigned<128>[9..8][-1..0] = [[0, 0], [0, 0]];
+    let matrix: [[unsigned<128>; 9..8]; -1..0] = [[0, 0], [0, 0]];
     if clk.rising() { put_array(matrix[index], [k + 7, k + 8]); }
     array_result = matrix[-1][8];
     let packed: unsigned<8> = 0;
@@ -109,7 +109,7 @@ impl ProcedurePlaces {
     let dynamic: unsigned<8> = 0;
     if clk.rising() { put_bit(dynamic[integer(index) + 4]); }
     dynamic_bit = dynamic;
-    let meta: Logic[4];
+    let meta: [Logic; 4];
     put_logic(meta, "1XZ0");
     meta_result = meta;
     let meta_packed: unsigned<4>;

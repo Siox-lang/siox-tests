@@ -25,7 +25,7 @@ impl<WIDE: integer> Chain<WIDE> {
     fromRoot = head.o;
 
     // Generate `for`: one instance per index, connected by index.
-    let stage: Cell[3];
+    let stage: [Cell; 3];
     for i in 0..2 {
         stage[i] = Cell { .i = 10 + i };
     }

@@ -53,7 +53,7 @@ impl Probe { seen = pulse; }
 
 #[test] entity ProcedureCfgTest {}
 impl ProcedureCfgTest {
-    let rows: Counter[-1..0] = [
+    let rows: [Counter; -1..0] = [
         { .n = 4, .wide = 18446744073709551616, .tag = '0' },
         { .n = 20, .wide = 7, .tag = '0' }
     ];

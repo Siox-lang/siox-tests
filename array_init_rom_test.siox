@@ -11,7 +11,7 @@ entity Rom {
     fixed: unsigned<8> out
 }
 impl Rom {
-    let cells: unsigned<8>[4] = [11, 22, 33, 44];
+    let cells: [unsigned<8>; 4] = [11, 22, 33, 44];
     q = cells[addr];
     fixed = cells[2];
 }
@@ -25,7 +25,7 @@ impl ArrayInitRomTest {
     let dut: Rom = { .addr = addr, .q = q, .fixed = fixed };
 
     // The same table as a testbench local, read at a runtime index.
-    let table: unsigned<8>[4] = [11, 22, 33, 44];
+    let table: [unsigned<8>; 4] = [11, 22, 33, 44];
     let s: String = "hello";
     let i: integer = 2;
 
