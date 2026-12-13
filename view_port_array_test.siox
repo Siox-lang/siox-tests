@@ -13,7 +13,7 @@ struct Bus { pub sel: Bit, pub wdata: unsigned<8>, pub rdata: unsigned<8> }
 view Requester for Bus { sel out, wdata out, rdata in }
 view Completer for Bus { sel in, wdata in, rdata out }
 
-entity Hub<N: integer> { up: Bus Completer, which: unsigned<4> in, down: Bus[N] Requester,
+entity Hub<N: integer> { up: Bus Completer, which: unsigned<4> in, down: [Bus; N] Requester,
                          mapped: Bit out }
 impl<N: integer> Hub<N> {
     for i in 0..N - 1 {
@@ -31,7 +31,7 @@ entity System { sel: Bit in, wdata: unsigned<8> in, which: unsigned<4> in,
                 rdata: unsigned<8> out, mapped: Bit out }
 impl System {
     let up: Bus;
-    let wires: Bus[3];
+    let wires: [Bus; 3];
     up.sel = sel;
     up.wdata = wdata;
     rdata = up.rdata;

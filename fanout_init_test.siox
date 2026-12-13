@@ -12,7 +12,7 @@ struct Cfg { pub lo: unsigned<8>, pub hi: unsigned<8> }
 
 entity Inc { a: unsigned<8> in, y: unsigned<8> out }
 entity UseCfg { c: Cfg in, y: unsigned<8> out }
-entity UseArr { a: unsigned<8>[3] in, y: unsigned<8> out }
+entity UseArr { a: [unsigned<8>; 3] in, y: unsigned<8> out }
 impl Inc { y = a + 1; }
 impl UseCfg { y = c.lo + c.hi; }
 impl UseArr { y = a[0] + a[2]; }
@@ -55,7 +55,7 @@ impl FanoutInitTest {
     let u1: UseCfg = { .c = cfg, .y = s1 };
     let u2: UseCfg = { .c = cfg, .y = s2 };
 
-    let xs: unsigned<8>[3] = [1, 2, 3];
+    let xs: [unsigned<8>; 3] = [1, 2, 3];
     let r1: unsigned<8>;
     let r2: unsigned<8>;
     let v1: UseArr = { .a = xs, .y = r1 };

@@ -22,7 +22,7 @@ impl QualifiedAttributes {
     let bit: Bit = '1';
     checks: process {
         let meter: Meter = Meter::make(41);
-        let row: integer[4] = [1, 2, 3, 4];
+        let row: [integer; 4] = [1, 2, 3, 4];
         let letter: Char = 'a';
         let packet: Packet = Packet::Value(7);
         match packet {

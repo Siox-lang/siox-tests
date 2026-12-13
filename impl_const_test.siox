@@ -59,7 +59,7 @@ impl<W: integer> Shaped<W> {
     const N: integer = W + 1;
     const TOP: integer = W - 1;
 
-    let regs: unsigned<8>[N];
+    let regs: [unsigned<8>; N];
     // Each iteration drives a *different* element, so this accumulates
     // rather than overriding one signal.
     for i in 0..N - 1 { regs[i] = d + i; }
@@ -83,7 +83,7 @@ entity Kinds {
     outer_len: integer out
 }
 impl Kinds {
-    const TAB: unsigned<8>[4] = [10, 20, 30, 40];
+    const TAB: [unsigned<8>; 4] = [10, 20, 30, 40];
     const SPAN: range = 15..0;
 
     table = TAB[sel];

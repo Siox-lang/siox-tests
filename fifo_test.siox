@@ -15,7 +15,7 @@ entity Fifo {
     empty: Logic out
 }
 impl Fifo {
-    let mem: unsigned<8>[4];
+    let mem: [unsigned<8>; 4];
     let head: unsigned<2> = 0;
     let tail: unsigned<2> = 0;
     let count: unsigned<3> = 0;

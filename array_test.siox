@@ -5,7 +5,7 @@ use std::logic::Bit;
 // An array-typed signal flattens to one scalar signal per element, so each
 // element gets its own trace path in the waveform.
 entity Bank {
-    a: Bit[4] in,
+    a: [Bit; 4] in,
     y: Bit out
 }
 
@@ -17,7 +17,7 @@ impl Bank {
 entity BankTest {}
 
 impl BankTest {
-    let a: Bit[4];
+    let a: [Bit; 4];
     let y: Bit;
 
     let dut: Bank = {

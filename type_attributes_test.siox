@@ -7,7 +7,7 @@ module type_attributes_test;
 use std::fixed::{ufixed, sfixed};
 use std::float::float;
 
-struct Word<W: integer, F: integer>(Logic[W - F - 1 .. 0 - F]);
+struct Word<W: integer, F: integer>([Logic; W - F - 1 .. 0 - F]);
 
 impl Word {
     pub attr whole: integer = self::high + 1;

@@ -26,9 +26,9 @@ module registered_array_test;
 use std::bits::unsigned;
 use std::logic::Bit;
 
-fn constant2() -> unsigned<8>[2] { return [3, 4]; }
-fn scaled2(k: unsigned<8>) -> unsigned<8>[2] { return [k, k * 2]; }
-fn passthru2(v: unsigned<8>[2]) -> unsigned<8>[2] { return v; }
+fn constant2() -> [unsigned<8>; 2] { return [3, 4]; }
+fn scaled2(k: unsigned<8>) -> [unsigned<8>; 2] { return [k, k * 2]; }
+fn passthru2(v: [unsigned<8>; 2]) -> [unsigned<8>; 2] { return v; }
 
 entity Regs {
     clk: Bit in,
@@ -42,13 +42,13 @@ entity Regs {
     combCall: unsigned<16> out     // the same call, driven combinationally
 }
 impl Regs {
-    let src: unsigned<8>[2] = [7, 8];
+    let src: [unsigned<8>; 2] = [7, 8];
 
-    let a: unsigned<8>[2] = [0, 0];
-    let b: unsigned<8>[2] = [0, 0];
-    let c: unsigned<8>[2] = [0, 0];
-    let d: unsigned<8>[2] = [0, 0];
-    let e: unsigned<8>[2] = [0, 0];
+    let a: [unsigned<8>; 2] = [0, 0];
+    let b: [unsigned<8>; 2] = [0, 0];
+    let c: [unsigned<8>; 2] = [0, 0];
+    let d: [unsigned<8>; 2] = [0, 0];
+    let e: [unsigned<8>; 2] = [0, 0];
 
     if clk.rising() {
         a = src;
@@ -65,14 +65,14 @@ impl Regs {
 
     // The combinational counterpart of `fromCall` uses the same canonical
     // aggregate writer and needs direct native coverage too.
-    let cb: unsigned<8>[2];
+    let cb: [unsigned<8>; 2];
     cb = constant2();
     combCall = unsigned<16>(cb[0]) * 10 + unsigned<16>(cb[1]);
 
     // A pipeline: one array feeding the next on the same edge, which is what
     // makes the pre-commit read matter — `p2` must take `p1`'s *old* value.
-    let p1: unsigned<8>[2] = [0, 0];
-    let p2: unsigned<8>[2] = [0, 0];
+    let p1: [unsigned<8>; 2] = [0, 0];
+    let p2: [unsigned<8>; 2] = [0, 0];
     if clk.rising() {
         p1 = [din, din];
         p2 = p1;

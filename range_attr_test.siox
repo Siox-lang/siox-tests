@@ -8,8 +8,8 @@ use std::bits::unsigned;
 // `Logic[7..0]` is descending, `Logic[0..3]` ascending.
 
 entity Bounds {
-    dn: Logic[7..0] in,
-    up: Logic[0..3] in,
+    dn: [Logic; 7..0] in,
+    up: [Logic; 0..3] in,
     l: integer out,
     r: integer out,
     h: integer out,
@@ -27,8 +27,8 @@ impl Bounds {
 #[test]
 entity RangeAttrTest {}
 impl RangeAttrTest {
-    let dn: Logic[7..0];
-    let up: Logic[0..3];
+    let dn: [Logic; 7..0];
+    let up: [Logic; 0..3];
     let l: integer;
     let r: integer;
     let h: integer;

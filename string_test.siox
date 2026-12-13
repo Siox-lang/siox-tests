@@ -4,8 +4,8 @@ module examples::string_test;
 // equality compares symbol by symbol. (Growable text is `String`.)
 
 entity Echo {
-    s: Char[5] in,
-    o: Char[5] out
+    s: [Char; 5] in,
+    o: [Char; 5] out
 }
 
 impl Echo {
@@ -16,8 +16,8 @@ impl Echo {
 entity StringTest {}
 
 impl StringTest {
-    let s: Char[5] = "hello";
-    let o: Char[5];
+    let s: [Char; 5] = "hello";
+    let o: [Char; 5];
 
     let dut: Echo = { .s = s, .o = o };
 

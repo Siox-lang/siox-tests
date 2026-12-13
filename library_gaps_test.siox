@@ -18,7 +18,7 @@ view Requester for Bus { sel out, wdata out, rdata in }
 view Completer for Bus { sel in, wdata in, rdata out }
 
 entity Fan { which: unsigned<1> in, wdata: unsigned<8> in, rdata: unsigned<8> out,
-             down: Bus[2] Requester, ok: Bit out, pull: Logic out }
+             down: [Bus; 2] Requester, ok: Bit out, pull: Logic out }
 impl Fan {
     for i in 0..1 {
         down[i].sel = Bit(which == i);
@@ -40,7 +40,7 @@ impl LibraryGapsTest {
     let rdata: unsigned<8>;
     let ok: Bit;
     let pull: Logic;
-    let wires: Bus[2];
+    let wires: [Bus; 2];
     let fan: Fan = { .which = which, .wdata = wdata, .rdata = rdata, .down = wires,
                      .ok = ok, .pull = pull };
     let l0: Leaf = { .bus = wires[0], .k = 1 };

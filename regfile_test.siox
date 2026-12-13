@@ -9,7 +9,7 @@ entity RF {
     rdata: unsigned<8> out
 }
 impl RF {
-    let regs: unsigned<8>[4];
+    let regs: [unsigned<8>; 4];
     if clk.rising() {
         if we {
             regs[waddr] = wdata;   // dynamic write

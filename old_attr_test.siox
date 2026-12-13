@@ -34,7 +34,7 @@ impl Edges {
 
 entity Spellings {
     p: Pkt in,
-    xs: unsigned<8>[2] in,
+    xs: [unsigned<8>; 2] in,
     struct_aggregate: unsigned<8> out,
     struct_leaf: unsigned<8> out,
     array_aggregate: unsigned<8> out,
@@ -63,7 +63,7 @@ impl OldAttrTest {
     let clk: Bit = '0';
     let e: Edges = { .clk = clk };
     let pk: Pkt = { .valid = '0', .data = 0 };
-    let xs: unsigned<8>[2] = [1, 2];
+    let xs: [unsigned<8>; 2] = [1, 2];
     let s: Spellings = { .p = pk, .xs = xs };
     await 1ns;
 

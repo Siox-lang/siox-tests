@@ -33,34 +33,34 @@ entity Neg {
     noIndex: signed<16> out
 }
 impl Neg {
-    let v: signed<16>[4];
+    let v: [signed<16>; 4];
     for k in 0..3 { v[k] = signed<16>(k - 5); }
     n0 = v[0]; n1 = v[1]; n2 = v[2]; n3 = v[3];
     nSum = v[0] + v[1] + v[2] + v[3];
 
     // A descending range writes the same four elements, counting down.
-    let d: signed<16>[4];
+    let d: [signed<16>; 4];
     for i in 3..0 { d[i] = signed<16>(0 - i); }
     d0 = d[0]; d3 = d[3];
     dSum = d[0] + d[1] + d[2] + d[3];
 
     // The loop bounds themselves are negative, so the index arrives negative
     // as well as the value.
-    let b: signed<16>[5];
+    let b: [signed<16>; 5];
     for i in -2..2 { b[i + 2] = signed<16>(i * 3); }
     b0 = b[0]; b1 = b[1]; b2 = b[2]; b3 = b[3]; b4 = b[4];
 
     // A product that crosses from negative to positive across the range.
-    let q: signed<16>[5];
+    let q: [signed<16>; 5];
     for i in 0..4 { q[i] = signed<16>(i * i - 10); }
     q0 = q[0]; q4 = q[4];
     qSum = q[0] + q[1] + q[2] + q[3] + q[4];
 
-    let p: signed<16>[1];
+    let p: [signed<16>; 1];
     p[0] = signed<16>(0 - 5);
     plain = p[0];
 
-    let z: signed<16>[1];
+    let z: [signed<16>; 1];
     for i in 0..0 { z[0] = signed<16>(0 - 7); }
     noIndex = z[0];
 }

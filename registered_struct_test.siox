@@ -47,7 +47,7 @@ entity Slots {
     d1: unsigned<8> out, t1: unsigned<4> out
 }
 impl Slots {
-    let mem: Entry[2];
+    let mem: [Entry; 2];
     if clk.rising() {
         if sel { mem[1] = Entry { .tag = tagIn, .data = dataIn }; }
         else   { mem[0] = Entry { .tag = tagIn, .data = dataIn }; }
@@ -144,7 +144,7 @@ entity Filled<N: integer> {
 }
 impl<N: integer> Filled<N> {
     // Unrolled: every element written by one whole-struct assignment.
-    let mem: Entry[3];
+    let mem: [Entry; 3];
     if clk.rising() {
         for i in 0..2 {
             mem[i] = Entry { .tag = unsigned<4>(i), .data = base + unsigned<8>(i) };
@@ -155,7 +155,7 @@ impl<N: integer> Filled<N> {
     tag2 = mem[2].tag;
 
     // A parameter as the index, constant only after elaboration.
-    let slot: Entry[3];
+    let slot: [Entry; 3];
     if clk.rising() { slot[N] = Entry { .tag = 5, .data = 77 }; }
     picked = slot[2].data;
     pickedTag = slot[2].tag;

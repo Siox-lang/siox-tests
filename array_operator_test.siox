@@ -25,23 +25,23 @@ impl And<Tri, Tri> for Tri {
 }
 
 entity Ops {
-    a: Logic[3] in,
-    b: Logic[3] in,
-    conj: Logic[3] out,
-    inv: Logic[3] out,
-    nested: Logic[3] out,
-    copied: Logic[3] out,
+    a: [Logic; 3] in,
+    b: [Logic; 3] in,
+    conj: [Logic; 3] out,
+    inv: [Logic; 3] out,
+    nested: [Logic; 3] out,
+    copied: [Logic; 3] out,
     // The textual half of the logic family dispatches differently from
     // `and`/`or`, and used to have no array form at all.
-    exclusive: Logic[3] out,
-    notand: Logic[3] out,
-    notor: Logic[3] out,
-    equivalent: Logic[3] out,
+    exclusive: [Logic; 3] out,
+    notand: [Logic; 3] out,
+    notor: [Logic; 3] out,
+    equivalent: [Logic; 3] out,
     pick: Bit in,
     mode: Mode in,
-    selected: Logic[3] out,
-    selectedOp: Logic[3] out,
-    matched: Logic[3] out
+    selected: [Logic; 3] out,
+    selectedOp: [Logic; 3] out,
+    matched: [Logic; 3] out
 }
 impl Ops {
     conj = a and b;
@@ -63,18 +63,18 @@ impl Ops {
 // A declared range rather than a width, to check elements pair by position
 // and each side keeps its own indices.
 entity Descending {
-    a: Logic[7..5] in,
-    b: Logic[7..5] in,
-    y: Logic[7..5] out
+    a: [Logic; 7..5] in,
+    b: [Logic; 7..5] in,
+    y: [Logic; 7..5] out
 }
 impl Descending {
     y = a and b;
 }
 
 entity UserElement {
-    a: Tri[3] in,
-    b: Tri[3] in,
-    y: Tri[3] out
+    a: [Tri; 3] in,
+    b: [Tri; 3] in,
+    y: [Tri; 3] out
 }
 impl UserElement {
     y = a and b;
@@ -83,18 +83,18 @@ impl UserElement {
 #[test]
 entity ArrayOperatorTest {}
 impl ArrayOperatorTest {
-    let a: Logic[3] = ['0', '1', '1'];
-    let b: Logic[3] = ['1', '1', '0'];
+    let a: [Logic; 3] = ['0', '1', '1'];
+    let b: [Logic; 3] = ['1', '1', '0'];
     let pick: Bit = '1';
     let mode: Mode = Mode::Combine;
     let ops: Ops = { .a = a, .b = b, .pick = pick, .mode = mode };
 
-    let da: Logic[7..5] = ['0', '1', '1'];
-    let db: Logic[7..5] = ['1', '1', '0'];
+    let da: [Logic; 7..5] = ['0', '1', '1'];
+    let db: [Logic; 7..5] = ['1', '1', '0'];
     let desc: Descending = { .a = da, .b = db };
 
-    let ta: Tri[3] = [Tri::Lo, Tri::Hi, Tri::Hi];
-    let tb: Tri[3] = [Tri::Hi, Tri::Hi, Tri::Unk];
+    let ta: [Tri; 3] = [Tri::Lo, Tri::Hi, Tri::Hi];
+    let tb: [Tri; 3] = [Tri::Hi, Tri::Hi, Tri::Unk];
     let user: UserElement = { .a = ta, .b = tb };
     await 1ns;
 
@@ -127,8 +127,8 @@ impl ArrayOperatorTest {
 
     // The same expressions evaluated in the testbench must agree with the
     // hardware that computed them.
-    let tbAnd: Logic[3] = a and b;
-    let tbNot: Logic[3] = not a;
+    let tbAnd: [Logic; 3] = a and b;
+    let tbNot: [Logic; 3] = not a;
     assert!(tbAnd[0] == ops.conj[0] and tbAnd[1] == ops.conj[1] and tbAnd[2] == ops.conj[2],
             "and agrees across the engines");
     assert!(tbNot[0] == ops.inv[0] and tbNot[1] == ops.inv[1] and tbNot[2] == ops.inv[2],

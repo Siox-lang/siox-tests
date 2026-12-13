@@ -1,0 +1,9 @@
+// json-fix
+module retired_array_suffix;
+use std::bits::unsigned;
+fn widen(x: unsigned[8]) -> integer { //~ ERROR E-P042
+    return integer(x);
+}
+fn sum(data: integer[4]) -> integer { //~ ERROR E-P042
+    return data[0] + data[3];
+}
