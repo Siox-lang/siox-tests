@@ -1,8 +1,8 @@
-warning[W-P020]: `State::new()` is now `State::default()`
+error[E-P001]: `renamed_default::State` has no function `new`
   --> renamed_default.siox:4:12
    |
- 4 |     return State::new(); //~ WARNING W-P020
+ 4 |     return State::new(); //~ ERROR E-P001
    |            ^
-   = note: `#[warn(renamed_default)]` on by default
-   = help: the default constructor was renamed after Rust's `Default`; `T()` still builds it, and `new` is free for a constructor a type declares
-exit-status: 0
+   = help: the default constructor is `State::default()`, or `State()`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1
