@@ -1,0 +1,9 @@
+module instance_index_out_of_bounds;
+entity Cell { data: integer out }
+impl Cell { data = 1; }
+entity E { low: integer out, high: integer out }
+impl E {
+    let cells: [Cell; 3..1];
+    low = cells[0].data; //~ ERROR E-P003
+    high = cells[4].data; //~ ERROR E-P003
+}

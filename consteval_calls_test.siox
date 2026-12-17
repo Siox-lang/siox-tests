@@ -1,0 +1,59 @@
+// Shared constant calls must keep module constants, nested parameter frames
+// and recursive widths identical in hardware and sequential code.
+module consteval_calls_test;
+
+use std::bits::unsigned;
+use std::numeric::clog2;
+
+const BASE: integer = 7;
+
+fn global_value() -> integer {
+    return BASE;
+}
+
+fn add(x: integer) -> integer {
+    return global_value() + x;
+}
+
+fn nested(BASE: integer) -> integer {
+    return add(2) + BASE;
+}
+
+fn twice(x: integer) -> integer {
+    return x * 2;
+}
+
+fn restore(x: integer) -> integer {
+    return twice(x + 1) + x;
+}
+
+entity Folded {
+    value: unsigned<8> out,
+    payload: unsigned<clog2(8)> out,
+    restored: unsigned<8> out
+}
+
+impl Folded {
+    value = unsigned<8>(nested(90));
+    payload = 5;
+    restored = unsigned<8>(restore(3));
+}
+
+#[test]
+entity ConstantCallsTest {}
+
+impl ConstantCallsTest {
+    let dut: Folded = {};
+    await 1ns;
+    assert!(dut.value == 99, "module BASE is not the caller's parameter BASE");
+    assert!(dut.payload == 5, "recursive const function sets the hardware width");
+    assert!(dut.restored == 11, "nested calls restore the outer parameter");
+
+    p: process {
+        assert!(nested(10) == 19, "sequential calls see the same module constant");
+        assert!(restore(3) == 11, "sequential and hardware call frames agree");
+        let value: unsigned<clog2(8)> = 5;
+        assert!(value::length == 3, "recursive width in a process");
+        assert!(value == 5, "computed width preserves the value");
+    }
+}

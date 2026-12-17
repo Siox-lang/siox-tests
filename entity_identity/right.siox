@@ -1,0 +1,8 @@
+module entity_identity::right;
+
+pub entity Cell { value: real out }
+
+impl Cell {
+    let hidden: real = 2.5;
+    value = hidden;
+}

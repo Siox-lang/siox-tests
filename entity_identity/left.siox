@@ -1,0 +1,8 @@
+module entity_identity::left;
+
+pub entity Cell<BASE: integer> { value: integer out }
+
+impl<BASE: integer> Cell<BASE> {
+    let hidden: integer = BASE;
+    value = hidden;
+}

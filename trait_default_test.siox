@@ -1,7 +1,7 @@
 // A trait method with a body is a default the implementor may omit.
 //
 // The type checker already worked this way: `trait_required` counts only the
-// body-less methods, so `impl Meter for Plain { static fn raw(..) }` — omitting the
+// body-less methods, so `impl Meter for Plain { fn raw(..) }` — omitting the
 // two defaulted methods — is a complete implementation and is accepted.
 // Dispatch did not agree. All three method tables (the checker's, lowering's
 // and the emitter's) were built from `impl` items alone, so calling an
