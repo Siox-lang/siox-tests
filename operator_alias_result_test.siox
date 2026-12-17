@@ -1,0 +1,47 @@
+module operator_alias_result_test;
+
+impl BinaryOperator<"clip_alias", unsigned, Small> for unsigned {
+    attr precedence = 35;
+    fn apply(rhs: unsigned) -> Small {
+        return unsigned<6..4>(self + rhs);
+    }
+}
+
+// Forward alias chains must keep both the width and the declared labels.
+type Small = Shape;
+type Shape = unsigned<6..4>;
+
+entity Probe {
+    a: unsigned<8> in,
+    b: unsigned<8> in,
+    result: Small out,
+    left: integer out,
+    right: integer out
+}
+impl Probe {
+    result = a clip_alias b;
+    left = (a clip_alias b)::left;
+    right = (a clip_alias b)::right;
+}
+
+#[test] entity OperatorAliasResultTest {}
+impl OperatorAliasResultTest {
+    let a: unsigned<8> = 160;
+    let b: unsigned<8> = 6;
+    let dut: Probe = { .a = a, .b = b };
+    exercise: process {
+        let local: Small = a clip_alias b;
+        assert!(local == 6, "procedural aliased output");
+        assert!(local::left == 6 and local::right == 4, "procedural alias keeps labels");
+        assert!((std::bits::unsigned<6..4>(5))::left == 6,
+            "qualified constructor keeps its declared labels");
+        assert!((std::bits::unsigned<6..4>(5))::right == 4,
+            "qualified constructor keeps its direction");
+        await 1ns;
+        assert!(dut.result == 6, "hardware aliased output");
+        assert!(dut.left == 6 and dut.right == 4, "alias keeps directed output labels");
+        a = 255; b = 2; await 1ns;
+        assert!(dut.result == 1, "alias keeps the constrained output width");
+        assert!((1 clip_alias b) == 3, "literal-left aliased output");
+    }
+}

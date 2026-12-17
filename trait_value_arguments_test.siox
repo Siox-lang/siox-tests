@@ -1,0 +1,37 @@
+// A typed const argument binds a required method's array shape. Exercise the
+// same implementation in hardware and a native test process.
+module trait_value_arguments_test;
+
+type Width = integer;
+const BLOCK_WIDTH: Width = 3;
+
+trait Block<N: Width> {
+    fn head(values: [integer; N], offset: integer) -> integer;
+}
+
+struct First { pub bias: integer }
+impl Block<N = BLOCK_WIDTH> for First {
+    fn head(values: [integer; 3], offset: integer) -> integer {
+        return self.bias + values[0] + offset;
+    }
+}
+
+entity Reader { offset: integer in, result: integer out }
+impl Reader {
+    let first: First = { .bias = 1 };
+    result = first.head([41, 42, 43], offset);
+}
+
+#[test]
+entity TraitValueArgumentsTest {}
+impl TraitValueArgumentsTest {
+    let offset: integer = 0;
+    let dut: Reader = { .offset = offset };
+    await 1ns;
+    assert!(dut.result == 42, "named const argument binds the hardware method contract");
+    offset = 5;
+    await 1ns;
+    assert!(dut.result == 47, "the method remains reactive after argument checking");
+    let first: First = { .bias = 2 };
+    assert!(first.head([10, 20, 30], 3) == 15, "the native process uses the same typed contract");
+}

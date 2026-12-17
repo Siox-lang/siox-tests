@@ -48,6 +48,15 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 
 - `*.siox` — one program per file (the file name says what it exercises).
 - `*.bin` / `*.txt` — data files a few programs read (`read<T>`).
+- `consteval_calls_test.siox` — shared constant-function evaluation: module
+  constants versus same-named parameters, nested call frames and recursive
+  widths agree in hardware and processes.
+- `entity_identity_test.siox` — equal entity names with distinct integer/real
+  port types retain their own parameter bindings and native behavior through
+  import renames and the shared resolved declaration index.
+- `generic_data_aliases_test.siox` — the transparent alias pipeline for
+  records, tuple projections, operator contracts, constructor chains and
+  parameterized hardware port widths.
 
 ## License
 
