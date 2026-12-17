@@ -1,7 +1,7 @@
-error[E-P010]: `'ddt` is Phase-2 analogue syntax, not available in Phase 1
+error[E-P010]: `::ddt` is Phase-2 analogue syntax, not available in Phase 1
   --> analogue_rejected.siox:3:12
    |
- 3 |     return x'ddt; //~ ERROR E-P010
+ 3 |     return x::ddt; //~ ERROR E-P010
    |            ^
 semantic analysis failed: 1 error(s); later stages skipped
 exit-status: 1

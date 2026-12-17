@@ -37,13 +37,13 @@ struct Ctrl { pub kind: Kind, pub writes: Bit, pub usesImm: Bit }
 fn memOp() -> Ctrl { return Ctrl { .kind = Kind::Mem, .writes = '1', .usesImm = '1' }; }
 
 entity Decoder {
-    op: unsigned[4] in,
-    kind: unsigned[8] out,
+    op: unsigned<4> in,
+    kind: unsigned<8> out,
     writes: Bit out,
     usesImm: Bit out,
     // The same decode as an `if`-expression chain, which always worked and is
     // here to be compared against.
-    altKind: unsigned[8] out,
+    altKind: unsigned<8> out,
     altWrites: Bit out,
     altImm: Bit out
 }
@@ -59,14 +59,14 @@ impl Decoder {
         9..12  => Ctrl { .kind = Kind::Mem,    .writes = '1', .usesImm = '1' },
         _      => Ctrl { .kind = Kind::Nop,    .writes = '0', .usesImm = '0' }
     };
-    kind = unsigned[8](c.kind);
+    kind = unsigned<8>(c.kind);
     writes = c.writes;
     usesImm = c.usesImm;
 
     let alt: Ctrl;
     alt = if op < 2 { Ctrl { .kind = Kind::Alu, .writes = '1', .usesImm = '0' } }
           else { Ctrl { .kind = Kind::Nop, .writes = '0', .usesImm = '0' } };
-    altKind = unsigned[8](alt.kind);
+    altKind = unsigned<8>(alt.kind);
     altWrites = alt.writes;
     altImm = alt.usesImm;
 }
@@ -74,9 +74,9 @@ impl Decoder {
 #[test]
 entity MatchStructValueTest {}
 impl MatchStructValueTest {
-    let op: unsigned[4] = 0;
-    let kind: unsigned[8]; let writes: Bit; let usesImm: Bit;
-    let altKind: unsigned[8]; let altWrites: Bit; let altImm: Bit;
+    let op: unsigned<4> = 0;
+    let kind: unsigned<8>; let writes: Bit; let usesImm: Bit;
+    let altKind: unsigned<8>; let altWrites: Bit; let altImm: Bit;
     let d: Decoder = { .op = op, .kind = kind, .writes = writes,
                        .usesImm = usesImm, .altKind = altKind, .altWrites = altWrites, .altImm = altImm };
 
@@ -132,7 +132,7 @@ impl MatchStructValueTest {
 
     // The same match evaluated by the testbench engine, which reaches it a
     // different way — by distributing the arms over the fields.
-    let sel: unsigned[4] = 6;
+    let sel: unsigned<4> = 6;
     let c: Ctrl = { .kind = Kind::Nop, .writes = '0', .usesImm = '0' };
     c = match sel {
         0 | 1  => Ctrl { .kind = Kind::Alu,    .writes = '1', .usesImm = '0' },
@@ -141,14 +141,14 @@ impl MatchStructValueTest {
         _      => Ctrl { .kind = Kind::Nop,    .writes = '0', .usesImm = '0' }
     };
     await 1ns;
-    assert!(unsigned[8](c.kind) == 2, "the testbench decodes opcode 6 as Imm");
+    assert!(unsigned<8>(c.kind) == 2, "the testbench decodes opcode 6 as Imm");
     assert!(c.writes == '1', "with the write flag");
     assert!(c.usesImm == '1', "and the immediate flag");
 
     // And the same opcode through the DUT, so the two engines are compared
     // against each other and not only against the table.
     op = 6; await 1ns;
-    assert!(unsigned[8](c.kind) == kind, "both engines agree on the kind");
+    assert!(unsigned<8>(c.kind) == kind, "both engines agree on the kind");
     assert!(c.writes == writes, "and on the write flag");
     assert!(c.usesImm == usesImm, "and on the immediate flag");
 
@@ -161,7 +161,7 @@ impl MatchStructValueTest {
         _     => memOp()
     };
     await 1ns;
-    assert!(unsigned[8](viaCall.kind) == 4, "a call arm decodes as Mem");
+    assert!(unsigned<8>(viaCall.kind) == 4, "a call arm decodes as Mem");
     assert!(viaCall.writes == '1', "with its write flag");
     assert!(viaCall.usesImm == '1', "and its immediate flag");
 
@@ -174,7 +174,7 @@ impl MatchStructValueTest {
         _     => Ctrl { .usesImm = '1', .kind = Kind::Branch, .writes = '0' }
     };
     await 1ns;
-    assert!(unsigned[8](reordered.kind) == 3, "a reordered arm still names Branch");
+    assert!(unsigned<8>(reordered.kind) == 3, "a reordered arm still names Branch");
     assert!(reordered.writes == '0', "and keeps its own write flag");
     assert!(reordered.usesImm == '1', "and its own immediate flag");
 
@@ -188,7 +188,7 @@ impl MatchStructValueTest {
         _     => preset
     };
     await 1ns;
-    assert!(unsigned[8](viaName.kind) == 3, "a name arm carries its own kind");
+    assert!(unsigned<8>(viaName.kind) == 3, "a name arm carries its own kind");
     assert!(viaName.writes == '0', "and its own write flag");
     assert!(viaName.usesImm == '1', "and its own immediate flag");
 
@@ -197,6 +197,6 @@ impl MatchStructValueTest {
     e = if sel > 1 { Ctrl { .kind = Kind::Mem, .writes = '1', .usesImm = '1' } }
         else { Ctrl { .kind = Kind::Alu, .writes = '1', .usesImm = '0' } };
     await 1ns;
-    assert!(unsigned[8](e.kind) == 4, "a struct-valued if picks the Mem arm");
+    assert!(unsigned<8>(e.kind) == 4, "a struct-valued if picks the Mem arm");
     assert!(e.usesImm == '1', "with its immediate flag");
 }

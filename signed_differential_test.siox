@@ -14,22 +14,22 @@ module signed_differential_test;
 use std::bits::signed;
 
 entity D {
-    a: signed[8] in, b: signed[8] in, c: signed[8] in, p: signed[8] in, q: signed[8] in,
-    add: signed[8] out,
-    sub: signed[8] out,
-    mul: signed[8] out,
-    divPosPos: signed[8] out,
-    divNegPos: signed[8] out,
-    divPosNeg: signed[8] out,
-    divNegNeg: signed[8] out,
-    shrKeepsSign: signed[8] out,
-    shl: signed[8] out,
-    neg: signed[8] out,
-    lt: signed[8] out,
-    gt: signed[8] out,
-    eqNeg: signed[8] out,
-    ltZero: signed[8] out,
-    absLike: signed[8] out
+    a: signed<8> in, b: signed<8> in, c: signed<8> in, p: signed<8> in, q: signed<8> in,
+    add: signed<8> out,
+    sub: signed<8> out,
+    mul: signed<8> out,
+    divPosPos: signed<8> out,
+    divNegPos: signed<8> out,
+    divPosNeg: signed<8> out,
+    divNegNeg: signed<8> out,
+    shrKeepsSign: signed<8> out,
+    shl: signed<8> out,
+    neg: signed<8> out,
+    lt: signed<8> out,
+    gt: signed<8> out,
+    eqNeg: signed<8> out,
+    ltZero: signed<8> out,
+    absLike: signed<8> out
 }
 impl D {
     add = a + b;
@@ -52,28 +52,28 @@ impl D {
 #[test]
 entity SignedDifferentialTest {}
 impl SignedDifferentialTest {
-    let a: signed[8] = -100;
-    let b: signed[8] = 7;
-    let c: signed[8] = 75;
-    let p: signed[8] = 6;
-    let q: signed[8] = -6;
+    let a: signed<8> = -100;
+    let b: signed<8> = 7;
+    let c: signed<8> = 75;
+    let p: signed<8> = 6;
+    let q: signed<8> = -6;
     let dut: D = { .a = a, .b = b, .c = c, .p = p, .q = q };
 
-    let t_add: signed[8] = a + b;
-    let t_sub: signed[8] = a - b;
-    let t_mul: signed[8] = a * b;
-    let t_divPosPos: signed[8] = c / p;
-    let t_divNegPos: signed[8] = a / b;
-    let t_divPosNeg: signed[8] = c / q;
-    let t_divNegNeg: signed[8] = a / q;
-    let t_shrKeepsSign: signed[8] = a >> 2;
-    let t_shl: signed[8] = b << 3;
-    let t_neg: signed[8] = 0 - a;
-    let t_lt: signed[8] = if a < b { 1 } else { 0 };
-    let t_gt: signed[8] = if a > b { 1 } else { 0 };
-    let t_eqNeg: signed[8] = if a == 0 - 100 { 1 } else { 0 };
-    let t_ltZero: signed[8] = if a < 0 { 1 } else { 0 };
-    let t_absLike: signed[8] = if a < 0 { 0 - a } else { a };
+    let t_add: signed<8> = a + b;
+    let t_sub: signed<8> = a - b;
+    let t_mul: signed<8> = a * b;
+    let t_divPosPos: signed<8> = c / p;
+    let t_divNegPos: signed<8> = a / b;
+    let t_divPosNeg: signed<8> = c / q;
+    let t_divNegNeg: signed<8> = a / q;
+    let t_shrKeepsSign: signed<8> = a >> 2;
+    let t_shl: signed<8> = b << 3;
+    let t_neg: signed<8> = 0 - a;
+    let t_lt: signed<8> = if a < b { 1 } else { 0 };
+    let t_gt: signed<8> = if a > b { 1 } else { 0 };
+    let t_eqNeg: signed<8> = if a == 0 - 100 { 1 } else { 0 };
+    let t_ltZero: signed<8> = if a < 0 { 1 } else { 0 };
+    let t_absLike: signed<8> = if a < 0 { 0 - a } else { a };
 
     await 1ns;
 

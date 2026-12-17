@@ -10,10 +10,10 @@ use std::bits::signed;
 // testbench said -28.
 
 entity D {
-    a: signed[8] in,
-    half: signed[8] out,
-    quarter: signed[8] out,
-    eighth: signed[8] out
+    a: signed<8> in,
+    half: signed<8> out,
+    quarter: signed<8> out,
+    eighth: signed<8> out
 }
 impl D {
     half = a / 2;
@@ -24,10 +24,10 @@ impl D {
 #[test]
 entity SignedDivideTest {}
 impl SignedDivideTest {
-    let a: signed[8] = 0 - 56;
-    let half: signed[8];
-    let quarter: signed[8];
-    let eighth: signed[8];
+    let a: signed<8> = 0 - 56;
+    let half: signed<8>;
+    let quarter: signed<8>;
+    let eighth: signed<8>;
     let dut: D = { .a = a, .half = half, .quarter = quarter, .eighth = eighth };
 
     // Testbench side.

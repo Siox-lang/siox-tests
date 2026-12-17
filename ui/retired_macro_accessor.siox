@@ -1,0 +1,9 @@
+// json-fix
+module retired_macro_accessor;
+
+macro count($xs: tokens...) { $xs'length } //~ ERROR E-P041
+
+entity Top { count: integer out }
+impl Top {
+    count = count!(a, b, c);
+}

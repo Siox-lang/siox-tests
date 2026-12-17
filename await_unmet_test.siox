@@ -8,9 +8,9 @@ use std::logic::Bit;
 // program must pass.) Previously an unmet `await` fell through silently, so a
 // testbench that never reached its assertions still reported `ok`.
 
-entity Counter { clk: Bit in, n: unsigned[8] out }
+entity Counter { clk: Bit in, n: unsigned<8> out }
 impl Counter {
-    let v: unsigned[8] = 0;
+    let v: unsigned<8> = 0;
     if clk.rising() { v = v + 1; }
     n = v;
 }
@@ -20,7 +20,7 @@ entity AwaitUnmetTest {}
 
 impl AwaitUnmetTest {
     let clk: Bit = '0';
-    let n: unsigned[8];
+    let n: unsigned<8>;
     let dut: Counter = { .clk = clk, .n = n };
     clk = not clk after 5ns;
 

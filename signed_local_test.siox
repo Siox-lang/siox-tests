@@ -11,10 +11,10 @@ use std::bits::signed;
 entity SignedLocalTest {}
 
 impl SignedLocalTest {
-    let a: signed[8] = 0 - 7;
-    let b: signed[8] = 2;
+    let a: signed<8> = 0 - 7;
+    let b: signed<8> = 2;
 
-    let q: signed[8];
+    let q: signed<8>;
     q = a / b;
     assert!(q == 0 - 3, "-7 / 2 truncates toward zero (-3)");
 
@@ -27,7 +27,7 @@ impl SignedLocalTest {
     assert!(gt == true, "2 > -7 under signed compare");
 
     // Arithmetic shift right (signed's `Shr` impl) keeps the sign.
-    let sh: signed[8];
+    let sh: signed<8>;
     sh = a >> 1;
     assert!(sh == 0 - 4, "-7 >> 1 arithmetic = -4");
 

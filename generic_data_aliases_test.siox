@@ -3,7 +3,7 @@ module generic_data_aliases_test;
 struct Packet<T> { pub data: T }
 type Message<T> = Packet<T>;
 type Pair<T> = (T, T);
-type Bits<N: integer> = unsigned[(N + 6)];
+type Bits<N: integer> = unsigned<N + 6>;
 type Word = Bits<3>;
 trait ScalarKind<Input> {}
 impl ScalarKind<integer> for integer {}
@@ -12,8 +12,7 @@ struct Counter(integer);
 impl Add<Scalar<integer>, Scalar<integer>> for Counter {
     fn add(rhs: Scalar<integer>) -> Scalar<integer> { return integer(self) + rhs; }
 }
-type Text = Char[];
-type SizedText<N: integer> = Text[N];
+type SizedText<N: integer> = [Char; N];
 entity Wire<N: integer> { data: Bits<N> in, value: Bits<N> out }
 impl<N: integer> Wire<N> { value = data; }
 
@@ -32,10 +31,10 @@ impl AliasData {
     await 1ns;
     assert!(message.data == 9);
     assert!(pair.0 == 7 and pair.1 == 8 and first == 7 and second == 8);
-    assert!(integer(bits) == 5 and bits'length == 9);
-    assert!(integer(word) == 6 and word'length == 9);
+    assert!(integer(bits) == 5 and bits::length == 9);
+    assert!(integer(word) == 6 and word::length == 9);
     assert!(integer(wire.value) == 6);
-    assert!(integer(wide.value) == 11 and wider'length == 10);
-    assert!(chars'length == 3 and chars[0] == 'a' and chars[2] == 'c');
+    assert!(integer(wide.value) == 11 and wider::length == 10);
+    assert!(chars::length == 3 and chars[0] == 'a' and chars[2] == 'c');
     assert!(counter + 3 == 7);
 }

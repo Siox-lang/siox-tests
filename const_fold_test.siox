@@ -14,55 +14,55 @@ module const_fold_test;
 use std::bits::unsigned;
 
 entity Folds {
-    add: unsigned[16] out,
-    sub: unsigned[16] out,
-    mul: unsigned[16] out,
-    div: unsigned[16] out,
-    shl: unsigned[16] out,
-    shr: unsigned[16] out,
-    prec: unsigned[16] out,
-    paren: unsigned[16] out,
-    nested: unsigned[16] out,
-    chain: unsigned[16] out,
-    shlarge: unsigned[16] out,
-    divexact: unsigned[16] out,
-    mulzero: unsigned[16] out,
-    big: unsigned[16] out,
-    shrzero: unsigned[16] out,
-    deep: unsigned[16] out
+    add: unsigned<16> out,
+    sub: unsigned<16> out,
+    mul: unsigned<16> out,
+    div: unsigned<16> out,
+    shl: unsigned<16> out,
+    shr: unsigned<16> out,
+    prec: unsigned<16> out,
+    paren: unsigned<16> out,
+    nested: unsigned<16> out,
+    chain: unsigned<16> out,
+    shlarge: unsigned<16> out,
+    divexact: unsigned<16> out,
+    mulzero: unsigned<16> out,
+    big: unsigned<16> out,
+    shrzero: unsigned<16> out,
+    deep: unsigned<16> out
 }
 impl Folds {
-    let s_add: unsigned[16] = 7 + 5;
+    let s_add: unsigned<16> = 7 + 5;
     add = s_add;
-    let s_sub: unsigned[16] = 7 - 5;
+    let s_sub: unsigned<16> = 7 - 5;
     sub = s_sub;
-    let s_mul: unsigned[16] = 7 * 5;
+    let s_mul: unsigned<16> = 7 * 5;
     mul = s_mul;
-    let s_div: unsigned[16] = 37 / 5;
+    let s_div: unsigned<16> = 37 / 5;
     div = s_div;
-    let s_shl: unsigned[16] = 3 << 4;
+    let s_shl: unsigned<16> = 3 << 4;
     shl = s_shl;
-    let s_shr: unsigned[16] = 200 >> 3;
+    let s_shr: unsigned<16> = 200 >> 3;
     shr = s_shr;
-    let s_prec: unsigned[16] = 2 + 3 * 4;
+    let s_prec: unsigned<16> = 2 + 3 * 4;
     prec = s_prec;
-    let s_paren: unsigned[16] = (2 + 3) * 4;
+    let s_paren: unsigned<16> = (2 + 3) * 4;
     paren = s_paren;
-    let s_nested: unsigned[16] = ((10 - 3) * 2) / 7;
+    let s_nested: unsigned<16> = ((10 - 3) * 2) / 7;
     nested = s_nested;
-    let s_chain: unsigned[16] = 1 + 2 + 3 + 4 + 5;
+    let s_chain: unsigned<16> = 1 + 2 + 3 + 4 + 5;
     chain = s_chain;
-    let s_shlarge: unsigned[16] = 1 << 7;
+    let s_shlarge: unsigned<16> = 1 << 7;
     shlarge = s_shlarge;
-    let s_divexact: unsigned[16] = 144 / 12;
+    let s_divexact: unsigned<16> = 144 / 12;
     divexact = s_divexact;
-    let s_mulzero: unsigned[16] = 0 * 99;
+    let s_mulzero: unsigned<16> = 0 * 99;
     mulzero = s_mulzero;
-    let s_big: unsigned[16] = 1000 * 60;
+    let s_big: unsigned<16> = 1000 * 60;
     big = s_big;
-    let s_shrzero: unsigned[16] = 1 >> 5;
+    let s_shrzero: unsigned<16> = 1 >> 5;
     shrzero = s_shrzero;
-    let s_deep: unsigned[16] = ((1 + 2) * (3 + 4)) - ((5 - 3) * 2);
+    let s_deep: unsigned<16> = ((1 + 2) * (3 + 4)) - ((5 - 3) * 2);
     deep = s_deep;
 }
 
@@ -70,22 +70,22 @@ impl Folds {
 entity ConstFoldTest {}
 impl ConstFoldTest {
     let c: Folds = {};
-    let t_add: unsigned[16] = 7 + 5;
-    let t_sub: unsigned[16] = 7 - 5;
-    let t_mul: unsigned[16] = 7 * 5;
-    let t_div: unsigned[16] = 37 / 5;
-    let t_shl: unsigned[16] = 3 << 4;
-    let t_shr: unsigned[16] = 200 >> 3;
-    let t_prec: unsigned[16] = 2 + 3 * 4;
-    let t_paren: unsigned[16] = (2 + 3) * 4;
-    let t_nested: unsigned[16] = ((10 - 3) * 2) / 7;
-    let t_chain: unsigned[16] = 1 + 2 + 3 + 4 + 5;
-    let t_shlarge: unsigned[16] = 1 << 7;
-    let t_divexact: unsigned[16] = 144 / 12;
-    let t_mulzero: unsigned[16] = 0 * 99;
-    let t_big: unsigned[16] = 1000 * 60;
-    let t_shrzero: unsigned[16] = 1 >> 5;
-    let t_deep: unsigned[16] = ((1 + 2) * (3 + 4)) - ((5 - 3) * 2);
+    let t_add: unsigned<16> = 7 + 5;
+    let t_sub: unsigned<16> = 7 - 5;
+    let t_mul: unsigned<16> = 7 * 5;
+    let t_div: unsigned<16> = 37 / 5;
+    let t_shl: unsigned<16> = 3 << 4;
+    let t_shr: unsigned<16> = 200 >> 3;
+    let t_prec: unsigned<16> = 2 + 3 * 4;
+    let t_paren: unsigned<16> = (2 + 3) * 4;
+    let t_nested: unsigned<16> = ((10 - 3) * 2) / 7;
+    let t_chain: unsigned<16> = 1 + 2 + 3 + 4 + 5;
+    let t_shlarge: unsigned<16> = 1 << 7;
+    let t_divexact: unsigned<16> = 144 / 12;
+    let t_mulzero: unsigned<16> = 0 * 99;
+    let t_big: unsigned<16> = 1000 * 60;
+    let t_shrzero: unsigned<16> = 1 >> 5;
+    let t_deep: unsigned<16> = ((1 + 2) * (3 + 4)) - ((5 - 3) * 2);
     await 1ns;
 
     assert!(c.add == 12, "hardware folds `7 + 5` to 12");

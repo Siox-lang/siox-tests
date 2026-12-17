@@ -5,7 +5,7 @@ fn first(n: integer) -> integer {
     if n == 0 { return OFFSET + 4; }
     return OFFSET;
 }
-fn count() -> integer { return [10, 20, 30]'length; }
+fn count() -> integer { return [10, 20, 30]::length; }
 enum Palette { Low = first(0), High }
 enum Derived(Palette);
 enum Normalized { First = count(), Next }

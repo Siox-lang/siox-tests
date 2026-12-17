@@ -5,5 +5,5 @@ pub entity Data { value: integer out }
 
 impl Data {
     attr label = true;
-    value = if Data'label { 11 } else { 0 };
+    value = if Data::label { 11 } else { 0 };
 }

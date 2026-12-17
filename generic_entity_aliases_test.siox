@@ -18,6 +18,6 @@ impl GenericAliases {
     assert!(group[0].value == 11 and group[1].value == 22);
     assert!(group[0].count == 10 and group[1].count == 10);
     assert!(selected.value == 31 and selected.count == 11);
-    assert!(direct'mark == 17 and selected'mark == 17);
-    assert!(integer(private_word) == 3 and private_word'length == 7);
+    assert!(direct::mark == 17 and selected::mark == 17);
+    assert!(integer(private_word) == 3 and private_word::length == 7);
 }

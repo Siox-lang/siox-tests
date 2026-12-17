@@ -2,14 +2,14 @@ module examples::vector_resolve_test;
 
 // `Word` receives element-wise Resolve/and/or/not from the constrained T[]
 // implementations because its packed representation is Logic[].
-struct Word(Logic[]);
+struct Word([Logic]);
 
 entity VectorBus {
     en_a: Bit in,
-    a: Word[4] in,
+    a: Word<4> in,
     en_b: Bit in,
-    b: Word[4] in,
-    bus: Word[4] out,
+    b: Word<4> in,
+    bus: Word<4> out,
     b3: Logic out,
     b2: Logic out,
     b1: Logic out,
@@ -39,9 +39,9 @@ entity VectorResolveTest {}
 impl VectorResolveTest {
     let en_a: Bit = '0';
     let en_b: Bit = '0';
-    let a: Word[4] = 10;
-    let b: Word[4] = 12;
-    let bus: Word[4];
+    let a: Word<4> = 10;
+    let b: Word<4> = 12;
+    let bus: Word<4>;
     let b3: Logic;
     let b2: Logic;
     let b1: Logic;

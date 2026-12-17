@@ -16,7 +16,7 @@ use std::bits::unsigned;
 use std::logic::Logic;
 
 // Two parallel contexts drive one net; `impl Resolve for Logic` folds them.
-entity Net { sa: unsigned[4] in, sb: unsigned[4] in, bus: Logic out }
+entity Net { sa: unsigned<4> in, sb: unsigned<4> in, bus: Logic out }
 impl Net {
     let a: Logic = 'Z';
     match sa {
@@ -37,8 +37,8 @@ impl Net {
 #[test]
 entity ResolveTableTest {}
 impl ResolveTableTest {
-    let sa: unsigned[4] = 4;   // 'Z'
-    let sb: unsigned[4] = 4;   // 'Z'
+    let sa: unsigned<4> = 4;   // 'Z'
+    let sb: unsigned<4> = 4;   // 'Z'
     let n: Net = { .sa = sa, .sb = sb };
     await 1ns;
     assert!(n.bus == 'Z', "'Z' + 'Z' is 'Z' — nobody driving");

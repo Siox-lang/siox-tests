@@ -1,9 +1,9 @@
 error[E-P032]: `#[speed]` is metadata; `#[...]` is only for compiler directives
   --> metadata_migration.siox:5:1
    |
- 5 | #[speed = ((1 + 2) * 3)] //~ ERROR E-P032
+ 5 | #[speed = ((7))] //~ ERROR E-P032
    | ^
-   = help: after the entity, write `attr speed for E = (1 + 2) * 3;`
+   = help: after the entity, write `attr speed for E = 7;`
 error[E-P032]: `#[precedence]` is metadata; `#[...]` is only for compiler directives
   --> metadata_migration.siox:7:1
    |

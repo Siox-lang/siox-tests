@@ -9,8 +9,8 @@ entity WideProbe {
 }
 
 impl WideProbe {
-    let initialized: unsigned[17] = "X0000000000000000";
-    let driven: unsigned[17];
+    let initialized: unsigned<17> = "X0000000000000000";
+    let driven: unsigned<17>;
     driven = "X000000000000000Z";
 
     init_hi = initialized[16];

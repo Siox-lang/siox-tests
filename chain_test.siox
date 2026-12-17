@@ -6,19 +6,19 @@ use std::bits::unsigned;
 // DUT's `out` and another's `in` becomes a real feedback driver in the
 // lowered design, so values propagate on every settle — no hardware wrapper
 // needed.
-entity Inc { x: unsigned[8] in, y: unsigned[8] out }
+entity Inc { x: unsigned<8> in, y: unsigned<8> out }
 impl Inc { y = x + 1; }
 
-entity Dbl { x: unsigned[8] in, y: unsigned[8] out }
+entity Dbl { x: unsigned<8> in, y: unsigned<8> out }
 impl Dbl { y = x + x; }
 
 #[test]
 entity ChainTest {}
 
 impl ChainTest {
-    let a: unsigned[8];
-    let mid: unsigned[8];
-    let res: unsigned[8];
+    let a: unsigned<8>;
+    let mid: unsigned<8>;
+    let res: unsigned<8>;
     let i: Inc = { .x = a, .y = mid };
     let d: Dbl = { .x = mid, .y = res };
 

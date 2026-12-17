@@ -14,14 +14,14 @@ entity Lfsr {
     clk: Bit in,
     rst: Bit in,
     en: Bit in,
-    q: unsigned[8] out,
+    q: unsigned<8> out,
     tap: Logic out
 }
 impl Lfsr {
-    let v: unsigned[8] = 1;
+    let v: unsigned<8> = 1;
     if clk.rising() {
         if rst == '1' { v = 1; }
-        else if en == '1' { v = (v << 1) or unsigned[8](v[7] xor v[5]); }
+        else if en == '1' { v = (v << 1) or unsigned<8>(v[7] xor v[5]); }
     }
     q = v;
     tap = v[7] xor v[5];
@@ -60,7 +60,7 @@ impl LfsrTest {
 
     // The same expression evaluated in the testbench, on a local rather than
     // through the instance, must agree.
-    let sample: unsigned[8] = 130;
+    let sample: unsigned<8> = 130;
     let tb: Logic = sample[7] xor sample[5];
     assert!(tb == '1', "a bit-index operator works on a plain local too");
 }

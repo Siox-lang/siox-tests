@@ -1,7 +1,7 @@
 module packed_logic_index_test;
 use std::bits::unsigned;
 
-struct Packet { pub data: unsigned[9], pub wide: unsigned[81] }
+struct Packet { pub data: unsigned<9>, pub wide: unsigned<81> }
 
 fn tap(value: Packet) -> Logic {
     let copy: Packet = value;

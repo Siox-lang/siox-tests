@@ -4,8 +4,8 @@ use std::numeric::clog2;
 
 const DEPTH: integer = 300;
 
-// clog2 in a width position: unsigned[clog2(300)] = unsigned[9].
-entity Pick { a: unsigned[8] in, b: unsigned[8] in, hi: unsigned[8] out, addr: unsigned[clog2(DEPTH)] out }
+// clog2 in a width position: unsigned<clog2(300)> = unsigned<9>.
+entity Pick { a: unsigned<8> in, b: unsigned<8> in, hi: unsigned<8> out, addr: unsigned<clog2(DEPTH)> out }
 impl Pick {
     hi = max(a, b);          // free fn inlined in hardware
     addr = 300 - 1;          // just to have a driver; width must be 9
@@ -14,8 +14,8 @@ impl Pick {
 #[test]
 entity FnTest {}
 impl FnTest {
-    let a: unsigned[8] = 30; let b: unsigned[8] = 200;
-    let hi: unsigned[8]; let addr: unsigned[9];
+    let a: unsigned<8> = 30; let b: unsigned<8> = 200;
+    let hi: unsigned<8>; let addr: unsigned<9>;
     let d: Pick = { .a = a, .b = b, .hi = hi, .addr = addr };
     await 1ns;
     assert!(hi == 200, "max inlined in hardware");

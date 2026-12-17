@@ -3,14 +3,14 @@ use std::bits::unsigned;
 // Register bit-field update + two-field combinational pack.
 entity E {
     clk: Bit in,
-    lo_in: unsigned[4] in,
-    hi_in: unsigned[4] in,
+    lo_in: unsigned<4> in,
+    hi_in: unsigned<4> in,
     we_lo: Bit in,
-    reg: unsigned[8] out,
-    packed: unsigned[8] out
+    reg: unsigned<8> out,
+    packed: unsigned<8> out
 }
 impl E {
-    let r: unsigned[8] = 0;
+    let r: unsigned<8> = 0;
     update_register: process {
         if clk.rising() {
             if we_lo {
@@ -29,8 +29,8 @@ impl E {
 }
 #[test] entity T {}
 impl T {
-    let clk: Bit = '0'; let lo_in: unsigned[4] = 0; let hi_in: unsigned[4] = 0; let we_lo: Bit = '0';
-    let reg: unsigned[8]; let packed: unsigned[8];
+    let clk: Bit = '0'; let lo_in: unsigned<4> = 0; let hi_in: unsigned<4> = 0; let we_lo: Bit = '0';
+    let reg: unsigned<8>; let packed: unsigned<8>;
     let d: E = { .clk = clk, .lo_in = lo_in, .hi_in = hi_in, .we_lo = we_lo, .reg = reg, .packed = packed };
     clock: process {
         clk = not clk after 5ns;

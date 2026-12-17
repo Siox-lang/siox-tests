@@ -17,7 +17,7 @@ impl Compare { result = a < b; }
 #[test] entity BoolIdentity {}
 impl BoolIdentity {
     let counter: integer = 0;
-    let labels: integer[0..1] = [11, 22];
+    let labels: [integer; 0..1] = [11, 22];
     let dut: Compare = { .a = 3, .b = 4 };
 
     comparison_check: process {
@@ -30,12 +30,12 @@ impl BoolIdentity {
     }
     direction_check: process {
         await 1ns;
-        let ascending: core::primitive::Bool = labels'ascending;
+        let ascending: core::primitive::Bool = labels::ascending;
         assert!(ascending == core::primitive::Bool::true);
     }
     activity_check: process {
         await 1ns;
-        let happened: core::primitive::Bool = counter'event;
+        let happened: core::primitive::Bool = counter::event;
         assert!(happened == core::primitive::Bool::false);
     }
     file_query_check: process {

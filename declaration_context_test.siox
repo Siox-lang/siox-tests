@@ -17,7 +17,7 @@ fn bits(n: integer) -> integer {
 }
 
 entity Cell<W: integer> {
-    data: unsigned[W] out
+    data: unsigned<W> out
 }
 
 impl<W: integer> Cell<W> {
@@ -25,7 +25,7 @@ impl<W: integer> Cell<W> {
 }
 
 entity Outer<OFFSET: integer> {
-    data: unsigned[8] out
+    data: unsigned<8> out
 }
 
 impl<OFFSET: integer> Outer<OFFSET> {
@@ -40,13 +40,13 @@ impl DeclarationContextTest {
     let recursive: Cell<W = bits(DEPTH)> = {};
     await 1ns;
     assert!(outer.data == 5, "module OFFSET, not the caller's OFFSET");
-    assert!(outer.data'length == 8, "constant function parameter width");
+    assert!(outer.data::length == 8, "constant function parameter width");
     assert!(recursive.data == 5, "recursive width retains the value");
-    assert!(recursive.data'length == 3, "free functions resolve during elaboration");
+    assert!(recursive.data::length == 3, "free functions resolve during elaboration");
 
     p: process {
-        let data: unsigned[width(2)] = 5;
-        assert!(data'length == 8, "process and elaboration share declarations");
+        let data: unsigned<width(2)> = 5;
+        assert!(data::length == 8, "process and elaboration share declarations");
         assert!(data == 5);
     }
 }

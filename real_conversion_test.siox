@@ -15,28 +15,28 @@ module real_conversion_test;
 use std::bits::{unsigned, signed};
 
 entity Cross {
-    fromConst: unsigned[8] out,
-    fromLocal: unsigned[8] out,
-    afterMul: unsigned[8] out,
-    truncUp: signed[8] out,
-    truncDown: signed[8] out,
-    negLiteral: signed[8] out,
-    negMatchesSub: unsigned[8] out,
-    stillReal: unsigned[8] out
+    fromConst: unsigned<8> out,
+    fromLocal: unsigned<8> out,
+    afterMul: unsigned<8> out,
+    truncUp: signed<8> out,
+    truncDown: signed<8> out,
+    negLiteral: signed<8> out,
+    negMatchesSub: unsigned<8> out,
+    stillReal: unsigned<8> out
 }
 impl Cross {
-    fromConst = unsigned[8](integer(4.0));
+    fromConst = unsigned<8>(integer(4.0));
 
     let a: real = 3.5;
-    fromLocal = unsigned[8](integer(a));
-    afterMul = unsigned[8](integer(a * 2.0));
+    fromLocal = unsigned<8>(integer(a));
+    afterMul = unsigned<8>(integer(a * 2.0));
 
     // Truncation is toward zero, both ways.
-    truncUp = signed[8](integer(2.9));
-    truncDown = signed[8](integer(0.0 - 2.9));
+    truncUp = signed<8>(integer(2.9));
+    truncDown = signed<8>(integer(0.0 - 2.9));
 
     // Unary minus on a real is the negative of the number.
-    negLiteral = signed[8](integer(-2.5));
+    negLiteral = signed<8>(integer(-2.5));
     negMatchesSub = if -2.5 == 0.0 - 2.5 { 1 } else { 0 };
 
     // The real value itself was never wrong — only the crossing was — so this

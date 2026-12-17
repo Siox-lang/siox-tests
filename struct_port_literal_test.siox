@@ -6,12 +6,12 @@ module struct_port_literal_test;
 
 use std::bits::unsigned;
 
-struct Inner { pub lo: unsigned[8], pub hi: unsigned[8] }
+struct Inner { pub lo: unsigned<8>, pub hi: unsigned<8> }
 struct Outer { pub tag: Bit, pub body: Inner }
 
 entity Pick {
     o: Outer in,
-    y: unsigned[8] out
+    y: unsigned<8> out
 }
 impl Pick {
     y = if o.tag == '1' { o.body.hi } else { o.body.lo };
@@ -19,7 +19,7 @@ impl Pick {
 
 // The same connection written in hardware rather than in a testbench.
 entity Wrapped {
-    y: unsigned[8] out
+    y: unsigned<8> out
 }
 impl Wrapped {
     let inner: Pick = { .o = { .tag = '0', .body = { .lo = 11, .hi = 22 } } };

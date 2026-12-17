@@ -26,8 +26,8 @@ fn write<Bus: Writable, Value>(bus: Bus, value: Value) {
 struct Spi {
     pub clock: Bit,
     pub select: Bit,
-    pub controller_data: unsigned[8],
-    pub peripheral_data: unsigned[8]
+    pub controller_data: unsigned<8>,
+    pub peripheral_data: unsigned<8>
 }
 
 view SpiController for Spi {
@@ -44,35 +44,35 @@ view SpiPeripheral for Spi {
     peripheral_data out
 }
 
-impl Writable<unsigned[8]> for Spi SpiController {
-    fn write(value: unsigned[8]) {
+impl Writable<unsigned<8>> for Spi SpiController {
+    fn write(value: unsigned<8>) {
         self.controller_data = value;
     }
 }
 
-impl Readable<unsigned[8]> for Spi SpiController {
-    fn read() -> unsigned[8] {
+impl Readable<unsigned<8>> for Spi SpiController {
+    fn read() -> unsigned<8> {
         return self.peripheral_data;
     }
 }
 
-impl Writable<unsigned[8]> for Spi SpiPeripheral {
-    fn write(value: unsigned[8]) {
+impl Writable<unsigned<8>> for Spi SpiPeripheral {
+    fn write(value: unsigned<8>) {
         self.peripheral_data = value;
     }
 }
 
-impl Readable<unsigned[8]> for Spi SpiPeripheral {
-    fn read() -> unsigned[8] {
+impl Readable<unsigned<8>> for Spi SpiPeripheral {
+    fn read() -> unsigned<8> {
         return self.controller_data;
     }
 }
 
 entity SpiControllerDevice {
     bus: Spi SpiController,
-    tx: unsigned[8] in,
+    tx: unsigned<8> in,
     active: Bit in,
-    rx: unsigned[8] out
+    rx: unsigned<8> out
 }
 
 impl SpiControllerDevice {
@@ -84,8 +84,8 @@ impl SpiControllerDevice {
 
 entity SpiPeripheralDevice {
     bus: Spi SpiPeripheral,
-    tx: unsigned[8] in,
-    rx: unsigned[8] out
+    tx: unsigned<8> in,
+    rx: unsigned<8> out
 }
 
 impl SpiPeripheralDevice {
@@ -94,11 +94,11 @@ impl SpiPeripheralDevice {
 }
 
 entity SpiLink {
-    controller_tx: unsigned[8] in,
-    peripheral_tx: unsigned[8] in,
+    controller_tx: unsigned<8> in,
+    peripheral_tx: unsigned<8> in,
     active: Bit in,
-    controller_rx: unsigned[8] out,
-    peripheral_rx: unsigned[8] out,
+    controller_rx: unsigned<8> out,
+    peripheral_rx: unsigned<8> out,
     selected: Bit out
 }
 
@@ -213,11 +213,11 @@ impl I2cLink {
 entity ProtocolViewTraitsTest {}
 
 impl ProtocolViewTraitsTest {
-    let spi_controller_tx: unsigned[8];
-    let spi_peripheral_tx: unsigned[8];
+    let spi_controller_tx: unsigned<8>;
+    let spi_peripheral_tx: unsigned<8>;
     let spi_active: Bit;
-    let spi_controller_rx: unsigned[8];
-    let spi_peripheral_rx: unsigned[8];
+    let spi_controller_rx: unsigned<8>;
+    let spi_peripheral_rx: unsigned<8>;
     let spi_selected: Bit;
     let spi: SpiLink = {
         .controller_tx = spi_controller_tx,

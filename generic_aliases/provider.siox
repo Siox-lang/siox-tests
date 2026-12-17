@@ -17,7 +17,7 @@ impl<T, N: integer> Device<T, N> {
 
 pub type Pipe<T, N: integer> = Device<T, (N + BASE)>;
 pub type Route<T, Count: integer> = Pipe<T, Count>;
-pub type Group<T, Count: integer> = Route<T, Count>[2];
+pub type Group<T, Count: integer> = [Route<T, Count>; 2];
 pub type Select<T> = T;
 fn calc_width(n: integer) -> integer { return n + 1; }
-pub type PrivateWord = unsigned[calc_width(BASE)];
+pub type PrivateWord = unsigned<calc_width(BASE)>;

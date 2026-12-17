@@ -15,7 +15,7 @@ impl AliasTest {
 
     await 1ns;
     assert!(direct.value == 7);
-    assert!(direct'mark == 9);
-    assert!(Link'mark == 9 and direct'specific == 4);
+    assert!(direct::mark == 9);
+    assert!(Link::mark == 9 and direct::specific == 4);
     assert!(group[0].value == 7 and group[1].value == 7);
 }

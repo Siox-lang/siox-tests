@@ -7,16 +7,16 @@ module examples::metavalue_state_test;
 entity MetaState {
     clk: Bit in,
     clear: Bit in,
-    comb: unsigned[4] out,
-    concurrent: unsigned[4] out,
-    reg: unsigned[4] out,
-    narrowed: unsigned[4] out
+    comb: unsigned<4> out,
+    concurrent: unsigned<4> out,
+    reg: unsigned<4> out,
+    narrowed: unsigned<4> out
 }
 
 impl MetaState {
-    let dirty4: unsigned[4] = "X000";
-    let dirty8: unsigned[8] = "X0000000";
-    let zero8: unsigned[8] = 0;
+    let dirty4: unsigned<4> = "X000";
+    let dirty8: unsigned<8> = "X0000000";
+    let zero8: unsigned<8> = 0;
 
     combinational: process {
         comb = dirty4;
@@ -41,9 +41,9 @@ entity MetavalueStateTest {}
 impl MetavalueStateTest {
     let clk: Bit = '0';
     let clear: Bit = '0';
-    let comb: unsigned[4];
-    let reg: unsigned[4];
-    let narrowed: unsigned[4];
+    let comb: unsigned<4>;
+    let reg: unsigned<4>;
+    let narrowed: unsigned<4>;
     let dut: MetaState = {
         .clk = clk,
         .clear = clear,

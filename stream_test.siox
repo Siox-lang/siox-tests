@@ -6,7 +6,7 @@ use std::bits::unsigned;
 // A struct-typed port carries a whole bundle (a valid/data handshake) across an
 // instance boundary in one connection. Each field wires independently: the
 // producer drives `link.valid`/`link.data`, the consumer reads them.
-struct Stream { pub valid: Logic, pub data: unsigned[8] }
+struct Stream { pub valid: Logic, pub data: unsigned<8> }
 
 entity Producer { s: Stream out }
 impl Producer {
@@ -14,14 +14,14 @@ impl Producer {
     s.data = 42;
 }
 
-entity Consumer { s: Stream in, got: unsigned[8] out }
+entity Consumer { s: Stream in, got: unsigned<8> out }
 impl Consumer {
     got = if s.valid == '1' { s.data } else { 0 };
 }
 
 // The two blocks wire together through one `Stream` net — the pattern real
 // ready/valid pipelines are built from.
-entity Link { got: unsigned[8] out }
+entity Link { got: unsigned<8> out }
 impl Link {
     let wire: Stream;
     let p: Producer = { .s = wire };
@@ -32,7 +32,7 @@ impl Link {
 entity StreamTest {}
 
 impl StreamTest {
-    let got: unsigned[8];
+    let got: unsigned<8>;
     let dut: Link = { .got = got };
     await 1ns;
     print!("got={}", got);

@@ -1,7 +1,7 @@
 module process_value_cfg_test;
 use std::bits::unsigned;
 
-struct Packet { pub n: integer, pub data: unsigned[128], pub mark: Logic }
+struct Packet { pub n: integer, pub data: unsigned<128>, pub mark: Logic }
 impl Packet {
     pub fn advance(steps: integer) -> Packet {
         for i in 0..steps { self.n = self.n + i; }
@@ -33,8 +33,8 @@ fn record(tag: integer, value: integer) -> integer {
     return result;
 }
 extern "C" { fn putchar(value: integer) -> integer; }
-fn relabel(rows: Packet[3..2]) -> Packet[-1..0] {
-    let copied: Packet[-1..0] = rows;
+fn relabel(rows: [Packet; 3..2]) -> [Packet; -1..0] {
+    let copied: [Packet; -1..0] = rows;
     for i in -1..0 { copied[i].n = copied[i].n + 1; }
     return copied;
 }
@@ -51,7 +51,7 @@ fn hold<T>(value: T, steps: integer) -> T {
 fn bump(target: integer) -> integer { target = 9; return 2; }
 fn observe(value: integer) -> integer { await 1ns; return value + bump(value); }
 fn observe_after(value: integer) -> integer { await 1ns; return value + (bump(value) + value); }
-fn trio(value: integer) -> integer[3] { await 1ns; return [value, bump(value), value]; }
+fn trio(value: integer) -> [integer; 3] { await 1ns; return [value, bump(value), value]; }
 fn formatted(value: integer) -> integer {
     print!("snapshot={} return={} after={}", value, bump(value), value);
     await 1ns; return value;
@@ -61,14 +61,14 @@ fn duration(selector: integer) -> time { selector = 1; return 1ns; }
 fn duration_and_change(value: Bit, selector: integer) -> time {
     value = '0'; selector = 0; await 1ns; return 1ns;
 }
-entity Probe { pulse: Bit in, seen: Bit out, flags: Bit[2] in, echoed: Bit[2] out }
+entity Probe { pulse: Bit in, seen: Bit out, flags: [Bit; 2] in, echoed: [Bit; 2] out }
 impl Probe { seen = pulse; echoed = flags; }
 
 #[test] entity ValueCfgTest {}
 impl ValueCfgTest {
     let pulse: Bit = '0';
     let seen: Bit;
-    let flags: Bit[2] = ['0', '0'];
+    let flags: [Bit; 2] = ['0', '0'];
     let dut: Probe = { .pulse = pulse, .seen = seen, .flags = flags };
     exercise: process {
         let n: integer = 6;
@@ -82,7 +82,7 @@ impl ValueCfgTest {
         assert!(matched == 5, "match expression only executes the matching call");
         let ordered: integer = record(65, n) + record(66, 1);
         assert!(ordered == 4, "two computed calls execute once in source order");
-        let rows: Packet[3..2] = [
+        let rows: [Packet; 3..2] = [
             { .n = 4, .data = "1000000000000000000000000000000000000000000000000000000000000000Z00000000000000000000000000000000000000000000000000000000000000X", .mark = 'Z' },
             { .n = 20, .data = 7, .mark = 'X' }
         ];
@@ -90,12 +90,12 @@ impl ValueCfgTest {
         assert!(rows[3].n == 7 and advanced.n == 7, "receiver alias and aggregate return");
         assert!(advanced.data[127] == '1' and advanced.data[63] == 'Z' and advanced.data[0] == 'X'
                 and advanced.mark == 'Z', "wide returned companion planes survive suspension");
-        let copied: Packet[-1..0] = relabel(rows);
+        let copied: [Packet; -1..0] = relabel(rows);
         assert!(copied[-1].n == 8 and copied[0].n == 21 and rows[3].n == 7,
                 "function locals and differently labelled returns retain their shapes");
         assert!(copied[-1].data[63] == 'Z' and copied[0].mark == 'X', "returned array companion planes");
         let selector: integer = 0;
-        let targets: integer[2] = [0, 0];
+        let targets: [integer; 2] = [0, 0];
         targets[selector] = publish(pulse, selector);
         assert!(selector == 1 and targets[0] == 2 and targets[1] == 0,
                 "assignment selector is captured before the RHS call mutates it");
@@ -109,7 +109,7 @@ impl ValueCfgTest {
         let after: integer = observe_after(original);
         assert!(after == 15 and original == 9, "later read observes call's write");
         original = 4;
-        let three: integer[3] = trio(original);
+        let three: [integer; 3] = trio(original);
         assert!(three[0] == 4 and three[1] == 2 and three[2] == 9, "array operands retain written order");
         original = 4;
         let printed: integer = formatted(original);

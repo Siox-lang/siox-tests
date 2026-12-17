@@ -26,10 +26,10 @@ impl Bits {
 }
 
 entity Probe {
-    digit: unsigned[8] out,    // Ascii::code('7'-ish) round trip
-    isd: unsigned[8] out,      // is_digit over a digit code
-    notd: unsigned[8] out,     // is_digit over a letter code
-    m: unsigned[8] out,        // Bits::mask(4)
+    digit: unsigned<8> out,    // Ascii::code('7'-ish) round trip
+    isd: unsigned<8> out,      // is_digit over a digit code
+    notd: unsigned<8> out,     // is_digit over a letter code
+    m: unsigned<8> out,        // Bits::mask(4)
 }
 
 impl Probe {
@@ -43,11 +43,11 @@ impl Probe {
 entity AssocFnTest {}
 
 impl AssocFnTest {
-    let digit: unsigned[8]; let isd: unsigned[8]; let notd: unsigned[8]; let m: unsigned[8];
+    let digit: unsigned<8>; let isd: unsigned<8>; let notd: unsigned<8>; let m: unsigned<8>;
     let dut: Probe = { .digit = digit, .isd = isd, .notd = notd, .m = m };
 
     // A constant-folded associated call also seeds a local's initializer.
-    let local: unsigned[8] = Bits::mask(3);
+    let local: unsigned<8> = Bits::mask(3);
 
     assert!(digit == 55, "Ascii::char(Ascii::code(55)) round-trips");
     assert!(isd == 1, "Ascii::is_digit(55) — '7' is a digit");

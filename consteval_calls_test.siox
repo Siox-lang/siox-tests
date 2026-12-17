@@ -28,15 +28,15 @@ fn restore(x: integer) -> integer {
 }
 
 entity Folded {
-    value: unsigned[8] out,
-    payload: unsigned[clog2(8)] out,
-    restored: unsigned[8] out
+    value: unsigned<8> out,
+    payload: unsigned<clog2(8)> out,
+    restored: unsigned<8> out
 }
 
 impl Folded {
-    value = unsigned[8](nested(90));
+    value = unsigned<8>(nested(90));
     payload = 5;
-    restored = unsigned[8](restore(3));
+    restored = unsigned<8>(restore(3));
 }
 
 #[test]
@@ -52,8 +52,8 @@ impl ConstantCallsTest {
     p: process {
         assert!(nested(10) == 19, "sequential calls see the same module constant");
         assert!(restore(3) == 11, "sequential and hardware call frames agree");
-        let value: unsigned[clog2(8)] = 5;
-        assert!(value'length == 3, "recursive width in a process");
+        let value: unsigned<clog2(8)> = 5;
+        assert!(value::length == 3, "recursive width in a process");
         assert!(value == 5, "computed width preserves the value");
     }
 }

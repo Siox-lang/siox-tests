@@ -1,7 +1,7 @@
 module enum_phase_values;
 
-fn normalized() -> integer { return [10, 20]'length; }
-fn negative() -> integer { return 0 - [10]'length; }
+fn normalized() -> integer { return [10, 20]::length; }
+fn negative() -> integer { return 0 - [10]::length; }
 
 enum Duplicate {
     First = normalized(),

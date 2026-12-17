@@ -7,27 +7,27 @@ module examples::stream_bus_test;
 use std::logic::Bit;
 use std::bits::unsigned;
 
-struct Stream { pub valid: Bit, pub ready: Bit, pub data: unsigned[8] }
+struct Stream { pub valid: Bit, pub ready: Bit, pub data: unsigned<8> }
 
 view Source for Stream { valid out, data out, ready in }
 view Sink for Stream { valid in, data in, ready out }
 
-entity Producer { bus: Stream Source, d: unsigned[8] in, go: Bit in, canpush: Bit out }
+entity Producer { bus: Stream Source, d: unsigned<8> in, go: Bit in, canpush: Bit out }
 impl Producer {
     bus.valid = go;
     bus.data = d;
     canpush = bus.ready;     // ready flows back from the Sink
 }
 
-entity Consumer { bus: Stream Sink, accept: Bit in, got: unsigned[8] out, seen: Bit out }
+entity Consumer { bus: Stream Sink, accept: Bit in, got: unsigned<8> out, seen: Bit out }
 impl Consumer {
     bus.ready = accept;      // ready flows toward the Source
     got = bus.data;
     seen = bus.valid;
 }
 
-entity Link { d: unsigned[8] in, go: Bit in, accept: Bit in,
-              got: unsigned[8] out, seen: Bit out, canpush: Bit out }
+entity Link { d: unsigned<8> in, go: Bit in, accept: Bit in,
+              got: unsigned<8> out, seen: Bit out, canpush: Bit out }
 impl Link {
     let s: Stream;
     let p: Producer = { .bus = s, .d = d, .go = go, .canpush = canpush };
@@ -37,8 +37,8 @@ impl Link {
 #[test]
 entity StreamBusTest {}
 impl StreamBusTest {
-    let d: unsigned[8]; let go: Bit; let accept: Bit;
-    let got: unsigned[8]; let seen: Bit; let canpush: Bit;
+    let d: unsigned<8>; let go: Bit; let accept: Bit;
+    let got: unsigned<8>; let seen: Bit; let canpush: Bit;
     let dut: Link = { .d = d, .go = go, .accept = accept, .got = got, .seen = seen, .canpush = canpush };
 
     d = 0xAB; go = '1'; accept = '1';

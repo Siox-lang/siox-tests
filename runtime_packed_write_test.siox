@@ -8,13 +8,13 @@ entity PackedWrites {
     enabled: Bit in,
     index: integer in,
     data: Logic in,
-    ascending: unsigned[-64..63] out,
-    descending: unsigned[63..-64] out
+    ascending: unsigned<-64..63> out,
+    descending: unsigned<63..-64> out
 }
 
 impl PackedWrites {
-    let a: unsigned[-64..63] = 0;
-    let d: unsigned[63..-64] = 0;
+    let a: unsigned<-64..63> = 0;
+    let d: unsigned<63..-64> = 0;
     if clk.rising() {
         if enabled {
             a[index] = data;
@@ -39,8 +39,8 @@ impl RuntimePackedWriteTest {
     let enabled: Bit = '0';
     let index: integer = 999;
     let data: Logic = '0';
-    let a: unsigned[-64..63];
-    let d: unsigned[63..-64];
+    let a: unsigned<-64..63>;
+    let d: unsigned<63..-64>;
     let dut: PackedWrites = {
         .clk = clk, .enabled = enabled, .index = index, .data = data,
         .ascending = a, .descending = d

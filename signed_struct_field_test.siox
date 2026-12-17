@@ -4,14 +4,14 @@ use std::logic::Bit;
 // A `signed` field of a struct *connected to a DUT port*: the values live in
 // signals, but the leaves' declared types are still needed to read them back.
 // Unconnected the same field was already correct, which hid this.
-struct Pt { pub x: signed[8], pub y: signed[8] }
-entity D { p: Pt in, sum: signed[8] out, negx: signed[8] out }
+struct Pt { pub x: signed<8>, pub y: signed<8> }
+entity D { p: Pt in, sum: signed<8> out, negx: signed<8> out }
 impl D { sum = p.x + p.y; negx = 0 - p.x; }
 #[test]
 entity T {}
 impl T {
     let p: Pt;
-    let sum: signed[8]; let negx: signed[8];
+    let sum: signed<8>; let negx: signed<8>;
     let d: D = { .p = p, .sum = sum, .negx = negx };
     p = Pt { .x = 0 - 3, .y = 10 };
     await 1ns;

@@ -7,12 +7,12 @@ use std::bits::unsigned;
 // cascade.
 entity Derived {
     clk: Bit in,
-    cnt: unsigned[8] out,
-    ripple: unsigned[2] out
+    cnt: unsigned<8> out,
+    ripple: unsigned<2> out
 }
 impl Derived {
     let h: Bit = '0';
-    let c: unsigned[8] = 0;
+    let c: unsigned<8> = 0;
     let b0: Bit = '0';
     let b1: Bit = '0';
     if clk.rising() { h = not h; }
@@ -27,8 +27,8 @@ impl Derived {
 entity DerivedTest {}
 impl DerivedTest {
     let clk: Bit = '0';
-    let cnt: unsigned[8];
-    let ripple: unsigned[2];
+    let cnt: unsigned<8>;
+    let ripple: unsigned<2>;
     let d: Derived = { .clk = clk, .cnt = cnt, .ripple = ripple };
     clk = not clk after 2ns;   // rises at 2,6,10,...,38 (10 rises)
     await 41ns;

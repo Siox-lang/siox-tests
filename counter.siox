@@ -8,11 +8,11 @@ entity Counter<W: integer> {
     clk: Bit in,
     rst: Logic in,
     en: Bit in,
-    count: unsigned[W] out
+    count: unsigned<W> out
 }
 
 impl<W: integer> Counter<W> {
-    let value: unsigned[W] = 0;
+    let value: unsigned<W> = 0;
 
     update: process {
         if clk.rising() {

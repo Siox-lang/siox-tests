@@ -16,10 +16,10 @@ const SPEED: Mode = Mode::Slow;
 const DEFAULT: Mode = Mode::Fast;
 
 entity Configured {
-    picked: unsigned[8] out,
-    other: unsigned[8] out,
-    generated: unsigned[8] out,
-    viaSignal: unsigned[8] out
+    picked: unsigned<8> out,
+    other: unsigned<8> out,
+    generated: unsigned<8> out,
+    viaSignal: unsigned<8> out
 }
 impl Configured {
     // read directly in an expression

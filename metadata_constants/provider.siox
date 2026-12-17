@@ -10,9 +10,9 @@ pub entity Cell { q: integer out }
 
 impl Cell {
     attr score = amount(7);
-    q = Cell'score;
+    q = Cell::score;
 }
 
 pub entity Plain { q: integer out }
 
-impl Plain { q = Plain'score; }
+impl Plain { q = Plain::score; }

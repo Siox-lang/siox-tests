@@ -6,12 +6,12 @@ type Width = integer;
 const BLOCK_WIDTH: Width = 3;
 
 trait Block<N: Width> {
-    fn head(values: integer[N], offset: integer) -> integer;
+    fn head(values: [integer; N], offset: integer) -> integer;
 }
 
 struct First { pub bias: integer }
 impl Block<N = BLOCK_WIDTH> for First {
-    fn head(values: integer[3], offset: integer) -> integer {
+    fn head(values: [integer; 3], offset: integer) -> integer {
         return self.bias + values[0] + offset;
     }
 }

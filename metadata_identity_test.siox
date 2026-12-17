@@ -24,11 +24,11 @@ impl IdentityTest {
     let both: L = {};
 
     await 1ns;
-    assert!(left'left_label == 7 and left.value == 7);
-    assert!(right'right_label and right.value == 11);
-    assert!(both'left_label == 13 and not both'right_label and both'keep == 19);
+    assert!(left::left_label == 7 and left.value == 7);
+    assert!(right::right_label and right.value == 11);
+    assert!(both::left_label == 13 and not both::right_label and both::keep == 19);
     assert!(both.value == 7);
-    assert!(metadata_identity::left::Data'left_label == 7);
-    assert!(metadata_identity::right::Data'right_label);
-    assert!(IdentityTest'test == 21);
+    assert!(metadata_identity::left::Data::left_label == 7);
+    assert!(metadata_identity::right::Data::right_label);
+    assert!(IdentityTest::test == 21);
 }

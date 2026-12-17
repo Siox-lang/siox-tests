@@ -9,10 +9,10 @@ use std::bits::unsigned;
 // so a design could compute a nibble and its test could not check it.
 
 entity S {
-    w: unsigned[8] in,
-    hi: unsigned[4] out,
-    rev: unsigned[4] out,
-    lo: unsigned[4] out,
+    w: unsigned<8> in,
+    hi: unsigned<4> out,
+    rev: unsigned<4> out,
+    lo: unsigned<4> out,
     top: Logic out
 }
 impl S {
@@ -25,10 +25,10 @@ impl S {
 #[test]
 entity SliceDirectionTest {}
 impl SliceDirectionTest {
-    let w: unsigned[8] = 0b1011_0010;      // 0xB2
-    let hi: unsigned[4];
-    let rev: unsigned[4];
-    let lo: unsigned[4];
+    let w: unsigned<8> = 0b1011_0010;      // 0xB2
+    let hi: unsigned<4>;
+    let rev: unsigned<4>;
+    let lo: unsigned<4>;
     let top: Logic;
     let dut: S = { .w = w, .hi = hi, .rev = rev, .lo = lo, .top = top };
 
@@ -40,7 +40,7 @@ impl SliceDirectionTest {
     assert!(w[0] == '0', "and at the other end");
 
     // A partial range fills the missing bound from the declaration.
-    let down: unsigned[7..0] = 0b1011_0010;
+    let down: unsigned<7..0> = 0b1011_0010;
     assert!(down[..4] == 0xB, "omitted left bound is the declared left");
     assert!(down[3..] == 0x2, "omitted right bound is the declared right");
     assert!(down[..] == 0xB2, "both omitted is the whole value");

@@ -23,10 +23,10 @@ macro make_fn($name: ident) { fn $name() -> integer { return 42; } }
 
 make_fn!(answer);
 
-entity Dut { a: unsigned[8] in, y: unsigned[8] out }
+entity Dut { a: unsigned<8> in, y: unsigned<8> out }
 
 impl Dut {
-    probe!(mid, unsigned[8]);
+    probe!(mid, unsigned<8>);
     mid = a;
     y = mid;
 }
@@ -35,8 +35,8 @@ impl Dut {
 entity MacrosTest {}
 
 impl MacrosTest {
-    let a: unsigned[8];
-    let y: unsigned[8];
+    let a: unsigned<8>;
+    let y: unsigned<8>;
     let dut: Dut = { .a = a, .y = y };
 
     process {

@@ -11,5 +11,5 @@ impl<BASE: integer> Cell<BASE> {
 
 pub type One = Cell<(BASE + 1)>;
 pub type Link = One;
-pub type Group = Link[2];
+pub type Group = [Link; 2];
 pub attr specific: integer for One = 2;

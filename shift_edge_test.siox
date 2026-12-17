@@ -1,10 +1,10 @@
 module examples::shift_edge_test;
 
 entity Shifter {
-    value: unsigned[16] in,
-    amount: unsigned[16] in,
-    left: unsigned[16] out,
-    right: unsigned[16] out
+    value: unsigned<16> in,
+    amount: unsigned<16> in,
+    left: unsigned<16> out,
+    right: unsigned<16> out
 }
 
 impl Shifter {
@@ -16,10 +16,10 @@ impl Shifter {
 entity ShiftEdgeTest {}
 
 impl ShiftEdgeTest {
-    let value: unsigned[16];
-    let amount: unsigned[16];
-    let left: unsigned[16];
-    let right: unsigned[16];
+    let value: unsigned<16>;
+    let amount: unsigned<16>;
+    let left: unsigned<16>;
+    let right: unsigned<16>;
     let dut: Shifter = {
         .value = value,
         .amount = amount,

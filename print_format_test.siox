@@ -8,7 +8,7 @@ use std::math::Complex;
 
 enum Kind { Idle, Data }
 struct Point { pub x: integer, pub y: integer }
-struct Packet { pub kind: Kind, pub at: Point, pub payload: integer[3], pub flags: Logic[3..0] }
+struct Packet { pub kind: Kind, pub at: Point, pub payload: [integer; 3], pub flags: [Logic; 3..0] }
 struct Pair { pub a: integer, pub b: integer }
 
 impl Display for Pair {
@@ -29,7 +29,7 @@ impl PrintFormatTest {
         let word: integer = 31;
         let n: integer = 42;
         let neg: integer = 0 - 42;
-        let u: unsigned[8] = 200;
+        let u: unsigned<8> = 200;
         print!("t = {:.3} s", t);
         print!("{:.2e} {:e} {:E} {:.1e}", big, big, small, small);
         print!("0x{:x} {:#x} {:#X} {:b} {:#o}", word, word, word, word, word);
@@ -42,7 +42,7 @@ impl PrintFormatTest {
             .payload = [4, 5, 6],
             .flags = "10XZ",
         };
-        let bits: Bit[7..0] = "10100101";
+        let bits: [Bit; 7..0] = "10100101";
         print!("{}", p);
         print!("[{:<24}] bits = {}", p.at, bits);
         let y: float<32, 23> = float<32, 23>(0.0 - 2.25);

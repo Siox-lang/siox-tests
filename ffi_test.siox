@@ -7,8 +7,8 @@ extern "C" {
     pub fn labs(v: CInteger) -> CInteger;
 }
 
-entity Abs { x: signed[8] in, y: unsigned[8] out }
-impl Abs { y = unsigned[8](labs(sext(x))); }
+entity Abs { x: signed<8> in, y: unsigned<8> out }
+impl Abs { y = unsigned<8>(labs(sext(x))); }
 
 entity ClockedAbs {
     clk: Bit in,
@@ -24,7 +24,7 @@ impl ClockedAbs {
 #[test]
 entity FfiTest {}
 impl FfiTest {
-    let x: signed[8]; let y: unsigned[8];
+    let x: signed<8>; let y: unsigned<8>;
     let d: Abs = { .x = x, .y = y };
     let clk: Bit = '0';
     let ix: integer<-128..127> = -20;

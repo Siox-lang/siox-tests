@@ -1,7 +1,7 @@
 module trait_arguments;
 
 trait TypeContract<T> { fn inspect(value: T); }
-trait ValueContract<N: integer> { fn inspect(value: integer[N]); }
+trait ValueContract<N: integer> { fn inspect(value: [integer; N]); }
 trait PairContract<T, U> { fn inspect(left: T, right: U); }
 
 struct Count {}
@@ -26,7 +26,7 @@ impl TypeContract<1> for NeedsType { //~ ERROR E-P003
 
 struct NeedsValue {}
 impl ValueContract<integer> for NeedsValue { //~ ERROR E-P003
-    fn inspect(value: integer[3]) {}
+    fn inspect(value: [integer; 3]) {}
 }
 
 struct ValueAsType {}
@@ -36,5 +36,5 @@ impl<N: integer> TypeContract<N> for ValueAsType { //~ ERROR E-P003
 
 struct TypeAsValue {}
 impl<T> ValueContract<T> for TypeAsValue { //~ ERROR E-P003
-    fn inspect(value: integer[3]) {}
+    fn inspect(value: [integer; 3]) {}
 }

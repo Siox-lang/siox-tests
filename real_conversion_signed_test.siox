@@ -24,22 +24,22 @@ use std::math::abs;
 
 entity Cross {
     // r = -2.9 -> -2
-    lt: unsigned[8] out, gt: unsigned[8] out, mag: signed[16] out,
+    lt: unsigned<8> out, gt: unsigned<8> out, mag: signed<16> out,
     // r = 2.9 -> 2
-    posLt: unsigned[8] out,
+    posLt: unsigned<8> out,
     // r = -128.0 -> -128 (the floor of a signed byte)
-    floorLt: unsigned[8] out,
+    floorLt: unsigned<8> out,
     // r = -0.5 -> 0 (truncation toward zero lands exactly on zero)
-    zeroLt: unsigned[8] out,
+    zeroLt: unsigned<8> out,
     // the control: assigning the conversion to a signed signal always worked
-    val: signed[16] out
+    val: signed<16> out
 }
 impl Cross {
     let r: real; r = 0.0 - 2.9;
     lt  = if integer(r) < 0 { 1 } else { 0 };
     gt  = if integer(r) > 0 { 1 } else { 0 };
-    mag = signed[16](abs(integer(r)));
-    val = signed[16](integer(r));
+    mag = signed<16>(abs(integer(r)));
+    val = signed<16>(integer(r));
 
     let p: real; p = 2.9;
     posLt = if integer(p) < 0 { 1 } else { 0 };
@@ -70,9 +70,9 @@ impl RealConversionSignedTest {
     // the same bug for its own reason, so the two are compared against each
     // other as well as against the arithmetic.
     let r: real; r = 0.0 - 2.9;
-    let tv: signed[16] = signed[16](integer(r));
-    let tlt: unsigned[8] = if integer(r) < 0 { 1 } else { 0 };
-    let tgt: unsigned[8] = if integer(r) > 0 { 1 } else { 0 };
+    let tv: signed<16> = signed<16>(integer(r));
+    let tlt: unsigned<8> = if integer(r) < 0 { 1 } else { 0 };
+    let tgt: unsigned<8> = if integer(r) > 0 { 1 } else { 0 };
     await 1ns;
     assert!(tv == -2, "the testbench truncates toward zero too");
     assert!(tlt == 1, "and -2 < 0 holds — this was false in the testbench");
@@ -83,7 +83,7 @@ impl RealConversionSignedTest {
 
     // A positive real, on the testbench side, so "always signed" would not pass.
     let p: real; p = 2.9;
-    let ptlt: unsigned[8] = if integer(p) < 0 { 1 } else { 0 };
+    let ptlt: unsigned<8> = if integer(p) < 0 { 1 } else { 0 };
     await 1ns;
     assert!(ptlt == 0, "a positive conversion is not < 0");
 }

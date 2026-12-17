@@ -15,7 +15,7 @@ entity Probe {
 }
 
 impl Probe {
-    let v: unsigned[4] = "1X10";
+    let v: unsigned<4> = "1X10";
     b3 = v[3];
     b2 = v[2];
     b1 = v[1];

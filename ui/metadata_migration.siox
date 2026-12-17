@@ -2,10 +2,10 @@
 module metadata_migration;
 attr speed: integer for entity = 1;
 attr probe_tag: integer for let = 0;
-#[speed = ((1 + 2) * 3)] //~ ERROR E-P032
+#[speed = ((7))] //~ ERROR E-P032
 entity E {}
 #[precedence = 40] //~ ERROR E-P032
-impl CustomOperator<"combine", Bit, Bit> for Bit {
+impl BinaryOperator<"combine", Bit, Bit> for Bit {
     fn apply(rhs: Bit) -> Bit { return self; }
 }
 impl E {

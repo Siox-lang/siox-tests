@@ -7,31 +7,31 @@ module fn_local_test;
 
 use std::bits::unsigned;
 
-fn absdiff(a: unsigned[8], b: unsigned[8]) -> unsigned[8] {
-    let hi: unsigned[8] = if a > b { a } else { b };
-    let lo: unsigned[8] = if a > b { b } else { a };
+fn absdiff(a: unsigned<8>, b: unsigned<8>) -> unsigned<8> {
+    let hi: unsigned<8> = if a > b { a } else { b };
+    let lo: unsigned<8> = if a > b { b } else { a };
     return hi - lo;
 }
 
 // Each `let` reads the one before it.
-fn chained(a: unsigned[8]) -> unsigned[8] {
-    let t: unsigned[8] = a + 1;
-    let u: unsigned[8] = t * 2;
-    let v: unsigned[8] = u - 3;
+fn chained(a: unsigned<8>) -> unsigned<8> {
+    let t: unsigned<8> = a + 1;
+    let u: unsigned<8> = t * 2;
+    let v: unsigned<8> = u - 3;
     return v;
 }
 
 // A named value used by a following `if`.
-fn clamp(a: unsigned[8]) -> unsigned[8] {
-    let doubled: unsigned[8] = a * 2;
+fn clamp(a: unsigned<8>) -> unsigned<8> {
+    let doubled: unsigned<8> = a * 2;
     if doubled > 100 { return 100; }
     return doubled;
 }
 
 // The declared width still applies to the name.
-fn narrowed(a: unsigned[8]) -> unsigned[8] {
-    let small: unsigned[4] = unsigned[4](a);
-    return unsigned[8](small);
+fn narrowed(a: unsigned<8>) -> unsigned<8> {
+    let small: unsigned<4> = unsigned<4>(a);
+    return unsigned<8>(small);
 }
 
 enum Sel { A, B, C }
@@ -40,7 +40,7 @@ enum Sel { A, B, C }
 // the `if` form was inlined. Both engines fold the arms in reverse so an
 // earlier arm wins, and an arm that returns nothing falls through to the
 // statements after the match.
-fn pick(a: unsigned[8], s: Sel) -> unsigned[8] {
+fn pick(a: unsigned<8>, s: Sel) -> unsigned<8> {
     match s {
         Sel::A => { return a + 1; }
         Sel::B => { return a + 2; }
@@ -48,7 +48,7 @@ fn pick(a: unsigned[8], s: Sel) -> unsigned[8] {
     }
 }
 
-fn fallthrough(s: Sel) -> unsigned[8] {
+fn fallthrough(s: Sel) -> unsigned<8> {
     match s {
         Sel::A => { return 10; }
         _ => {}
@@ -57,10 +57,10 @@ fn fallthrough(s: Sel) -> unsigned[8] {
 }
 
 entity Selected {
-    a: unsigned[8] in,
+    a: unsigned<8> in,
     s: Sel in,
-    picked: unsigned[8] out,
-    fell: unsigned[8] out
+    picked: unsigned<8> out,
+    fell: unsigned<8> out
 }
 impl Selected {
     picked = pick(a, s);
@@ -68,12 +68,12 @@ impl Selected {
 }
 
 entity Compute {
-    x: unsigned[8] in,
-    y: unsigned[8] in,
-    diff: unsigned[8] out,
-    chain: unsigned[8] out,
-    clamped: unsigned[8] out,
-    narrow: unsigned[8] out
+    x: unsigned<8> in,
+    y: unsigned<8> in,
+    diff: unsigned<8> out,
+    chain: unsigned<8> out,
+    clamped: unsigned<8> out,
+    narrow: unsigned<8> out
 }
 impl Compute {
     diff = absdiff(x, y);
@@ -85,8 +85,8 @@ impl Compute {
 #[test]
 entity FnLocalTest {}
 impl FnLocalTest {
-    let x: unsigned[8] = 3;
-    let y: unsigned[8] = 200;
+    let x: unsigned<8> = 3;
+    let y: unsigned<8> = 200;
     let dut: Compute = { .x = x, .y = y };
     let chosen: Sel = Sel::A;
     let sel: Selected = { .a = x, .s = chosen };

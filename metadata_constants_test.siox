@@ -21,15 +21,15 @@ impl MetadataConstantsTest {
     let minimum: Plain = {};
 
     await 1ns;
-    assert!(MetadataConstantsTest'score == 9, "arithmetic metadata");
-    assert!(inherited'score == 42, "binding-site function and constant identities");
+    assert!(MetadataConstantsTest::score == 9, "arithmetic metadata");
+    assert!(inherited::score == 42, "binding-site function and constant identities");
     assert!(inherited.q == 42, "hardware reads the same metadata");
-    assert!(defaulted'score == 7 and defaulted.q == 7, "declaration-site default");
-    assert!(overridden'score == 180 and overridden.q == 42, "reader's own binding");
-    assert!(negative'score == -6, "negative metadata retains its sign");
-    let labelled: integer[-6..-3] = [11, 22, 33, 44];
-    assert!(labelled[negative'score] == 11 and labelled[-3] == 44, "negative metadata index labels");
-    assert!(minimum'score < 0, "minimum kernel integer retains its sign");
+    assert!(defaulted::score == 7 and defaulted.q == 7, "declaration-site default");
+    assert!(overridden::score == 180 and overridden.q == 42, "reader's own binding");
+    assert!(negative::score == -6, "negative metadata retains its sign");
+    let labelled: [integer; -6..-3] = [11, 22, 33, 44];
+    assert!(labelled[negative::score] == 11 and labelled[-3] == 44, "negative metadata index labels");
+    assert!(minimum::score < 0, "minimum kernel integer retains its sign");
     let low: integer = -0x8000_0000_0000_0000;
     let high: integer = 0x7fff_ffff_ffff_ffff;
     assert!(low < 0 and -0x8000_0000_0000_0000 < 0, "direct integer boundary");

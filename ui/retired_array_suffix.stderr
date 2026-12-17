@@ -1,0 +1,14 @@
+error[E-P042]: a vector's bounds go in angle brackets: `unsigned<8>`
+  --> retired_array_suffix.siox:4:13
+   |
+ 4 | fn widen(x: unsigned[8]) -> integer { //~ ERROR E-P042
+   |             ^
+   = help: write `unsigned<8>` for a width or `unsigned<7..0>` for a range
+error[E-P042]: array types are written `[integer; 4]`
+  --> retired_array_suffix.siox:7:14
+   |
+ 7 | fn sum(data: integer[4]) -> integer { //~ ERROR E-P042
+   |              ^
+   = help: an array type is `[T; N]`, `[T; lo..hi]` or unconstrained `[T]`, nested outside-in
+parse failed: 2 error(s); later stages skipped
+exit-status: 1

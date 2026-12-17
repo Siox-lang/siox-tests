@@ -21,7 +21,7 @@ module struct_valued_call_test;
 use std::bits::unsigned;
 use std::ops::Add;
 
-struct Vec2 { pub x: unsigned[8], pub y: unsigned[8] }
+struct Vec2 { pub x: unsigned<8>, pub y: unsigned<8> }
 
 impl Add<Vec2, Vec2> for Vec2 {
     fn add(rhs: Vec2) -> Vec2 {
@@ -40,11 +40,11 @@ fn nested(v: Vec2) -> Vec2 { return twice(v) + v; }
 fn passthru(v: Vec2) -> Vec2 { return twice(v); }
 
 entity Calc {
-    mx: unsigned[8] out, my: unsigned[8] out,   // method
-    fx: unsigned[8] out, fy: unsigned[8] out,   // free function
-    nx: unsigned[8] out, ny: unsigned[8] out,   // nested call + operator
-    cx: unsigned[8] out, cy: unsigned[8] out,   // call as an operator's operand
-    ox: unsigned[8] out, oy: unsigned[8] out    // plain operator, the control
+    mx: unsigned<8> out, my: unsigned<8> out,   // method
+    fx: unsigned<8> out, fy: unsigned<8> out,   // free function
+    nx: unsigned<8> out, ny: unsigned<8> out,   // nested call + operator
+    cx: unsigned<8> out, cy: unsigned<8> out,   // call as an operator's operand
+    ox: unsigned<8> out, oy: unsigned<8> out    // plain operator, the control
 }
 impl Calc {
     let a: Vec2;

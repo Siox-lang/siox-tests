@@ -13,12 +13,12 @@ use std::bits::unsigned;
 const OK: Bit = '1';
 const WEAK_HIGH: Logic = 'H';
 
-struct Bus { pub sel: Bit, pub wdata: unsigned[8], pub rdata: unsigned[8] }
+struct Bus { pub sel: Bit, pub wdata: unsigned<8>, pub rdata: unsigned<8> }
 view Requester for Bus { sel out, wdata out, rdata in }
 view Completer for Bus { sel in, wdata in, rdata out }
 
-entity Fan { which: unsigned[1] in, wdata: unsigned[8] in, rdata: unsigned[8] out,
-             down: Bus[2] Requester, ok: Bit out, pull: Logic out }
+entity Fan { which: unsigned<1> in, wdata: unsigned<8> in, rdata: unsigned<8> out,
+             down: [Bus; 2] Requester, ok: Bit out, pull: Logic out }
 impl Fan {
     for i in 0..1 {
         down[i].sel = Bit(which == i);
@@ -29,18 +29,18 @@ impl Fan {
     pull = WEAK_HIGH;
 }
 
-entity Leaf { bus: Bus Completer, k: unsigned[8] in }
+entity Leaf { bus: Bus Completer, k: unsigned<8> in }
 impl Leaf { bus.rdata = if bus.sel { bus.wdata + k } else { 0 }; }
 
 #[test]
 entity LibraryGapsTest {}
 impl LibraryGapsTest {
-    let which: unsigned[1] = 1;
-    let wdata: unsigned[8] = 10;
-    let rdata: unsigned[8];
+    let which: unsigned<1> = 1;
+    let wdata: unsigned<8> = 10;
+    let rdata: unsigned<8>;
     let ok: Bit;
     let pull: Logic;
-    let wires: Bus[2];
+    let wires: [Bus; 2];
     let fan: Fan = { .which = which, .wdata = wdata, .rdata = rdata, .down = wires,
                      .ok = ok, .pull = pull };
     let l0: Leaf = { .bus = wires[0], .k = 1 };

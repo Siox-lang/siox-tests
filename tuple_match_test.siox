@@ -10,7 +10,7 @@ use std::bits::unsigned;
 
 enum State { Idle, Run, Done }
 
-fn next(s: State, start: Bit, count: unsigned[4]) -> State {
+fn next(s: State, start: Bit, count: unsigned<4>) -> State {
     match (s, start, count) {
         (State::Idle, '1', _) => { return State::Run; }
         (State::Run, _, 0..14) => { return State::Run; }
@@ -19,7 +19,7 @@ fn next(s: State, start: Bit, count: unsigned[4]) -> State {
     }
 }
 
-fn both(a: Bit, b: Bit) -> unsigned[2] {
+fn both(a: Bit, b: Bit) -> unsigned<2> {
     // Every combination is named, so no `_` arm is needed.
     match (a, b) {
         ('0', '0') => { return 0; }
@@ -29,8 +29,8 @@ fn both(a: Bit, b: Bit) -> unsigned[2] {
     }
 }
 
-entity Fsm { clk: Bit in, start: Bit in, count: unsigned[4] in, state: State out,
-             kind: unsigned[2] out, hit: Bit out }
+entity Fsm { clk: Bit in, start: Bit in, count: unsigned<4> in, state: State out,
+             kind: unsigned<2> out, hit: Bit out }
 impl Fsm {
     let s: State = State::Idle;
     state = s;
@@ -39,7 +39,7 @@ impl Fsm {
         ('1', _) => 2,
         _ => 0,
     };
-    let pair: (unsigned[4], Bit);
+    let pair: (unsigned<4>, Bit);
     pair = (count, start);
     hit = match pair {
         (15, '0') => '1',
@@ -62,9 +62,9 @@ entity TupleMatch {}
 impl TupleMatch {
     let clk: Bit = '0';
     let start: Bit = '0';
-    let count: unsigned[4] = 0;
+    let count: unsigned<4> = 0;
     let state: State;
-    let kind: unsigned[2];
+    let kind: unsigned<2>;
     let hit: Bit;
     let f: Fsm = { .clk = clk, .start = start, .count = count, .state = state,
                    .kind = kind, .hit = hit };
