@@ -1,4 +1,4 @@
-error[E-P003]: trait `TypeContract` takes 1 template argument(s), but 2 were given
+error[E-P003]: `TypeContract` takes 1 generic argument(s), but 2 were given
   --> trait_arguments.siox:8:6
    |
  8 | impl TypeContract<integer, real> for Count { //~ ERROR E-P003

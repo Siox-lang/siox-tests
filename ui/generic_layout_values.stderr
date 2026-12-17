@@ -1,16 +1,16 @@
-error[E-P003]: these arguments give `Packet` a width of 0; a width must be at least 1
+error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
   --> generic_layout_values.siox:9:15
    |
  9 |     constant: Packet<ZERO>, //~ ERROR E-P003
    |               ^
    = layout declared here (at 5:39)
-error[E-P003]: these arguments give `Packet` a width of 0; a width must be at least 1
+error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
   --> generic_layout_values.siox:10:15
    |
 10 |     function: Packet<(zero())>, //~ ERROR E-P003
    |               ^
    = layout declared here (at 5:39)
-error[E-P003]: these arguments give `Packet` a width of -2; a width must be at least 1
+error[E-P003]: these arguments give `Packet` a width of -2; a type width must be at least 1
   --> generic_layout_values.siox:11:12
    |
 11 |     named: Packet<N = -2>, //~ ERROR E-P003
@@ -22,7 +22,7 @@ error[E-P003]: these arguments give `Packet` an invalid layout: type width 42949
 12 |     excessive: Packet<4294967296> //~ ERROR E-P003
    |                ^
    = layout declared here (at 5:39)
-error[E-P003]: these arguments give `Derived` a width of 0; a width must be at least 1
+error[E-P003]: these arguments give `Derived` a width of 0; a type width must be at least 1
   --> generic_layout_values.siox:17:19
    |
 17 | fn derived(value: Derived<N = ZERO>) {} //~ ERROR E-P003
@@ -40,25 +40,25 @@ error[E-P003]: these arguments give `Labels` an invalid layout: range contains 4
 23 | fn labels(value: Labels<4294967296>) {} //~ ERROR E-P003
    |                  ^
    = layout declared here (at 22:35)
-error[E-P003]: these arguments give `Packet` a width of 0; a width must be at least 1
+error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
   --> generic_layout_values.siox:25:38
    |
 25 | fn construct() -> Packet<1> { return Packet<ZERO> {}; } //~ ERROR E-P003
    |                                      ^
    = layout declared here (at 5:39)
-error[E-P003]: these arguments give `Packet` a width of 0; a width must be at least 1
+error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
   --> generic_layout_values.siox:28:46
    |
 28 | fn unused_generic<T>() -> Packet<1> { return Packet<ZERO> {}; } //~ ERROR E-P003
    |                                              ^
    = layout declared here (at 5:39)
-error[E-P003]: these arguments give `Packet` a width of 0; a width must be at least 1
+error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
   --> generic_layout_values.siox:29:36
    |
 29 | fn qualified() -> integer { return Packet<ZERO>::size(); } //~ ERROR E-P003
    |                                    ^
    = layout declared here (at 5:39)
-error[E-P003]: these arguments give `Packet` a width of 0; a width must be at least 1
+error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
   --> generic_layout_values.siox:34:15
    |
 34 | impl Contract<Packet<ZERO>> for Holder { fn inspect() {} } //~ ERROR E-P003

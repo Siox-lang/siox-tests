@@ -1,10 +1,10 @@
-error[E-P003]: parameter 1 of `apply` has type real, but trait `Contract` requires integer
+error[E-P003]: `apply` takes `integer` in `Contract`, not `real`
   --> trait_signature.siox:9:14
    |
  9 |     fn apply(value: real) -> integer { //~ ERROR E-P003
    |              ^
    = trait parameter declared here (at 4:14)
-error[E-P003]: `apply` returns real, but trait `Contract` requires integer
+error[E-P003]: `apply` returns `integer` in `Contract`, not `real`
   --> trait_signature.siox:16:33
    |
 16 |     fn apply(value: integer) -> real { //~ ERROR E-P003
