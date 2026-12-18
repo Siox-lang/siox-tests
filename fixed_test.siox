@@ -105,7 +105,7 @@ impl FixedTest {
         assert!(real(floored) == 0.0 - 0.125, "-0.09375 rounds toward minus infinity");
         assert!(n < p and p > n and tiny < p, "signed comparison");
 
-        // integer reads the raw encoding; a fixed/integer comparison is numeric.
+        // integer() reads the raw encoding; a fixed/integer comparison is numeric.
         assert!(integer(ufixed<8, 4>(2.53)) == 40, "rounds to the nearest 1/16");
         assert!(integer(ufixed<8, 4>(100.0)) == 255, "saturates high");
         assert!(integer(ufixed<8, 4>(0.0 - 1.0)) == 0, "saturates at zero");
