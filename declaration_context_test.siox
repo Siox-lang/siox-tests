@@ -1,0 +1,52 @@
+// Free-function/constant identities must be available before IR lowering,
+// including through entity parameters and recursive width calculations.
+module declaration_context_test;
+
+use std::bits::unsigned;
+
+const OFFSET: integer = 6;
+const DEPTH: integer = 8;
+
+fn width(n: integer) -> integer {
+    return n + OFFSET;
+}
+
+fn bits(n: integer) -> integer {
+    if n <= 1 { return 0; }
+    return 1 + bits(n / 2);
+}
+
+entity Cell<W: integer> {
+    data: unsigned<W> out
+}
+
+impl<W: integer> Cell<W> {
+    data = 5;
+}
+
+entity Outer<OFFSET: integer> {
+    data: unsigned<8> out
+}
+
+impl<OFFSET: integer> Outer<OFFSET> {
+    let inner: Cell<W = width(2)> = { .data = data };
+}
+
+#[test]
+entity DeclarationContextTest {}
+
+impl DeclarationContextTest {
+    let outer: Outer<OFFSET = 90> = {};
+    let recursive: Cell<W = bits(DEPTH)> = {};
+    await 1ns;
+    assert!(outer.data == 5, "module OFFSET, not the caller's OFFSET");
+    assert!(outer.data::length == 8, "constant function parameter width");
+    assert!(recursive.data == 5, "recursive width retains the value");
+    assert!(recursive.data::length == 3, "free functions resolve during elaboration");
+
+    p: process {
+        let data: unsigned<width(2)> = 5;
+        assert!(data::length == 8, "process and elaboration share declarations");
+        assert!(data == 5);
+    }
+}

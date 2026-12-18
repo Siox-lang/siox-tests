@@ -1,0 +1,9 @@
+module metadata_identity::left;
+
+pub attr label: integer for entity, let = 3;
+pub entity Data { value: integer out }
+
+impl Data {
+    attr label = 7;
+    value = Data::label;
+}

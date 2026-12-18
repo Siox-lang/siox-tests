@@ -1,0 +1,23 @@
+module generic_entity_aliases_test;
+use generic_aliases::provider::{Route, Group, Select, Pipe, PrivateWord, mark};
+fn calc_width(n: integer) -> integer { return n + 20; }
+
+const BASE: integer = 99;
+const N: integer = 100;
+
+#[test] entity GenericAliases {}
+impl GenericAliases {
+    let direct: Route<real, 3> = { .data = 2.5 };
+    let group: Group<integer, 4>;
+    group[0] = Route<integer, 4> { .data = 11 };
+    group[1] = Route<Count = 4, T = integer> { .data = 22 };
+    let selected: Select<Pipe<integer, 5>> = { .data = 31 };
+    let private_word: PrivateWord = PrivateWord(3);
+    await 1ns;
+    assert!(direct.value == 2.5 and direct.count == 9);
+    assert!(group[0].value == 11 and group[1].value == 22);
+    assert!(group[0].count == 10 and group[1].count == 10);
+    assert!(selected.value == 31 and selected.count == 11);
+    assert!(direct::mark == 17 and selected::mark == 17);
+    assert!(integer(private_word) == 3 and private_word::length == 7);
+}

@@ -105,13 +105,18 @@ impl FixedTest {
         assert!(real(floored) == 0.0 - 0.125, "-0.09375 rounds toward minus infinity");
         assert!(n < p and p > n and tiny < p, "signed comparison");
 
-        // integer() reads the raw encoding; these check the stored words.
+        // integer() reads the raw encoding; a fixed/integer comparison is numeric.
         assert!(integer(ufixed<8, 4>(2.53)) == 40, "rounds to the nearest 1/16");
         assert!(integer(ufixed<8, 4>(100.0)) == 255, "saturates high");
         assert!(integer(ufixed<8, 4>(0.0 - 1.0)) == 0, "saturates at zero");
         assert!(integer(sfixed<8, 4>(0.0 - 100.0)) == 128, "saturates low, raw two's complement");
         assert!(integer(sfixed<8, 4>(0.0 - 2.53)) == 216, "rounds a negative, raw two's complement");
         assert!(integer(ufixed<8, 4>(3)) == 48, "an integer converts by value");
+        assert!(ufixed<8, 4>(2.53) == 2.5, "the direct constructor has its numeric value");
+        assert!(ufixed<8, 4>(3) == 3, "integer comparisons use the numeric value");
+        assert!(ufixed<8, 4>(2.53) != 40, "raw bits are not a numeric comparison");
+        assert!(sfixed<8, 4>(0.0 - 100.0) == 0 - 8, "signed saturation value");
+        assert!(sfixed<8, 4>(0.0 - 2.53) == 0.0 - 2.5, "signed rounding value");
 
         // Division keeps the format, rounding toward minus infinity.
         assert!(real(quotient) == 1.625, "2.5 / 1.5 in hardware");

@@ -1,0 +1,15 @@
+module entity_aliases::provider;
+
+const BASE: integer = 6;
+pub attr mark: integer for entity, let = 1;
+
+pub entity Cell<BASE: integer> { input: integer in, value: integer out }
+impl<BASE: integer> Cell<BASE> {
+    attr mark = 9;
+    value = BASE + input;
+}
+
+pub type One = Cell<(BASE + 1)>;
+pub type Link = One;
+pub type Group = [Link; 2];
+pub attr specific: integer for One = 2;

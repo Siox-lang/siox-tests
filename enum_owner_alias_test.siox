@@ -1,0 +1,52 @@
+module enum_owner_alias_test;
+
+use Left = enum_owner_alias::left::Alias;
+use Right = enum_owner_alias::right::Alias;
+use enum_owner_alias::left::Zero;
+
+const HIGH: Left = Left::High;
+
+entity Selected {
+    value: integer in,
+    left_code: integer out,
+    right_code: integer out,
+    matched_code: integer out,
+    zero_code: integer out,
+    forwarded_code: integer out
+}
+
+impl Selected {
+    left_code = integer(Left::new(value));
+    right_code = integer(Right::new(value));
+    zero_code = integer(Zero::new());
+    forwarded_code = integer(Left::forwarded(value));
+    matched_code = match Left::new(value) {
+        Left::Low => 9,
+        Left::High => 17
+    };
+}
+
+#[test]
+entity EnumOwnerAliasTest {}
+
+impl EnumOwnerAliasTest {
+    let value: integer = 0;
+    let dut: Selected = { .value = value };
+    process {
+        let left: Left = Left::new(0);
+        let right: Right = Right::new(1);
+        let forwarded: Left = Left::forwarded(1);
+        let zero: Zero = Zero::new();
+        assert!(integer(left) == 9 and integer(right) == 5);
+        assert!(integer(forwarded) == 17 and integer(HIGH) == 17);
+        assert!(integer(zero) == 31, "explicit new overrides the low default");
+        await 1ns;
+        assert!(dut.left_code == 9 and dut.right_code == 3);
+        assert!(dut.matched_code == 9 and dut.forwarded_code == 9);
+        assert!(dut.zero_code == 31);
+        value = 1;
+        await 1ns;
+        assert!(dut.left_code == 17 and dut.right_code == 5);
+        assert!(dut.matched_code == 17 and dut.forwarded_code == 17);
+    }
+}

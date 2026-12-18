@@ -1,0 +1,18 @@
+module metadata_constants::provider;
+
+const BASE: integer = 6;
+
+fn amount(n: integer) -> integer { return n * BASE; }
+
+pub attr score: integer for entity, let = BASE + 1;
+
+pub entity Cell { q: integer out }
+
+impl Cell {
+    attr score = amount(7);
+    q = Cell::score;
+}
+
+pub entity Plain { q: integer out }
+
+impl Plain { q = Plain::score; }

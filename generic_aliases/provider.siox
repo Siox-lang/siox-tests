@@ -1,0 +1,23 @@
+module generic_aliases::provider;
+
+const BASE: integer = 6;
+const N: integer = 40;
+pub attr mark: integer for entity, let = 1;
+
+pub entity Device<T, N: integer> {
+    data: T in,
+    value: T out,
+    count: integer out
+}
+impl<T, N: integer> Device<T, N> {
+    attr mark = 17;
+    value = data;
+    count = N;
+}
+
+pub type Pipe<T, N: integer> = Device<T, (N + BASE)>;
+pub type Route<T, Count: integer> = Pipe<T, Count>;
+pub type Group<T, Count: integer> = [Route<T, Count>; 2];
+pub type Select<T> = T;
+fn calc_width(n: integer) -> integer { return n + 1; }
+pub type PrivateWord = unsigned<calc_width(BASE)>;

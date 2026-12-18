@@ -1,0 +1,63 @@
+module consteval_contexts_test;
+
+enum Mode { Low = 9, High, Above }
+impl Mode {
+    pub fn code() -> integer { return integer(self); }
+}
+impl Ord<Mode> for Mode {
+    fn lt(rhs: Mode) -> Bool { return self.code() > rhs.code(); }
+    fn le(rhs: Mode) -> Bool { return self.code() >= rhs.code(); }
+}
+
+fn choose_from(value: Mode) -> integer {
+    let selected: Mode = value;
+    let result: integer = 13;
+    if selected < Mode::High { result = 21; }
+    return result;
+}
+fn choose() -> integer { return choose_from(Mode::Low); }
+fn twice_bits(value: unsigned<8>) -> unsigned<8> { return value * 2; }
+enum Computed { First = choose(), Next }
+
+entity ConstantCell<N: integer> { value: integer out }
+impl<N: integer> ConstantCell<N> { value = N; }
+
+entity Probe {
+    source: Mode in,
+    constant_choice: integer out,
+    runtime_choice: integer out,
+    generated_choice: integer out,
+    packed_choice: unsigned<8> out,
+    wrapped_choice: unsigned<8> out
+}
+impl Probe {
+    let packed_seed: unsigned<8> = twice_bits(4);
+    let wrapped_seed: unsigned<8> = twice_bits(200);
+    packed_choice = packed_seed;
+    wrapped_choice = wrapped_seed;
+    constant_choice = integer(Computed::First);
+    runtime_choice = choose_from(source);
+    if choose() == 13 {
+        let selected: ConstantCell<N = integer(Computed::Next)> = { .value = generated_choice };
+    } else {
+        let wrong: ConstantCell<N = 99> = { .value = generated_choice };
+    }
+}
+
+#[test]
+entity ConstantContexts {}
+impl ConstantContexts {
+    let source: Mode = Mode::Low;
+    let dut: Probe = { .source = source };
+    await 1ns;
+    assert!(dut.runtime_choice == 13, "the source-defined order is reversed");
+    assert!(dut.constant_choice == 13, "constant and runtime calls must agree");
+    assert!(dut.generated_choice == 14, "elaboration and IR must select the same generate branch");
+    assert!(dut.packed_choice == 8, "packed initializers must still fold typed function calls");
+    assert!(dut.wrapped_choice == 144, "packed constant calls must wrap to their declared return width");
+    source = Mode::Above;
+    await 1ns;
+    assert!(dut.runtime_choice == 21, "runtime local assignments must follow the source-defined order");
+    assert!(dut.constant_choice == 13, "a runtime write cannot change the folded constant");
+    assert!(dut.generated_choice == 14, "a runtime write cannot change generate selection");
+}

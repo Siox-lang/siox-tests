@@ -1,0 +1,83 @@
+module range_hook_identity_test;
+
+use core::ops::{Index, IndexAssign};
+use Bounds = core::ops::Range;
+
+struct Range {
+    pub left: integer,
+    pub right: integer
+}
+struct Buffer {
+    pub first: integer,
+    pub second: integer
+}
+
+fn left(r: Bounds) -> integer { return r.left; }
+
+impl Index<Bounds, integer> for Buffer {
+    fn index(r: Bounds) -> integer { return self.first + r.left * 10 + r.right; }
+}
+impl Index<Range, integer> for Buffer {
+    fn index(r: Range) -> integer { return self.second + r.left * 100 + r.right; }
+}
+impl IndexAssign<Bounds, real> for Buffer {
+    fn index_assign(r: Bounds, value: real) { self.first = 100 + integer(value) + r.left + r.right; }
+}
+impl IndexAssign<Bounds, integer> for Buffer {
+    fn index_assign(r: Bounds, value: integer) { self.first = value + r.left + r.right; }
+}
+impl IndexAssign<Range, integer> for Buffer {
+    fn index_assign(r: Range, value: integer) { self.second = value + r.left + r.right; }
+}
+
+entity Indexed {
+    first: integer in,
+    second: integer in,
+    canonical: integer out,
+    explicit: integer out
+}
+impl Indexed {
+    let buffer: Buffer;
+    buffer[0..0] = first;
+    buffer[Range { .left = 0, .right = 0 }] = second;
+    canonical = buffer[1..2];
+    explicit = buffer[Range { .left = 1, .right = 2 }];
+}
+
+#[test] entity RangeRoles {}
+impl RangeRoles {
+    let first: integer = 3;
+    let second: integer = 5;
+    let dut: Indexed = { .first = first, .second = second };
+
+    local_contracts: process {
+        let buffer: Buffer = { .first = 0, .second = 0 };
+        buffer[2..3] = 10;
+        buffer[Range { .left = 4, .right = 5 }] = 20;
+        assert!(buffer.first == 15);
+        assert!(buffer.second == 29);
+        assert!(buffer[1..2] == 27);
+        assert!(buffer[3..1] == 46);
+        assert!(buffer[-2..1] == -4);
+        assert!(buffer[Range { .left = 1, .right = 2 }] == 131);
+        assert!(buffer[Range { .left = 3, .right = 1 }] == 330);
+        buffer[0..0] = 3.0;
+        assert!(buffer.first == 103);
+        let bounds: Bounds = 3..1;
+        assert!(bounds.left == 3 and bounds.right == 1);
+        assert!(left(2..3) == 2);
+        let items: [integer; 2] = [5, 7];
+        let copy: [integer; 2] = items[..];
+        assert!(copy[0] == 5 and copy[1] == 7);
+    }
+    hardware_contracts: process {
+        await 1ns;
+        assert!(dut.canonical == 15);
+        assert!(dut.explicit == 107);
+        first = 7;
+        second = 11;
+        await 1ns;
+        assert!(dut.canonical == 19);
+        assert!(dut.explicit == 113);
+    }
+}

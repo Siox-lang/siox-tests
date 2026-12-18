@@ -1,0 +1,56 @@
+module bool_literal_identity_test;
+
+// Bare literals must not use this enum, even though its variants also match.
+enum Bool { true, false }
+
+macro yes() { true }
+macro user_yes() { Bool::true }
+
+fn choose(value: core::primitive::Bool) -> integer {
+    return match value { true => 13, false => 29 };
+}
+
+entity Literals {
+    enabled: core::primitive::Bool in,
+    yes: core::primitive::Bool out,
+    no: core::primitive::Bool out,
+    selected: integer out
+}
+impl Literals {
+    yes = true;
+    no = false;
+    selected = choose(enabled);
+}
+
+#[test] entity BoolLiterals {}
+impl BoolLiterals {
+    let enabled: core::primitive::Bool = true;
+    let dut: Literals = { .enabled = enabled };
+
+    literal_check: process {
+        let literal: core::primitive::Bool = true;
+        let expanded: core::primitive::Bool = yes!();
+        let explicit: Bool = Bool::true;
+        let user_expanded: Bool = user_yes!();
+        await 1ns;
+        assert!(literal == core::primitive::Bool::true);
+        assert!(expanded == true);
+        assert!(explicit == Bool::true);
+        assert!(user_expanded == explicit);
+        assert!(dut.yes == true);
+        assert!(dut.no == false);
+        assert!(dut.selected == 13);
+        let selected: integer = match literal { true => 17, false => 31 };
+        assert!(selected == 17);
+        let user_selected: integer = match explicit { Bool::true => 41, Bool::false => 43 };
+        assert!(user_selected == 41);
+    }
+    signal_check: process {
+        await 2ns;
+        enabled = false;
+        await 1ns;
+        assert!(dut.selected == 29);
+        let selected: integer = match enabled { true => 37, false => 47 };
+        assert!(selected == 47);
+    }
+}

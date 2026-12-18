@@ -51,12 +51,35 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
 - `consteval_calls_test.siox` — shared constant-function evaluation: module
   constants versus same-named parameters, nested call frames and recursive
   widths agree in hardware and processes.
+- `declaration_context_test.siox` — resolved constants and free functions drive
+  entity parameters and recursive widths before IR lowering; caller parameters
+  cannot capture module constants.
+- `metadata_constants_test.siox` — arithmetic, integer functions, negative values
+  and imported metadata defaults retain their binding/declaration-site identities
+  in hardware and native tests, even when reader names collide.
+- `metadata_identity_test.siox` — equal attribute/entity names from separate
+  modules retain their own bindings and types through import aliases; ordinary
+  metadata named `keep` or `test` does not gain compiler semantics.
 - `entity_identity_test.siox` — equal entity names with distinct integer/real
   port types retain their own parameter bindings and native behavior through
   import renames and the shared resolved declaration index.
-- `generic_data_aliases_test.siox` — the transparent alias pipeline for
-  records, tuple projections, operator contracts, constructor chains and
-  parameterized hardware port widths.
+- `entity_aliases_test.siox` — transparent aliases retain applied parameters,
+  array shape, metadata and declaration-site constant identities.
+- `entity_alias_connections_test.siox` — runtime connection values on aliased
+  instances and array elements are captured in source order.
+- `generic_entity_aliases_test.siox` — resolved type/value parameters, renamed
+  arguments, generic alias arrays, forwarding and private definition-site values.
+- `generic_data_aliases_test.siox` — the same alias pipeline for records, tuple
+  projections, operator contracts, constructor chains and parameterized hardware
+  port widths.
+- `bool_hook_identity_test.siox` — compiler-created Boolean results retain the
+  registered core type while an unrelated user enum is also named `Bool`.
+- `bool_literal_identity_test.siox` — bare Boolean expressions and match patterns
+  retain the registered type through macros, hardware and processes; explicit
+  user `Bool::true` paths stay distinct.
+- `range_hook_identity_test.siox` — range syntax and explicit user `Range`
+  values select distinct `Index`/`IndexAssign` contracts in hardware and named
+  processes, including timed input/output changes.
 
 ## License
 

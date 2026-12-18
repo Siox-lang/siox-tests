@@ -1,0 +1,32 @@
+error[E-P003]: value argument for `N` of trait `Count` has type real, but integer is required
+  --> trait_value_types.siox:15:12
+   |
+15 | impl Count<1.5> for Scalar { //~ ERROR E-P003
+   |            ^
+   = trait value parameter declared here (at 3:13)
+error[E-P003]: value argument for `V` of trait `Dependent` has type real, but integer is required
+  --> trait_value_types.siox:20:20
+   |
+20 | impl Dependent<V = 1.5, T = integer> for Bound { //~ ERROR E-P003
+   |                    ^
+   = trait value parameter declared here (at 7:20)
+error[E-P003]: value argument for `N` of trait `Count` has type real, but integer is required
+  --> trait_value_types.siox:25:21
+   |
+25 | impl<R: real> Count<R> for Forwarded { //~ ERROR E-P003
+   |                     ^
+   = trait value parameter declared here (at 3:13)
+error[E-P003]: value argument for `N` of trait `Count` has type real, but integer is required
+  --> trait_value_types.siox:30:12
+   |
+30 | impl Count<REAL_WIDTH> for Constant { //~ ERROR E-P003
+   |            ^
+   = trait value parameter declared here (at 3:13)
+error[E-P003]: value argument for `M` of trait `ModeContract` has type Right, but Left is required
+  --> trait_value_types.siox:35:19
+   |
+35 | impl ModeContract<Right::On> for Nominal { //~ ERROR E-P003
+   |                   ^
+   = trait value parameter declared here (at 11:20)
+semantic analysis failed: 5 error(s); later stages skipped
+exit-status: 1

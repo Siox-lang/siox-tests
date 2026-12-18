@@ -1,0 +1,34 @@
+module metadata_identity_test;
+
+use L = metadata_identity::left::Data;
+use R = metadata_identity::right::Data;
+use left_label = metadata_identity::left::label;
+use right_label = metadata_identity::right::label;
+
+// Same spellings as standard hooks remain ordinary, module-owned metadata.
+attr keep: integer for let = 1;
+attr test: integer for entity = 1;
+entity NotATest {}
+attr test for NotATest = 99;
+
+#[test]
+entity IdentityTest {}
+attr test for IdentityTest = 21;
+
+impl IdentityTest {
+    let left: L = {};
+    let right: R = {};
+    attr left_label for both = 13;
+    attr right_label for both = false;
+    attr keep for both = 19;
+    let both: L = {};
+
+    await 1ns;
+    assert!(left::left_label == 7 and left.value == 7);
+    assert!(right::right_label and right.value == 11);
+    assert!(both::left_label == 13 and not both::right_label and both::keep == 19);
+    assert!(both.value == 7);
+    assert!(metadata_identity::left::Data::left_label == 7);
+    assert!(metadata_identity::right::Data::right_label);
+    assert!(IdentityTest::test == 21);
+}

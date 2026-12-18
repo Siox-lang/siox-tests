@@ -1,0 +1,66 @@
+module enum_phase_values_test;
+
+const OFFSET: integer = 5;
+fn first(n: integer) -> integer {
+    if n == 0 { return OFFSET + 4; }
+    return OFFSET;
+}
+fn count() -> integer { return [10, 20, 30]::length; }
+enum Palette { Low = first(0), High }
+enum Derived(Palette);
+enum Normalized { First = count(), Next }
+type Colour = Palette;
+const HIGH: Colour = Palette::High;
+
+macro modes($Name: ident, $start: expr) { enum $Name { Low = $start, High } }
+modes!(Left, 9);
+modes!(Right, 3);
+impl Ord<Left> for Left {
+    fn lt(rhs: Left) -> Bool { return integer(self) < integer(rhs); }
+    fn le(rhs: Left) -> Bool { return integer(self) <= integer(rhs); }
+}
+fn choose() -> integer {
+    if Left::Low < Left::High { return 21; }
+    return 13;
+}
+enum Computed { First = choose(), Next }
+
+entity Selected {
+    value: Palette in,
+    seen: Palette out,
+    inherited: Derived out,
+    normalized: Normalized out,
+    code: integer out,
+    macro_value: Computed out,
+    macro_code: integer out
+}
+impl Selected {
+    seen = value;
+    inherited = Derived::High;
+    normalized = Normalized::Next;
+    code = integer(value);
+    macro_value = Computed::Next;
+    macro_code = integer(Computed::Next);
+}
+
+#[test]
+entity EnumPhaseValues {}
+impl EnumPhaseValues {
+    let value: Palette;
+    let inherited: Derived;
+    let normalized: Normalized;
+    let computed: Computed;
+    let dut: Selected = { .value = value };
+    await 1ns;
+    assert!(value == Palette::Low, "the default uses the helper-backed first value");
+    assert!(integer(value) == 9 and integer(inherited) == 9);
+    assert!(integer(normalized) == 3, "normalization refines the first value");
+    assert!(dut.seen == Palette::Low and dut.code == 9);
+    assert!(dut.inherited == Derived::High and integer(dut.inherited) == 10);
+    assert!(integer(dut.normalized) == 4);
+    assert!(integer(computed) == 21, "generated enum ordering remains constant");
+    assert!(integer(dut.macro_value) == 22 and dut.macro_code == 22);
+    value = HIGH;
+    await 1ns;
+    assert!(dut.seen == Palette::High and dut.code == 10);
+}

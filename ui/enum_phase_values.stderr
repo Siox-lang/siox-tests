@@ -1,0 +1,17 @@
+error[E-P002]: `Duplicate::Second` and `Duplicate::First` both have the value 2
+  --> enum_phase_values.siox:8:5
+   |
+ 8 |     Second = 2 //~ ERROR E-P002
+   |     ^
+error[E-P003]: `Negative::First` has the negative discriminant -1; an enum's discriminants start at 0
+  --> enum_phase_values.siox:11:13
+   |
+11 |     First = negative() //~ ERROR E-P003
+   |             ^
+error[E-P003]: `GeneratedNegative::Low` has the negative discriminant -1; an enum's discriminants start at 0
+  --> enum_phase_values.siox:15:27
+   |
+15 | modes!(GeneratedNegative, -1); //~ ERROR E-P003
+   |                           ^
+semantic analysis failed: 3 error(s); later stages skipped
+exit-status: 1
