@@ -1,0 +1,11 @@
+// json-fix
+module vector_family;
+struct Word([Logic]); //~ ERROR E-P003
+pub struct Flags([Bit]); //~ ERROR E-P003
+fn widen(x: Word<8>) -> integer { //~ ERROR E-P043
+    return 0;
+}
+fn mask() -> Bool {
+    return Flags<4>("1010") == "1010"; //~ ERROR E-P043
+    //~^ ERROR E-P003
+}

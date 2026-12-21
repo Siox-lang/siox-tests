@@ -1,0 +1,34 @@
+error[E-P043]: `Word` is not a vector family: sizing it as `Word<..>` needs `#[vector]`
+  --> vector_family.siox:5:13
+   |
+ 5 | fn widen(x: Word<8>) -> integer { //~ ERROR E-P043
+   |             ^
+   = declared without `#[vector]` here (at 3:1)
+   = help: declare it `#[vector] struct Word(..);`; without the directive a struct over an array is an ordinary struct, holding the array as `.0`
+error[E-P043]: `Flags` is not a vector family: sizing it as `Flags<..>` needs `#[vector]`
+  --> vector_family.siox:9:12
+   |
+ 9 |     return Flags<4>("1010") == "1010"; //~ ERROR E-P043
+   |            ^
+   = declared without `#[vector]` here (at 4:1)
+   = help: declare it `#[vector] struct Flags(..);`; without the directive a struct over an array is an ordinary struct, holding the array as `.0`
+error[E-P003]: field `0` has no fixed size: `[Logic]`
+  --> vector_family.siox:3:13
+   |
+ 3 | struct Word([Logic]); //~ ERROR E-P003
+   |             ^
+   = help: give the array a length, or declare a vector family sized at use (`Word<8>`): `#[vector] struct Word(..);`
+error[E-P003]: field `0` has no fixed size: `[Bit]`
+  --> vector_family.siox:4:18
+   |
+ 4 | pub struct Flags([Bit]); //~ ERROR E-P003
+   |                  ^
+   = help: give the array a length, or declare a vector family sized at use (`Flags<8>`): `#[vector] struct Flags(..);`
+error[E-P003]: cannot compare Flags and [Char; 4] with `==`
+  --> vector_family.siox:9:12
+   |
+ 9 |     return Flags<4>("1010") == "1010"; //~ ERROR E-P043
+   |            ^
+   = help: convert one operand to the other's type, or implement `Eq<Input>`/`Ord<Input>`
+semantic analysis failed: 5 error(s); later stages skipped
+exit-status: 1

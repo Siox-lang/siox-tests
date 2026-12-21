@@ -1,7 +1,8 @@
 module examples::family_test;
 
-// A user-defined nominal Logic-array family behaves like unsigned with no
-// compiler knowledge of its name or representation marker.
+// A user-defined Logic-array family, declared with `#[vector]`, behaves like
+// unsigned with no compiler knowledge of its name.
+#[vector]
 struct Word([Logic]);
 
 entity E { a: Word<8> in, y: Word<8> out }

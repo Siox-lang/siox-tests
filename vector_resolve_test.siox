@@ -2,6 +2,7 @@ module examples::vector_resolve_test;
 
 // `Word` receives element-wise Resolve/and/or/not from the constrained T[]
 // implementations because its packed representation is Logic[].
+#[vector]
 struct Word([Logic]);
 
 entity VectorBus {

@@ -3,6 +3,7 @@
 // implemented generically. Its signals used to have no width at all.
 module generic_newtype_width_test;
 
+#[vector]
 pub struct Word<N: integer>([Logic; N]);
 
 impl<N: integer> Add<Word<N>, Word<N>> for Word<N> {
