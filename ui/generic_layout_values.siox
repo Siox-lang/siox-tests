@@ -13,7 +13,7 @@ fn inspect(
 ) {}
 
 enum Wire { Low, High }
-struct Derived<N: integer>([Wire; N]);
+#[vector] struct Derived<N: integer>([Wire; N]);
 fn derived(value: Derived<N = ZERO>) {} //~ ERROR E-P003
 
 struct Overflow<N: integer> { data: [integer; (N - 1) / (0 - 1)] }

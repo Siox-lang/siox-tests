@@ -27,7 +27,7 @@ error[E-P003]: these arguments give `Derived` a width of 0; a type width must be
    |
 17 | fn derived(value: Derived<N = ZERO>) {} //~ ERROR E-P003
    |                   ^
-   = layout declared here (at 16:28)
+   = layout declared here (at 16:38)
 error[E-P003]: these arguments give `Overflow` an invalid layout: type width 9223372036854775808 exceeds the compiler layout maximum of 4294967295
   --> generic_layout_values.siox:20:20
    |
