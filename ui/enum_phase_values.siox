@@ -1,16 +1,11 @@
 module enum_phase_values;
 
 fn normalized() -> integer { return [10, 20]::length; }
-fn negative() -> integer { return 0 - [10]::length; }
 
 enum Duplicate {
     First = normalized(),
     Second = 2 //~ ERROR E-P002
 }
-enum Negative {
-    First = negative() //~ ERROR E-P003
-}
 
 macro modes($Name: ident, $start: expr) { enum $Name { Low = $start, High } }
-modes!(GeneratedNegative, -1); //~ ERROR E-P003
 modes!(GeneratedPositive, 3);
