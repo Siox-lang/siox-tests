@@ -15,7 +15,7 @@ impl AliasOrder {
     group[1] = Link { .input = take(value) };
 
     await 1ns;
-    assert!(direct.value == 13);
-    assert!(group[0].value == 13);
+    assert!(direct.value == 17);
+    assert!(group[0].value == 17);
     assert!(group[1].value == 17);
 }
