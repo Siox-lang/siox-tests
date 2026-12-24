@@ -1,0 +1,10 @@
+// test
+module assert_eq_unprintable;
+#[test] entity T {}
+impl T {
+    process {
+        let row: Vec<integer> = [1];
+        let rows: Vec<Vec<integer>> = [row];
+        assert_eq!(rows, rows); //~ ERROR E-P017
+    }
+}

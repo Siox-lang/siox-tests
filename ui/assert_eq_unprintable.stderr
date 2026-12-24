@@ -1,0 +1,7 @@
+error[E-P017]: this operand has no form to print
+  --> assert_eq_unprintable.siox:8:20
+   |
+ 8 |         assert_eq!(rows, rows); //~ ERROR E-P017
+   |                    ^
+   = help: compare the values with `assert!`, which does not print them
+exit-status: 1

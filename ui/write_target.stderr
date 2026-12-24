@@ -1,0 +1,24 @@
+error[E-P003]: `write!` writes to a `Formatter` or a `String`
+  --> write_target.siox:9:16
+   |
+ 9 |         write!(n, "x"); //~ ERROR E-P003
+   |                ^
+   = help: use it in `impl Display for T { fn fmt(f: Formatter) { write!(f, ..); } }`, append to a `String`, or print with `print!`
+error[E-P018]: cannot assign to `FIXED`, which is a `const`
+  --> write_target.siox:10:16
+   |
+10 |         write!(FIXED, "x"); //~ ERROR E-P018
+   |                ^
+   = help: a `const` is fixed at elaboration; declare it as a `let` if it needs to be driven
+error[E-P003]: format string takes 1 argument(s) but 0 were given
+  --> write_target.siox:11:19
+   |
+11 |         write!(s, "{}"); //~ ERROR E-P003
+   |                   ^
+error[E-P003]: `write!` needs a string-literal format after what it writes to
+  --> write_target.siox:12:19
+   |
+12 |         write!(s, n); //~ ERROR E-P003
+   |                   ^
+semantic analysis failed: 4 error(s); later stages skipped
+exit-status: 1

@@ -1,0 +1,14 @@
+// test
+module write_target;
+const FIXED: String = "a";
+#[test] entity T {}
+impl T {
+    process {
+        let n: integer = 1;
+        let s: String;
+        write!(n, "x"); //~ ERROR E-P003
+        write!(FIXED, "x"); //~ ERROR E-P018
+        write!(s, "{}"); //~ ERROR E-P003
+        write!(s, n); //~ ERROR E-P003
+    }
+}

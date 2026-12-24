@@ -1,0 +1,8 @@
+error[E-P036]: `extern "runtime"` is reserved for `std`
+  --> runtime_abi_reserved.siox:2:8
+   |
+ 2 | extern "runtime" { //~ ERROR E-P036
+   |        ^
+   = help: call the simulator through `std::sim`, `std::fs` and `std::env`, or declare a C function with `extern "C"`
+semantic analysis failed: 1 error(s); later stages skipped
+exit-status: 1
