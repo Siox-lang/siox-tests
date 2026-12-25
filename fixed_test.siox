@@ -144,10 +144,10 @@ impl FixedTest {
 
 #[test] #[should_fail] entity FixedDivisionByZeroTest {}
 impl FixedDivisionByZeroTest {
-    process { let a: ufixed<8, 4> = ufixed<8, 4>(2.5); print!("{}", a / ufixed<8, 4>(0)); }
+    process { let a: ufixed<8, 4> = ufixed<8, 4>(2.5); let zero: ufixed<8, 4> = ufixed<8, 4>(0); print!("{}", a / zero); }
 }
 
 #[test] #[should_fail] entity SignedFixedDivisionByZeroTest {}
 impl SignedFixedDivisionByZeroTest {
-    process { let a: sfixed<48, 24> = sfixed<48, 24>(-2.5); print!("{}", a / sfixed<48, 24>(0)); }
+    process { let a: sfixed<48, 24> = sfixed<48, 24>(-2.5); let zero: sfixed<48, 24> = sfixed<48, 24>(0); print!("{}", a / zero); }
 }

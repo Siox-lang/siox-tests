@@ -27,7 +27,7 @@ fn forbidden() -> integer {
     return 999;
 }
 fn record(tag: integer, value: integer) -> integer {
-    let printed: integer = putchar(tag);
+    let _printed: integer = putchar(tag);
     let result: integer = accumulate(value);
     await 1ns;
     return result;
@@ -45,7 +45,7 @@ fn publish(target: Bit, selector: integer) -> integer {
     return 2;
 }
 fn hold<T>(value: T, steps: integer) -> T {
-    for i in 0..steps { await 1ns; }
+    for _ in 0..steps { await 1ns; }
     return value;
 }
 fn bump(target: integer) -> integer { target = 9; return 2; }

@@ -7,7 +7,7 @@ enum Group { First = 3, Second = 9 }
 enum Token { A = 9, B = 2 }
 
 impl Eq<Group> for Group {
-    fn eq(rhs: Group) -> Bool { return true; }
+    fn eq(_rhs: Group) -> Bool { return true; }
 }
 
 impl Eq<Token> for Token {
