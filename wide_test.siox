@@ -34,9 +34,7 @@ struct NarrowWideBox { pub value: unsigned<80> }
 entity WideTest {}
 
 impl WideTest {
-    // Declared as zero, so that the first write below is a change: the value
-    // a signal is declared with is the one it starts with, and no event.
-    let a: unsigned<128> = 0;
+    let a: unsigned<128> = 0; // its first write is a change; a declared value is no event
     let b: unsigned<128> = 1;
     let y: unsigned<128>;
     let difference: unsigned<128>;
