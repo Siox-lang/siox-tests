@@ -28,7 +28,7 @@ impl SignedTest {
     let ua: unsigned<8>; let ub: unsigned<8>; let ult: Bool;
     let u: UCmp = { .a = ua, .b = ub, .lt = ult };
 
-    a = 255;   // -1 as signed<8> two's complement
+    a = -1;
     b = 1;
     ua = 255; ub = 1;
     await 1ns;
@@ -36,8 +36,8 @@ impl SignedTest {
     assert!(ge == false, "signed: not -1 >= 1");
     assert!(ult == false, "unsigned control: 255 > 1");
 
-    a = 200;   // -56
-    b = 156;   // -100
+    a = -56;
+    b = -100;
     await 1ns;
     assert!(lt == false, "signed: -56 > -100 (same sign)");
     assert!(ge == true, "signed: -56 >= -100");

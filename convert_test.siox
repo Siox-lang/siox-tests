@@ -31,11 +31,11 @@ impl SMath {
 #[test]
 entity S2Test {}
 impl S2Test {
-    let u8: unsigned<8> = 200; let s8: signed<8> = 240;   // s8 = -16
+    let u8: unsigned<8> = 200; let s8: signed<8> = -16;
     let wide: unsigned<16>; let swide: signed<16>; let narrow: unsigned<4>; let rz: unsigned<16>;
     let c: Conv = { .u8 = u8, .s8 = s8, .wide = wide, .swide = swide, .narrow = narrow, .rz = rz };
 
-    let a: signed<8> = 236;   // -20
+    let a: signed<8> = -20;
     let b: signed<8> = 3;
     let q: signed<8>; let sh: signed<8>;
     let m: SMath = { .a = a, .b = b, .q = q, .sh = sh };
@@ -48,7 +48,7 @@ impl S2Test {
     assert!(q == 250, "-20 / 3 = -6 (0xFA)");
     assert!(sh == 246, "-20 >> 1 arithmetic = -10 (0xF6)");
 
-    b = 253;   // -3
+    b = -3;
     await 1ns;
     assert!(q == 6, "-20 / -3 = 6");
 }
