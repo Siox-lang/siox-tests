@@ -1,0 +1,45 @@
+// An `integer` is a mathematical number, as VHDL's: a result outside 64 bits
+// stops the test. `unsigned` and `signed` wrap.
+module integer_overflow_test;
+use std::bits::*;
+use std::sim::*;
+
+const MOST: integer = 0x7fff_ffff_ffff_ffff;
+
+#[test] #[should_fail] entity AddTest {}
+impl AddTest { process { let high: integer = MOST; print!("{}", high + 1); } }
+
+#[test] #[should_fail] entity SubTest {}
+impl SubTest { process { let low: integer = -MOST; print!("{}", low - 2); } }
+
+#[test] #[should_fail] entity MulTest {}
+impl MulTest { process { let high: integer = MOST; print!("{}", high * 2); } }
+
+#[test] #[should_fail] entity NegTest {}
+impl NegTest { process { let low: integer = -MOST; low = low - 1; print!("{}", -low); } }
+
+// The least `integer` divided by -1 is one past the greatest.
+#[test] #[should_fail] entity DivTest {}
+impl DivTest { process { let low: integer = -MOST; low = low - 1; let by: integer = -1; print!("{}", low / by); } }
+
+#[test] #[should_fail] entity TimeTest {}
+impl TimeTest { process { let long: time = 9000s; print!("{}", long + long); } }
+
+#[test] entity InRangeTest {}
+impl InRangeTest {
+    process {
+        let high: integer = MOST;
+        let low: integer = -MOST;
+        assert!(high - 1 + 1 == high and low - 1 < low, "the ends themselves are numbers");
+        // What is not selected does not overflow.
+        assert!((if high < 0 { high + 1 } else { 7 }) == 7, "not selected");
+        let byte: unsigned<8> = 255;
+        assert!(byte + 1 == 0, "unsigned wraps");
+        // An `unsigned` plus a negative `integer` keeps working.
+        let five: unsigned<8> = 5;
+        let less: integer = -1;
+        let far: integer = -7;
+        assert!(five + less == 4, "five and minus one");
+        assert!(five + far == 254, "below zero it wraps");
+    }
+}
