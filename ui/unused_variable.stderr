@@ -1,0 +1,38 @@
+warning[W-P023]: unused variable: `scale`
+  --> unused_variable.siox:6:32
+   |
+ 6 | fn sum(a: integer, b: integer, scale: integer) -> integer { //~ WARNING W-P023
+   |                                ^
+   = note: `#[warn(unused_variable)]` on by default
+   = help: if this is intentional, prefix it with an underscore: `_scale`
+warning[W-P023]: unused variable: `doubled`
+  --> unused_variable.siox:7:9
+   |
+ 7 |     let doubled: integer = a + a; //~ WARNING W-P023
+   |         ^
+   = help: if this is intentional, prefix it with an underscore: `_doubled`
+warning[W-P023]: unused variable: `data`
+  --> unused_variable.siox:14:27
+   |
+14 |         Op::Write { addr, data } => addr, //~ WARNING W-P023
+   |                           ^
+   = help: ignore the field: `data: _`
+warning[W-P023]: unused variable: `spare`
+  --> unused_variable.siox:22:13
+   |
+22 |         let spare: Bit = d; //~ WARNING W-P023
+   |             ^
+   = help: if this is intentional, prefix it with an underscore: `_spare`
+warning[W-P023]: variable `last` is assigned to, but never used
+  --> unused_variable.siox:23:13
+   |
+23 |         let last: Bit; //~ WARNING W-P023
+   |             ^
+   = help: remove it, or name it `_last` if this is intentional
+warning[W-P023]: unused variable: `step`
+  --> unused_variable.siox:25:13
+   |
+25 |         for step in 0..0 { q = d; } //~ WARNING W-P023
+   |             ^
+   = help: if this is intentional, prefix it with an underscore: `_step`
+exit-status: 0
