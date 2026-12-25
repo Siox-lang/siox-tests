@@ -1,3 +1,5 @@
+// `/` and `%` by zero on `unsigned` and `signed` stop the test, in a design
+// and in a testbench. A divisor the design guards itself never does.
 module examples::division_zero_test;
 
 entity Divider {
@@ -10,12 +12,20 @@ impl Divider {
     quotient = numerator / denominator;
 }
 
-#[test]
-entity DivisionZeroTest {}
+entity GuardedDivider {
+    numerator: signed<16> in,
+    denominator: signed<16> in,
+    quotient: signed<16> out
+}
 
-impl DivisionZeroTest {
-    let numerator: unsigned<16>;
-    let denominator: unsigned<16>;
+impl GuardedDivider {
+    quotient = if denominator == 0 { 0 } else { numerator / denominator };
+}
+
+#[test] #[should_fail] entity DesignTest {}
+impl DesignTest {
+    let numerator: unsigned<16> = 42;
+    let denominator: unsigned<16> = 7;
     let quotient: unsigned<16>;
     let dut: Divider = {
         .numerator = numerator,
@@ -23,12 +33,31 @@ impl DivisionZeroTest {
         .quotient = quotient,
     };
 
-    numerator = 42;
+    await 1ns;
     denominator = 0;
     await 1ns;
+}
 
-    assert!(quotient == 0,
-        "division by zero in a compiled design yields zero");
-    assert!((numerator / denominator) == 0,
-        "division by zero in a native testbench yields zero");
+#[test] #[should_fail] entity UnsignedTest {}
+impl UnsignedTest { process { let a: unsigned<16> = 42; let zero: unsigned<16> = 0; print!("{}", a / zero); } }
+
+#[test] #[should_fail] entity SignedTest {}
+impl SignedTest { process { let a: signed<16> = -42; let zero: signed<16> = 0; print!("{}", a % zero); } }
+
+#[test] entity GuardedTest {}
+impl GuardedTest {
+    let numerator: signed<16> = -42;
+    let denominator: signed<16>;
+    let quotient: signed<16>;
+    let dut: GuardedDivider = {
+        .numerator = numerator,
+        .denominator = denominator,
+        .quotient = quotient,
+    };
+
+    await 1ns;
+    assert!(quotient == 0, "a division that is not selected does not stop");
+    denominator = 5;
+    await 1ns;
+    assert!(quotient == -8, "a quotient truncates toward zero");
 }
