@@ -26,7 +26,7 @@ impl<W: integer> Accumulate<W> {
     reg: process {
         if clk.rising() {
             let s: integer = 0;
-            for k in 0..integer(n) { s = s + 2; }
+            for _ in 0..integer(n) { s = s + 2; }
             clocked = unsigned<W>(s);
         }
     }

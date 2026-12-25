@@ -1,0 +1,27 @@
+// json-fix
+module unused_variable;
+
+enum Op { Nop, Write { addr: integer, data: integer } }
+
+fn sum(a: integer, b: integer, scale: integer) -> integer { //~ WARNING W-P023
+    let doubled: integer = a + a; //~ WARNING W-P023
+    let _spare: integer = 1;
+    return a + b;
+}
+
+fn address(op: Op) -> integer {
+    return match op {
+        Op::Write { addr, data } => addr, //~ WARNING W-P023
+        Op::Nop => 0,
+    };
+}
+
+entity E { clk: Bit in, d: Bit in, q: Bit out }
+impl E {
+    process {
+        let spare: Bit = d; //~ WARNING W-P023
+        let last: Bit; //~ WARNING W-P023
+        last = d;
+        for step in 0..0 { q = d; } //~ WARNING W-P023
+    }
+}

@@ -51,7 +51,7 @@ impl CounterTest {
         await 10ns;
         rst = '0';
 
-        for i in 0..9 {
+        for _ in 0..9 {
             await clk.rising();
         }
 
