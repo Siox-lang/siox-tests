@@ -84,8 +84,8 @@ impl OldAttrTest {
 
     xs[0] = 5; await 1ns;
     xs[0] = 9; await 1ns;
-    // Three, not two: the port starts at its default and the connection
-    // driving it to the local's initial value is itself a change.
-    assert!(s.array_leaf == 3, "the initial drive counts alongside two writes");
+    // Two: the value `xs` is declared with is the one the port starts with,
+    // as a VHDL initial value, and no event.
+    assert!(s.array_leaf == 2, "two writes, and the declared value is no event");
     assert!(s.array_aggregate == s.array_leaf, "`xs::old[0]` is `xs[0]::old`");
 }
