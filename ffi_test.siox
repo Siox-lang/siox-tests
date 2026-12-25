@@ -31,7 +31,7 @@ impl FfiTest {
     let direct: CInteger = labs(ix);
     let iy: integer<-128..127>;
     let clocked: ClockedAbs = { .clk = clk, .x = ix, .y = iy };
-    x = 236;  // -20
+    x = -20;
     await 1ns;
     assert!(y == 20, "labs(-20) == 20 via libc in hardware");
     assert!(direct == 20, "aliased integer C ABI in the native testbench");
