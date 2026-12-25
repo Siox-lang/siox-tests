@@ -1,0 +1,16 @@
+module simulator_call_in_hardware;
+use std::sim::now;
+use std::fs;
+use std::env;
+
+fn later() -> time { return now() + 1ns; }
+
+entity E { a: Bit in, y: Bit out }
+impl E {
+    let started: time = now(); //~ ERROR E-P008
+    let after: time = later(); //~ ERROR E-P008
+    process {
+        fs::write("a.txt", "x"); //~ ERROR E-P008
+        y = a;
+    }
+}

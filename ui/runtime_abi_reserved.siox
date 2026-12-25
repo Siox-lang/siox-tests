@@ -1,0 +1,4 @@
+module runtime_abi_reserved;
+extern "runtime" { //~ ERROR E-P036
+    fn own() -> integer;
+}

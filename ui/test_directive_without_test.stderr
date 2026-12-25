@@ -1,0 +1,14 @@
+error[E-P006]: `#[should_fail]` needs a test, and `Alone` is none
+  --> test_directive_without_test.siox:3:1
+   |
+ 3 | #[should_fail] //~ ERROR E-P006
+   | ^
+   = help: write `#[test] #[should_fail] entity Alone {}`
+error[E-P006]: `#[ignore]` needs a test, and `Skipped` is none
+  --> test_directive_without_test.siox:5:1
+   |
+ 5 | #[ignore] //~ ERROR E-P006
+   | ^
+   = help: write `#[test] #[ignore] entity Skipped {}`
+semantic analysis failed: 2 error(s); later stages skipped
+exit-status: 1

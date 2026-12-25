@@ -1,0 +1,20 @@
+error[E-P008]: `now` is only available in a testbench
+  --> simulator_call_in_hardware.siox:10:25
+   |
+10 |     let started: time = now(); //~ ERROR E-P008
+   |                         ^
+   = help: the simulator answers it, which hardware does not have; call it from a `#[test]` entity
+error[E-P008]: `std::fs::write` is only available in a testbench
+  --> simulator_call_in_hardware.siox:13:9
+   |
+13 |         fs::write("a.txt", "x"); //~ ERROR E-P008
+   |         ^
+   = help: the simulator answers it, which hardware does not have; call it from a `#[test]` entity
+error[E-P008]: `later` reaches `now`, which only a testbench can run
+  --> simulator_call_in_hardware.siox:11:23
+   |
+11 |     let after: time = later(); //~ ERROR E-P008
+   |                       ^
+   = help: call `later` from a `#[test]` entity, or keep `now` out of it
+semantic analysis failed: 3 error(s); later stages skipped
+exit-status: 1

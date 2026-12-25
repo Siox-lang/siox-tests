@@ -1,0 +1,8 @@
+// test
+module test_directive_without_test;
+#[should_fail] //~ ERROR E-P006
+entity Alone {}
+#[ignore] //~ ERROR E-P006
+entity Skipped {}
+#[test] #[should_fail] entity T {}
+impl T { process { error!("as meant"); } }
