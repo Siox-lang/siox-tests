@@ -108,10 +108,10 @@ impl AggregateEventTest {
     // changes nothing must not count.
     assert!(w.structAgg == 2, "two changes, and the redundant write is not one");
 
-    // Three for the array: the two element writes, plus the connection first
-    // driving the ports from their default to the local's initial value —
-    // the same initial change `old_attr_test` pins.
-    assert!(w.arrayAgg == 3, "two writes plus the initial drive");
+    // Two for the array: the two element writes. The value `xs` is declared
+    // with is the one the ports start with, and no event, as `old_attr_test`
+    // pins.
+    assert!(w.arrayAgg == 2, "two writes, and the declared value is no event");
 
     // Nesting: a change in the inner struct counts for both, a change to the
     // outer's own field counts only for the outer, and a sibling sharing a
