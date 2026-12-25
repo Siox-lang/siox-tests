@@ -48,6 +48,7 @@ impl ShiftEdgeTest {
     assert!((value >> amount) == 0,
         "native oversized right shift avoids C undefined behavior");
 
-    assert!((18446744073709551616 + 1) != 1,
+    let wide: unsigned<65> = 18446744073709551616 + 1;
+    assert!(wide != 1,
         "a wide literal used only by a testbench widens the native value type");
 }
