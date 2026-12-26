@@ -7,7 +7,11 @@
 //
 // Simulation time is not readable from a testbench, so each check counts clock
 // edges through a DUT instead. The expected counts are worked out from the
-// clock periods below, not read back from a run:
+// clock periods below, not read back from a run.
+//
+// A process goes on in the delta cycle that met its edge, as a VHDL process
+// does after `wait until rising_edge(clk)`: the counter clocked by that edge
+// still holds the count from before it.
 //
 //   fast = not fast after 5ns   -> rises at 5, 15, 25, 35, ... ns
 //   slow = not slow after 20ns  -> rises at 20, 60, 100, ... ns
@@ -42,14 +46,14 @@ impl AwaitFormsTest {
     assert!(fc == 0, "an already-true condition returns immediately");
     assert!(sc == 0, "and no time passed while it did");
 
-    // The edge form: one rising edge is exactly one count.
+    // The edge form: the first rising edge is seen before it is counted.
     await fast.rising();
-    assert!(fc == 1, "one rising edge advances the counter once");
+    assert!(fc == 0, "the first rising edge is seen before it is counted");
 
     await fast.rising();
     await fast.rising();
     await fast.rising();
-    assert!(fc == 4, "and three more make four");
+    assert!(fc == 3, "at the fourth, three are counted");
 
     // A falling edge is a real wait but not a counted one — this is what
     // separates `falling()` from `rising()` rather than just "an edge".
@@ -58,7 +62,7 @@ impl AwaitFormsTest {
 
     // `::event` is either edge: from a falling, the next event is a rising.
     await fast::event;
-    assert!(fc == 5, "`::event` takes the next edge of either direction");
+    assert!(fc == 4, "`::event` takes the next edge of either direction, the fifth rising");
 
     // The condition form stops at the first moment it holds — not one edge
     // late, which is the failure a coarse scheduler would show.
@@ -90,12 +94,12 @@ impl AwaitTwoClocksTest {
 
     // First slow rising is 20ns, by which time fast has risen at 5 and 15.
     await slow.rising();
-    assert!(sc == 1, "one slow edge at 20ns");
+    assert!(sc == 0, "the slow edge at 20ns is seen before it is counted");
     assert!(fc == 2, "and two fast edges by then");
 
     // Second slow rising is 60ns: fast has added 25, 35, 45 and 55.
     await slow.rising();
-    assert!(sc == 2, "two slow edges at 60ns");
+    assert!(sc == 1, "one slow edge counted when the second is seen at 60ns");
     assert!(fc == 6, "and six fast edges by then");
 
     // A condition on the fast counter still resolves with both clocks running.

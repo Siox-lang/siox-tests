@@ -25,7 +25,9 @@ impl AwaitUnmetTest {
     clk = not clk after 5ns;
 
     await clk.rising();          // an edge that does arrive
-    assert!(n == 1, "one rising edge counted");
+    // The process goes on in the delta cycle of the edge, as after
+    // `wait until rising_edge(clk)`: the counter counts it a delta later.
+    assert!(n == 0, "the edge is seen before it is counted");
 
     await n == 5;                // a condition that does become true
     assert!(n == 5, "await-condition released at the right value");
