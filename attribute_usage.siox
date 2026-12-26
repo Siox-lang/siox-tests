@@ -28,11 +28,12 @@ impl AttributeUsageTest {
     let overridden: integer; let inherited: integer; let defaulted: integer;
     let dut: AttributeDesign = { .d = d, .q = q, .overridden = overridden,
                                 .inherited = inherited, .defaulted = defaulted };
+    await 1ns;  // the outputs hold their initial values at time zero: let them settle
     assert!(overridden == 7, "instance binding overrides entity binding");
     assert!(inherited == 16, "unbound instance inherits its entity binding");
     assert!(defaulted == 4, "unbound entity uses attribute declaration default");
     assert!(dut::top == true and q == 25, "tool metadata remains readable without changing behavior");
-    await 1ns;
     d = 26;
+    await 1ns;  // the write reaches the design when the process waits
     assert!(q == 26 and overridden == 7, "metadata does not replace ordinary signal logic");
 }

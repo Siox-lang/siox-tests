@@ -35,6 +35,9 @@ impl XzLogicalTest {
         .and_hi = and_hi, .and_lo = and_lo, .or_hi = or_hi, .or_lo = or_lo
     };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(and_hi == 'X', "X and 1 = X");
     assert!(and_lo == '0', "X and 0 = 0 (forcing 0 clears X)");
     assert!(or_hi == '1', "X or 1 = 1 (forcing 1 clears X)");

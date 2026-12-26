@@ -49,6 +49,9 @@ impl AssocFnTest {
     // A constant-folded associated call also seeds a local's initializer.
     let local: unsigned<8> = Bits::mask(3);
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(digit == 55, "Ascii::char(Ascii::code(55)) round-trips");
     assert!(isd == 1, "Ascii::is_digit(55) — '7' is a digit");
     assert!(notd == 0, "Ascii::is_digit(65) — 'A' is not");

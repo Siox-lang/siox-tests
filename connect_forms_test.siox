@@ -62,8 +62,11 @@ impl ConnectFormsTest {
     // Form 1: explicit named connection.
     let named: Add = { .a = a, .b = b, .y = y };
 
+    // A write reaches the design when the process waits, as a VHDL signal
+    // assignment does: each check below waits before it reads an output.
     a = 10;
     b = 20;
+    await 1ns;
     assert!(y == 30, "explicit named");
 
     // Form 3 + post-declaration: drive Chain's input and read its output.
@@ -71,12 +74,14 @@ impl ConnectFormsTest {
     let z: unsigned<8>;
     let chain: Add = { x, x, z };   // positional: a = x, b = x, y = z
     x = 7;
+    await 1ns;
     assert!(z == 14, "positional a=b=x");
 
     // Post-declaration form: instantiate empty, then wire through the instance.
     let dut: Add = {};
     dut.a = 3;
     dut.b = 4;
+    await 1ns;
     assert!(dut.y == 7, "post-declaration dut.a / dut.y");
 
     // Either block form may carry a value instead of a name.

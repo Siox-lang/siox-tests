@@ -60,7 +60,10 @@ impl GenerateIfTest {
     let dut_on: Opt<EN = 1> = { .a = a, .y = on };
     let dut_off: Opt<EN = 0> = { .a = a, .y = off };
 
+    // A write reaches the design when the process waits, as a VHDL signal
+    // assignment does: wait before reading the outputs.
     a = 40;
+    await 1ns;
     assert!(on == 41, "EN=1: Inc inserted");
     assert!(off == 40, "EN=0: passthrough");
 
@@ -69,5 +72,6 @@ impl GenerateIfTest {
     let co: unsigned<8>;
     let chain: Chain<N = 2> = { .a = ci, .y = co };
     ci = 10;
+    await 1ns;
     assert!(co == 12, "N=2: +1 +1 then passthrough");
 }

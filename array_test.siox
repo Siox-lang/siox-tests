@@ -25,9 +25,13 @@ impl BankTest {
         .y = y,
     };
 
+    // A write reaches the design when the process waits, as a VHDL signal
+    // assignment does: wait before reading the output.
     a[2] = '1';
+    await 1ns;
     assert!(y == '1', "reads a[2]");
 
     a[2] = '0';
+    await 1ns;
     assert!(y == '0', "tracks a[2]");
 }

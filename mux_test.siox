@@ -41,11 +41,16 @@ impl MuxTest {
         .z = z,
     };
 
+    // At time zero the outputs still hold their initial values, and a write
+    // reaches the design when the process waits: wait before each check, as a
+    // VHDL testbench does.
+    await 1ns;
     // sel = 0 selects b — both spellings agree.
     assert!(y == '0', "sel=0 selects b");
     assert!(z == '0', "if-expression mux agrees (sel=0)");
 
     sel = '1';
+    await 1ns;
     // sel = 1 selects a.
     assert!(y == '1', "sel=1 selects a");
     assert!(z == '1', "if-expression mux agrees (sel=1)");

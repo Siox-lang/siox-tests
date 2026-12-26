@@ -38,6 +38,8 @@ impl GroupDeclarationTest {
     let dut: Counters = { .clk = clk, .step = step, .a = a, .b = b, .width = width };
 
     check: process {
+        // The outputs settle a delta cycle after time zero: wait before reading them.
+        await 1ns;
         assert!(a == 3 and b == 3, "both signals start at the shared initializer");
         assert!(width == 2, "function locals are independent");
         clk = '1'; await 1ns; clk = '0'; await 1ns;

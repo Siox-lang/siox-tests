@@ -48,14 +48,18 @@ impl ProducerConsumerTest {
                      .sum = sum, .last = last, .offered = offered };
     for i in 0..1 { clk = '1'; await 1ns; clk = '0'; await 1ns; }
     assert!(count == 0 and sum == 0 and offered == 10, "stall before the first transfer");
-    accept = '1';
+    // `accept` changes half a period before the next rising edge, as stimulus in
+    // a VHDL testbench does. Written together with `clk = '1'` it would reach the
+    // design in the delta cycle of the edge: the consumer would sample the new
+    // `accept` and the producer the old `bus.ready`, which follows a delta later.
+    accept = '1'; await 1ns;
     for i in 0..2 { clk = '1'; await 1ns; clk = '0'; await 1ns; }
     assert!(count == 3 and sum == 33 and last == 12 and offered == 13,
             "both processes sample the same pre-commit handshake data");
-    accept = '0';
+    accept = '0'; await 1ns;
     for i in 0..1 { clk = '1'; await 1ns; clk = '0'; await 1ns; }
     assert!(count == 3 and sum == 33 and offered == 13, "backpressure holds data and consumer state");
-    accept = '1';
+    accept = '1'; await 1ns;
     for i in 0..1 { clk = '1'; await 1ns; clk = '0'; await 1ns; }
     assert!(count == 5 and sum == 60 and last == 14 and offered == 15,
             "resuming transfers loses and duplicates no samples");

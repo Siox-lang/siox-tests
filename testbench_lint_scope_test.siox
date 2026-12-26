@@ -1,6 +1,7 @@
 // W-P014 applies to hardware driver contexts, not sequential testbench
-// stimulus. Each connected-signal write settles before the next one, so an
-// adjacent high/low pair can deliberately create an observable clock pulse.
+// stimulus. A connected-signal write takes effect when the process waits, as
+// a VHDL signal assignment does: of adjacent writes the last one wins, so a
+// high/low pair is a clock pulse only with a wait between the two.
 module testbench_lint_scope_test;
 
 use std::bits::unsigned;
@@ -23,7 +24,14 @@ impl TestbenchLintScopeTest {
     let pulses: unsigned<8>;
     let counter: EdgeCounter = { .clk = clk, .pulses = pulses };
 
+    // No wait between the writes: the DUT never sees the '1'.
     clk = '1'; clk = '0';
     for i in 0..1 { clk = '1'; clk = '0'; }
-    assert!(pulses == 3, "adjacent stimulus writes produce three DUT-visible pulses");
+    await 1ns;
+    assert!(pulses == 0, "adjacent stimulus writes without a wait are no DUT-visible pulse");
+
+    // With a wait after each write, every pair is a pulse.
+    clk = '1'; await 1ns; clk = '0'; await 1ns;
+    for i in 0..1 { clk = '1'; await 1ns; clk = '0'; await 1ns; }
+    assert!(pulses == 3, "stimulus writes with a wait between produce three DUT-visible pulses");
 }

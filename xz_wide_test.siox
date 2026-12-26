@@ -31,6 +31,9 @@ impl XzWideTest {
         .driven_lo = driven_lo,
     };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(init_hi == 'X', "wide initialized top metavalue survives");
     assert!(driven_hi == 'X', "wide driven top metavalue survives");
     assert!(driven_lo == 'Z', "wide driven low metavalue survives");

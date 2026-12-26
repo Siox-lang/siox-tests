@@ -43,6 +43,8 @@ impl LoopShadowTest {
     assert!(signed_value >> 2 == -2, "signed integer arithmetic shift");
     assert!(NEGATIVE < 0, "signed integer constant comparison");
     assert!(NEGATIVE / 3 == -2, "signed integer constant division");
+    // The design's output holds its initial value at time zero: let it settle.
+    await 1ns;
     assert!(connected_value < 0, "connected signed integer comparison");
     assert!(connected_value / 2 == -1, "connected signed integer division");
     assert!(-3 < 0, "negative literal comparison");
