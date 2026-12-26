@@ -71,8 +71,10 @@ impl PacketStructEventTest {
     assert!(changes == 1 and previous.payload.data == 0, "nested leaf change is a struct event");
     packet.valid = '1';
     await 1ns;
-    assert!(changes == 2 and previous.valid == '0' and previous.payload.data == 21,
-            "aggregate old snapshot retains changed and unchanged leaves");
+    // As a record's `'last_value` in VHDL, each field has the value before its
+    // own last change: `data` was 0 before it became 21, and has not changed since.
+    assert!(changes == 2 and previous.valid == '0' and previous.payload.data == 0,
+            "each field of the old value is the one before its own last change");
     packet.valid = '1';
     await 1ns;
     assert!(changes == 2, "same-valued field assignment is not an event");
