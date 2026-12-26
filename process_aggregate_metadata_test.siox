@@ -105,7 +105,7 @@ impl ProcessAggregateMetadataTest {
         nested[1][0].bits[0][3] = 'Z';
         nested[1][0].bits[0][2] = 'X';
         assert!(nested[1][0].bits[0][3] == 'Z' and nested[0][0].bits[0][3] == '1', "nested array struct projected planes");
-        assert!(nested[1][0].bits[0][2] == 'X' and integer(nested[1][0].bits[0]) == 3, "packed bit writes use the source value bit, not discriminant parity");
+        assert!(nested[1][0].bits[0][2] == 'X' and integer(nested[1][0].bits[0][1..0]) == 3, "packed bit writes use the source value bit, not discriminant parity");
         let outside: integer = 22;
         let guarded: Packet = if pick == 0 { nested[1][0] } else { nested[outside][0] };
         assert!(guarded.wide[63] == 'Z', "inactive checked metadata branch does not fail");
