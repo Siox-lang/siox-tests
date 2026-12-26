@@ -97,15 +97,20 @@ impl GenerateShapeTest {
     let u: Delay<N = 3> = { .clk = clk, .d = d, .q = q };
     clk = not clk after 5ns;
 
+    // An edge is seen before the stages take it, as in VHDL: `q` is read
+    // once the clock has fallen.
     d = 11; await clk.rising();      // edge 1: s = [11, _, _]
     d = 22; await clk.rising();      // edge 2: s = [22, 11, _]
     d = 33; await clk.rising();      // edge 3: s = [33, 22, 11]
+    await clk.falling();
     assert!(q == 11, "three stages: the first value emerges on the third edge");
 
     d = 44; await clk.rising();      // edge 4: s = [44, 33, 22]
+    await clk.falling();
     assert!(q == 22, "and the second on the fourth");
 
     await clk.rising();              // edge 5: s = [44, 44, 33]
+    await clk.falling();
     assert!(q == 33, "and the third on the fifth");
 }
 
@@ -122,8 +127,10 @@ impl GenerateOneStageTest {
     clk = not clk after 5ns;
 
     d = 77; await clk.rising();
+    await clk.falling();
     assert!(q == 77, "one stage delays by exactly one edge");
 
     d = 88; await clk.rising();
+    await clk.falling();
     assert!(q == 88, "and follows the input on each edge after");
 }
