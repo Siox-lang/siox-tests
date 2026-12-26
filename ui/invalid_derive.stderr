@@ -1,4 +1,4 @@
-error[E-P040]: cannot derive `Display`: only `Eq` and `Ord` derive
+error[E-P040]: cannot derive `Display`: `Eq`, `Ord` and the operators (`Add`, `Neg`, ..) derive
   --> invalid_derive.siox:2:10
    |
  2 | #[derive(Display)] //~ ERROR E-P040
