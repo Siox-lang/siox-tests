@@ -17,6 +17,8 @@ impl RangeTest {
     let n: integer<1..10>;
     let d: Bounded = { .clk = clk, .n = n };
     clk = not clk after 5ns;
-    await 85ns;                       // 9 rises: 1 -> 10, the top of the range
+    // 9 rises (5, 15 .. 85ns): 1 -> 10, the top of the range. Read 1ns past
+    // the last edge: at 85ns itself the register still holds 9, as in VHDL.
+    await 86ns;
     assert!(n == 10, "counts to the top of its range");
 }

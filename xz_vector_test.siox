@@ -32,6 +32,9 @@ impl XzVectorTest {
     let b0: Logic;
     let dut: Probe = { .b3 = b3, .b2 = b2, .b1 = b1, .b0 = b0 };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(b3 == '1', "bit 3 is '1'");
     assert!(b2 == 'X', "bit 2 is 'X' (metavalue survives)");
     assert!(b1 == '1', "bit 1 is '1'");

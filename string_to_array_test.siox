@@ -47,6 +47,9 @@ impl StringToArrayTest {
         .lv = lv, .mvx = mvx, .a0 = a0, .a4 = a4, .a5 = a5, .n1 = n1, .n3 = n3
     };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(lv == 10, "\"1010\" -> 10");
     assert!(mvx == 'X', "\"1X10\" element 2 is 'X'");
     assert!(a0 == 'H', "Ascii \"Hello Si\"[0] = 'H'");

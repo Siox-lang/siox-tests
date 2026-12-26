@@ -31,10 +31,14 @@ impl SinkTest {
         .got = got,
     };
 
+    // A write reaches the design when the process waits, as a VHDL signal
+    // assignment does: wait before reading the output.
     p.data = 55;
     p.valid = '1';
+    await 1ns;
     assert!(got == 55, "reads p.data");
 
     p.data = 7;
+    await 1ns;
     assert!(got == 7, "tracks p.data");
 }

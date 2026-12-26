@@ -20,14 +20,17 @@ impl EnumEventMonitorTest {
     let changes: unsigned<8>;
     let previous: Mode;
     let dut: EnumMonitor = { .mode = mode, .changes = changes, .previous = previous };
+    // As in a VHDL testbench: the outputs are right only after a wait, at time
+    // zero and after each write (a write reaches the monitor when the process waits).
+    await 1ns;
     assert!(changes == 0, "initial value already matches the enum default");
-    await 1ns;
     mode = Mode::Burst;
+    await 1ns;
     assert!(changes == 1 and previous == Mode::Idle, "enum event retains its old variant");
-    await 1ns;
     mode = Mode::Burst;
-    assert!(changes == 1, "same-valued assignment is not an event");
     await 1ns;
+    assert!(changes == 1, "same-valued assignment is not an event");
     mode = Mode::Done;
+    await 1ns;
     assert!(changes == 2 and previous == Mode::Burst, "sparse discriminants stay source-owned");
 }

@@ -27,13 +27,14 @@ impl StreamBusExampleTest {
     let ready: Bit;
     let dut: Link = { .data = data, .valid = valid, .accept = accept,
                      .received = received, .seen = seen, .ready = ready };
-    await 1ns;
+    // A write reaches the design when the process waits: check after the wait.
     data = 0xA5; valid = '1'; accept = '1';
+    await 1ns;
     assert!(received == 0xA5 and seen == '1' and ready == '1', "source and sink leaf directions");
-    await 1ns;
     accept = '0';
-    assert!(ready == '0' and received == 0xA5 and seen == '1', "backpressure flows toward source");
     await 1ns;
+    assert!(ready == '0' and received == 0xA5 and seen == '1', "backpressure flows toward source");
     valid = '0';
+    await 1ns;
     assert!(seen == '0', "valid is independent of ready");
 }

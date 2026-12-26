@@ -24,6 +24,9 @@ impl UnitTest {
         .rate = rate,
     };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(delay == 2ns, "time keeps its integer femtosecond representation");
     assert!(rate == 2.5MHz, "frequency keeps its real hertz representation");
 }

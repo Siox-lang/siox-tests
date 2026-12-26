@@ -33,6 +33,9 @@ impl StructInitTest {
     let base: Config = { .mode = 4, .enable = '0' };
     let local: Config = { 9, '0' };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(mode == 7, "entity struct field initialised");
     assert!(enable == '1', "entity struct Bit field initialised");
     assert!(local.mode == 9, "testbench struct field initialised");

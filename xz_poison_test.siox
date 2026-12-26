@@ -29,7 +29,10 @@ impl XzPoisonTest {
     let hi: Logic;
     let dut: Alu = { .a = a, .lo = lo, .hi = hi };
 
+    // A write reaches the design when the process waits, as a VHDL signal
+    // assignment does: wait before reading the outputs.
     a = 5;
+    await 1ns;
     assert!(lo == 'X', "poisoned: low element is 'X'");
     assert!(hi == 'X', "poisoned: high element is 'X'");
 }

@@ -14,17 +14,20 @@ impl BasicMuxTest {
     let b: unsigned<8> = 0x3C;
     let y: unsigned<8>;
     let dut: Mux<W = 8> = { .select = select, .a = a, .b = b, .y = y };
+    // As in a VHDL testbench: the output is right only after a wait, at time
+    // zero and after each write (a write reaches the design when the process waits).
+    await 1ns;
     assert!(y == 0x3C, "select=0 chooses b");
-    await 1ns;
     select = '1';
+    await 1ns;
     assert!(y == 0xA5, "select=1 chooses a without a clock");
-    await 1ns;
     a = 0x7E;
+    await 1ns;
     assert!(y == 0x7E, "selected input changes propagate");
-    await 1ns;
     b = 0x12;
-    assert!(y == 0x7E, "unselected input does not change y");
     await 1ns;
+    assert!(y == 0x7E, "unselected input does not change y");
     select = '0';
+    await 1ns;
     assert!(y == 0x12, "switching selection observes the latest b");
 }

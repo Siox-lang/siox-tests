@@ -32,6 +32,9 @@ impl RealCompareTest {
     let ne: Bool;
     let dut: Cmp = { .lt = lt, .ge = ge, .eq = eq, .ne = ne };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(lt == true, "-2.0 < -1.0 is true");
     assert!(ge == false, "-2.0 >= -1.0 is false");
     assert!(eq == false, "-2.0 == -1.0 is false");

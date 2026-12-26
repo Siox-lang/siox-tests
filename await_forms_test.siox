@@ -40,11 +40,13 @@ impl AwaitFormsTest {
     fast = not fast after 5ns;
     slow = not slow after 20ns;
 
-    // A condition that already holds returns without advancing time: nothing
-    // has clocked yet, so both counters are still at their reset value.
-    await fc == 0;
-    assert!(fc == 0, "an already-true condition returns immediately");
-    assert!(sc == 0, "and no time passed while it did");
+    // A condition is not tested at once: as VHDL's `wait until`, the process
+    // first waits for a change of what the condition reads, even when it holds
+    // already. `fc` is 0 and stays 0 until the first edge at 5ns, so this wait
+    // ends by its timeout at 3ns, before anything has clocked.
+    await fc == 0 for 3ns;
+    assert!(fc == 0, "an already-true condition waits for a change, here until its timeout");
+    assert!(sc == 0, "and nothing has clocked by then");
 
     // The edge form: the first rising edge is seen before it is counted.
     await fast.rising();
@@ -73,6 +75,10 @@ impl AwaitFormsTest {
     await fc >= 9 and fast == '1';
     assert!(fc == 9, "a compound condition stops at the first satisfying moment");
 
+    // The same without a timeout: `fc >= 9` holds already, yet the wait ends
+    // only when `fc` next changes, at the tenth counted edge.
+    await fc >= 9;
+    assert!(fc == 10, "an already-true condition returns at the next change of what it reads");
 }
 
 // Two clocks at different periods, interleaving on one scheduler. This is a

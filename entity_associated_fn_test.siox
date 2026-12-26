@@ -28,6 +28,9 @@ impl EntityAssociatedFnTest {
     let output: integer;
     let dut: EntityAssociatedProbe = { .input = input, .output = output };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(output == 42, "entity-associated function lowers in hardware");
     assert!(Arithmetic::add_two(5) == 7,
             "entity-associated function evaluates in the testbench");

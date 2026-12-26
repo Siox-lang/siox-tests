@@ -45,6 +45,9 @@ impl WideConstTest {
         .above_u128_plus = above_u128_plus,
     };
 
+    // At time zero the design's outputs still hold their initial values:
+    // let them settle before reading them, as a VHDL testbench does.
+    await 1ns;
     assert!(top == (unsigned<128>(1) << 64),
         "a module const preserves its high ABI word");
     assert!(mixed == ((unsigned<128>(1) << 64) + 5),

@@ -34,12 +34,15 @@ impl InitializerCfgTest {
     process {
         assert!(base == 6 and derived == 8 and confirmed == 9 and ready == '1',
                 "initializer CFGs run in source order before stimulus");
+        // The DUT's outputs follow the initialized packet a delta cycle later:
+        // wait before reading them, as a VHDL testbench does.
+        await 1ns;
         assert!(packet.n == 14 and dut.n == 14 and dut.mark == 'Z',
                 "hardware bootstraps after initializer returns");
         assert!(dut.data[127] == '1' and dut.data[63] == 'Z' and dut.data[0] == 'X',
                 "multiword returned metadata reaches the initialized DUT");
-        await 1ns;
         packet.data[63] = '1';
+        await 1ns;
         assert!(dut.data[63] == '1' and dut.data[0] == 'X',
                 "ordinary process writes still settle after initialization");
     }
