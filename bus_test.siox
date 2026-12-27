@@ -5,11 +5,11 @@ module examples::bus_test;
 entity Bus { en_a: Bit in, a: Logic in, en_b: Bit in, b: Logic in, bus: Logic out }
 impl Bus {
     bus = 'Z';
-    if en_a { bus = a; }
+    if en_a { bus = a; } else { bus = 'Z'; }
 }
 impl Bus {
     bus = 'Z';
-    if en_b { bus = b; }
+    if en_b { bus = b; } else { bus = 'Z'; }
 }
 
 #[test]
