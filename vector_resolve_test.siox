@@ -19,12 +19,12 @@ entity VectorBus {
 
 impl VectorBus {
     bus = "ZZZZ";
-    if en_a { bus = a; }
+    if en_a { bus = a; } else { bus = "ZZZZ"; }
 }
 
 impl VectorBus {
     bus = "ZZZZ";
-    if en_b { bus = b; }
+    if en_b { bus = b; } else { bus = "ZZZZ"; }
 }
 
 impl VectorBus {

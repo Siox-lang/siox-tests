@@ -30,7 +30,7 @@ entity ResolvedMetadataBus {
 }
 impl ResolvedMetadataBus {
     result = "ZZZZ";
-    if enabled { result = not data[index]; }
+    if enabled { result = not data[index]; } else { result = "ZZZZ"; }
 }
 impl ResolvedMetadataBus { result = "ZZZZ"; }
 

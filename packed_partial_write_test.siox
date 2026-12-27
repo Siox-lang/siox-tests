@@ -37,6 +37,7 @@ impl Comb {
     }
     // Without a default, unnamed lanes contribute the resolved neutral value.
     neutral_writes: process {
+        neutral = "ZZZZZZZZ";
         neutral[1] = '1';
         neutral[3] = '1';
     }
