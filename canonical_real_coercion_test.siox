@@ -28,13 +28,13 @@ impl CanonicalRealCoercionTest {
     await 1ns;
     assert!(dut.called == 7.5, "integer foreign result is promoted by value");
     assert!(dut.observed == -6.5, "integer signal is promoted by value");
-    assert!(dut.converted == -2.5, "real-to-integer result is promoted by value");
+    assert!(dut.converted == -3.5, "real-to-integer result is promoted by value");
     assert!(dut.shifted == -3.5, "signed shift keeps its integer evaluation");
     value = -9;
     fractional = 2.75;
     await 1ns;
     assert!(dut.called == 9.5, "the foreign call observes the changed signal");
     assert!(dut.observed == -8.5, "the signal read is not cached across epochs");
-    assert!(dut.converted == 2.5, "truncation precedes promotion");
+    assert!(dut.converted == 3.5, "rounding precedes promotion");
     assert!(dut.shifted == -4.5, "negative signed shifts remain signed");
 }
