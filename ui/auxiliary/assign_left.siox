@@ -1,0 +1,10 @@
+module auxiliary::assign_left;
+
+pub struct Token { pub value: integer }
+pub struct Target { pub value: integer }
+pub type Input = Token;
+pub type Output = Target;
+
+impl Assign<Token> for Target {
+    static fn assign(value: Token) -> Target { return Target { .value = value.value + 11 }; }
+}
