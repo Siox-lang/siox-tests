@@ -1,0 +1,8 @@
+test HierTest 1000000
+hiertest.dut.a 0:00001010
+hiertest.dut.mid 0:00001011
+hiertest.dut.s1.a 0:00001010
+hiertest.dut.s1.y 0:00001011
+hiertest.dut.s2.a 0:00001011
+hiertest.dut.s2.y 0:00001100
+hiertest.dut.y 0:00001100

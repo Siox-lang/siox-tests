@@ -1,0 +1,6 @@
+test BusTest 4000000
+bustest.d.a 0:1
+bustest.d.b 0:0
+bustest.d.bus 0:z 1000000:1 2000000:0 3000000:x
+bustest.d.en_a 0:0 1000000:1 2000000:0 3000000:1
+bustest.d.en_b 0:0 2000000:1
