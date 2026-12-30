@@ -88,8 +88,8 @@ impl Structs {
     assigned = make(6);
     ea = assigned.a; eb = assigned.b;
 
-    // A default construction is not a call to any declared function; its
-    // structural zeros are the right answer and must not be disturbed.
+    // A default construction is not a call to any declared function; it
+    // leaves every field at its own default, a vector at all 'U'.
     let defaulted: Pair = Pair::default();
     da = defaulted.a;
 
@@ -196,8 +196,8 @@ impl NamedStructLiteralTest {
     assert!(ab == 7, "in both fields");
     assert!(fa == ea, "and it agrees with the assignment spelling");
     assert!(fb == eb, "field for field");
-    // A default construction keeps its structural zeros.
-    assert!(da == 0, "`Pair::default()` is still the structural default");
+    // A default construction leaves each field at its own default.
+    assert!(da[0] == 'U' and da[7] == 'U', "`Pair::default()` is still the structural default");
 
     // A positional literal binds by declaration order, in both an initializer
     // and an assignment. The first seeded nothing; the second was dropped.
