@@ -32,9 +32,7 @@ impl T {
     let clk: Bit = '0'; let lo_in: unsigned<4> = 0; let hi_in: unsigned<4> = 0; let we_lo: Bit = '0';
     let reg: unsigned<8>; let packed: unsigned<8>;
     let d: E = { .clk = clk, .lo_in = lo_in, .hi_in = hi_in, .we_lo = we_lo, .reg = reg, .packed = packed };
-    clock: process {
-        clk = not clk after 5ns;
-    }
+    clk = not clk after 5ns;
 
     stimulus: process {
         hi_in = 10; lo_in = 5; await 1ns;
