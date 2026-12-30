@@ -1,0 +1,7 @@
+test StreamTest 1000000
+streamtest.dut.c.got 0:00101010
+streamtest.dut.got 0:00101010
+streamtest.dut.p.s.data 0:00101010
+streamtest.dut.p.s.valid 0:1
+streamtest.dut.wire.data 0:00101010
+streamtest.dut.wire.valid 0:1

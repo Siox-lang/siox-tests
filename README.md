@@ -44,8 +44,22 @@ the corpus glob by `scripts/check-phase1-examples.py` in the compiler repo:
   metadata and connections; deliberately no executable test or HDL behavior.
   Foreign HDL simulation remains Phase 3 work.
 
+## VHDL twins
+
+`vhdl/NAME.vhd` is `NAME.siox` written in VHDL: the same entities, instances and
+signals, and a test entity of the same name with the same stimulus.
+`vhdl/NAME.txt` is the waveform NVC gives for it. `scripts/compare-vhdl.py` in the
+compiler repo compares every signal of the design at every time; the corpus run
+includes it. After a change to a design that has a twin, change the twin and
+write the record with NVC:
+
+```bash
+python3 scripts/compare-vhdl.py --bless target/debug/sioxc std ../siox-tests NAME
+```
+
 ## Layout
 
+- `vhdl/` — the VHDL twins (see above).
 - `*.siox` — one program per file (the file name says what it exercises).
 - `*.bin` / `*.txt` — data files a few programs read (`read<T>`).
 - `consteval_calls_test.siox` — shared constant-function evaluation: module

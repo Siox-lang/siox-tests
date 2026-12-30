@@ -1,0 +1,11 @@
+test T 20000000
+t.d.clk 0:0 5000000:1 10000000:0 15000000:1 20000000:0
+t.d.raddr 0:xx 10000000:10
+t.d.rdata 0:xxxxxxxx 10000000:01100011
+t.d.regs[0] 0:xxxxxxxx
+t.d.regs[1] 0:xxxxxxxx
+t.d.regs[2] 0:xxxxxxxx 5000000:01100011
+t.d.regs[3] 0:xxxxxxxx
+t.d.waddr 0:10
+t.d.wdata 0:01100011
+t.d.we 0:1 10000000:0
