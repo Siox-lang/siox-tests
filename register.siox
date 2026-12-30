@@ -21,6 +21,7 @@ impl RegisterExampleTest {
     let d: unsigned<8> = 0;
     let q: unsigned<8>;
     let dut: Register<W = 8> = { .clk = clk, .reset = reset, .d = d, .q = q };
+    await 0fs; // the output shows the register after a delta cycle
     assert!(q == 0, "initial register state");
     d = 42;
     await 1ns;
