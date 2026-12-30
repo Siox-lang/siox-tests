@@ -3,7 +3,8 @@ module examples::default_construction_test;
 use std::bits::{unsigned, signed};
 
 // Every signal holds a value: a declaration with no initializer takes its
-// type's default (spec 3.29), and `T()` / `T::default()` are the explicit
+// type's default (spec 3.29), which for a vector of `Logic` is all 'U' as in
+// VHDL, and `T()` / `T::default()` are the explicit
 // spellings of the same thing. Hardware built all of them; the testbench had
 // no case for a zero-argument type call, so only the implicit form worked
 // there, and `Enum::new()` (the default's old name) resolved as a variant
@@ -32,8 +33,8 @@ impl DefaultConstructionTest {
     let iu: unsigned<8>;
     let ip: Pair;
     assert!(ie == Phase::Idle, "an enum defaults to its first variant");
-    assert!(iu == 0, "a vector defaults to zero");
-    assert!(ip.a == 0, "and so does each field of a struct");
+    assert!(iu[7] == 'U' and iu[0] == 'U', "a vector of Logic defaults to unknown");
+    assert!(ip.a[7] == 'U' and ip.b[0] == 'U', "and so does each field of a struct");
 
     // Explicit, both spellings, same values.
     let xe: Phase = Phase();
@@ -45,12 +46,12 @@ impl DefaultConstructionTest {
     assert!(xe == Phase::Idle, "T() builds the default");
     assert!(ne == Phase::Idle, "T::default() is the same default");
     assert!(xe == ie, "explicit and implicit agree");
-    assert!(xu == 0, "unsigned<8>() is 0");
-    assert!(xs == 0, "signed<8>() is 0");
-    assert!(xp.a == 0 and np.b == 0, "struct defaults, both spellings");
+    assert!(xu[7] == 'U' and xu[0] == 'U', "unsigned<8>() is all 'U'");
+    assert!(xs[7] == 'U' and xs[0] == 'U', "signed<8>() is all 'U'");
+    assert!(xp.a[7] == 'U' and np.b[0] == 'U', "struct defaults, both spellings");
 
     await 1ns;
     assert!(e == Phase::Idle, "hardware agrees on the enum default");
-    assert!(u == 0, "hardware agrees on the unsigned default");
-    assert!(s == 0, "hardware agrees on the signed default");
+    assert!(u[7] == 'U' and u[0] == 'U', "hardware agrees on the unsigned default");
+    assert!(s[7] == 'U' and s[0] == 'U', "hardware agrees on the signed default");
 }

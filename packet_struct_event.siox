@@ -33,7 +33,10 @@ impl PacketArrayMonitor {
 
 #[test] entity PacketArrayHistoryTest {}
 impl PacketArrayHistoryTest {
-    let packets: [Packet; 3..2] = [Packet(), Packet()];
+    let packets: [Packet; 3..2] = [
+        { .valid = '0', .payload = { .data = 0, .kind = Kind::Idle } },
+        { .valid = '0', .payload = { .data = 0, .kind = Kind::Idle } },
+    ];
     let index: integer = 3;
     let dut: PacketArrayMonitor = { .packets = packets, .index = index };
     await 1ns;

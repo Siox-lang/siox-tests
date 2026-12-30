@@ -35,6 +35,7 @@ impl RegisterTest {
     };
 
     // Before any edge, q holds its reset value.
+    await 0fs; // the output shows the register after a delta cycle
     assert!(q == 0, "register starts at 0");
 
     d = 42;

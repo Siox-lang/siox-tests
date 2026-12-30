@@ -47,7 +47,7 @@ impl SignedTest { process { let a: signed<16> = -42; let zero: signed<16> = 0; p
 #[test] entity GuardedTest {}
 impl GuardedTest {
     let numerator: signed<16> = -42;
-    let denominator: signed<16>;
+    let denominator: signed<16> = 0;
     let quotient: signed<16>;
     let dut: GuardedDivider = {
         .numerator = numerator,

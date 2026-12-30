@@ -22,9 +22,9 @@ impl WideAdder {
     shifted = a << 65;
     product = a * b;
     below = a < b;
-    if a::event {
-        events = events + 1;
-    }
+    let count: unsigned<3> = 0;
+    if a::event { count = count + 1; }
+    events = count;
 }
 
 struct WideBox { pub value: unsigned<128> }

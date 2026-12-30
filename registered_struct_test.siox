@@ -28,7 +28,7 @@ entity Stage {
     dataOut: unsigned<8> out
 }
 impl Stage {
-    let held: Entry;
+    let held: Entry = { .tag = 0, .data = 0 };
     if clk.rising() {
         if en { held = Entry { .tag = tagIn, .data = dataIn }; }
     }
@@ -47,7 +47,7 @@ entity Slots {
     d1: unsigned<8> out, t1: unsigned<4> out
 }
 impl Slots {
-    let mem: [Entry; 2];
+    let mem: [Entry; 2] = [{ .tag = 0, .data = 0 }, { .tag = 0, .data = 0 }];
     if clk.rising() {
         if sel { mem[1] = Entry { .tag = tagIn, .data = dataIn }; }
         else   { mem[0] = Entry { .tag = tagIn, .data = dataIn }; }

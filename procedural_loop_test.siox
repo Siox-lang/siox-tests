@@ -49,7 +49,7 @@ impl ProceduralLoopTest {
         await 1ns;
         assert!(via_fn == 10 and direct == 10, "0 + 1 + 2 + 3 + 4");
         assert!(integer(via_fn) == triangle(4), "hardware agrees with the testbench");
-        assert!(clocked == 0, "nothing clocked yet");
+        assert!(clocked[7] == 'U' and clocked[0] == 'U', "nothing clocked yet");
         n = 7;
         await 1ns;
         assert!(via_fn == 28 and direct == 28, "re-run when n changes");
