@@ -69,7 +69,7 @@ impl RealConversionSignedTest {
     // The testbench engine evaluates the same conversions itself, in C. It had
     // the same bug for its own reason, so the two are compared against each
     // other as well as against the arithmetic.
-    let r: real; r = 0.0 - 2.9;
+    let r: real; r = 0.0 - 2.9; await 0ns;
     let tv: signed<16> = signed<16>(integer(r));
     let tlt: unsigned<8> = if integer(r) < 0 { 1 } else { 0 };
     let tgt: unsigned<8> = if integer(r) > 0 { 1 } else { 0 };
@@ -82,7 +82,7 @@ impl RealConversionSignedTest {
     assert!(tgt == c.gt, "in both directions");
 
     // A positive real, on the testbench side, so "always signed" would not pass.
-    let p: real; p = 2.9;
+    let p: real; p = 2.9; await 0ns;
     let ptlt: unsigned<8> = if integer(p) < 0 { 1 } else { 0 };
     await 1ns;
     assert!(ptlt == 0, "a positive conversion is not < 0");

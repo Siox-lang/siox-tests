@@ -35,6 +35,7 @@ impl TestbenchDynamicArrayWriteTest {
     let values: [unsigned<8>; 4..2] = [10, 20, 30];
     let index: integer = 3;
     values[index] = 99;
+    await 0ns;
     assert!(values[4] == 10, "a dynamic scalar write leaves the first element");
     assert!(values[3] == 99, "and selects by the declared label");
     assert!(values[2] == 30, "without disturbing the last element");
@@ -43,6 +44,7 @@ impl TestbenchDynamicArrayWriteTest {
     for i in 2..4 {
         values[i] = i + 40;
     }
+    await 0ns;
     assert!(values[2] == 42, "a loop writes label 2");
     assert!(values[3] == 43, "a loop writes label 3");
     assert!(values[4] == 44, "a loop writes label 4");
@@ -55,10 +57,13 @@ impl TestbenchDynamicArrayWriteTest {
         { .tag = 3, .val = 4 },
     ];
     index = 6;
+    await 0ns;
     slots[index].val = 8;
+    await 0ns;
     assert!(slots[6].tag == 3, "a field write preserves its neighbour");
     assert!(slots[6].val == 8, "and reaches a runtime-selected struct field");
     slots[index] = { .tag = slots[index].val, .val = slots[index].tag };
+    await 0ns;
     assert!(slots[6].tag == 8, "a whole runtime-selected struct stages tag");
     assert!(slots[6].val == 3, "and stages val before either write lands");
     assert!(slots[5].tag == 1, "the other struct is untouched");
@@ -69,10 +74,13 @@ impl TestbenchDynamicArrayWriteTest {
     // therefore rely on leaf staging too.
     let source: integer = 6;
     index = 5;
+    await 0ns;
     slots[index] = slots[source];
+    await 0ns;
     assert!(slots[5].tag == 8, "a dynamic whole-struct source copies tag");
     assert!(slots[5].val == 3, "and copies val");
     slots[index] = { ..slots[source], .tag = 55 };
+    await 0ns;
     assert!(slots[5].tag == 55, "a dynamic spread source can override a field");
     assert!(slots[5].val == 3, "and keeps the field supplied by the spread");
 
@@ -82,6 +90,7 @@ impl TestbenchDynamicArrayWriteTest {
     let row: integer = 6;
     let column: integer = 1;
     matrix[row][column] = 77;
+    await 0ns;
     assert!(matrix[6][0] == 3, "a nested write keeps the sibling column");
     assert!(matrix[6][1] == 77, "and follows both runtime dimensions");
     assert!(matrix[7][1] == 2, "without selecting the other row");
@@ -89,6 +98,7 @@ impl TestbenchDynamicArrayWriteTest {
     let word: integer = 1;
     let bit: integer = 5;
     words[word][bit] = '1';
+    await 0ns;
     assert!(words[1] == 32, "a runtime bit write follows a runtime array index");
     assert!(words[word][bit] == '1', "the same nested runtime access reads back");
     assert!(words[0] == 0, "and leaves the other packed word alone");

@@ -35,12 +35,15 @@ impl CharReadTest {
 
     assert!(local == 'λ', "an unconnected Char local retains Unicode context");
     local = 'β';
+    await 0ns;
     assert!(local == 'β', "a Char local assignment uses the code point");
 
     scratch[0] = 'λ';
+    await 0ns;
     assert!(scratch[0] == 'λ', "a local string element keeps Char context");
 
     assert!(boxed.value == 'λ', "a local struct Char field initializes by code point");
     boxed.value = 'β';
+    await 0ns;
     assert!(boxed.value == 'β', "a local struct Char field assigns by code point");
 }

@@ -33,6 +33,7 @@ impl NestedArrayLocalTest {
         "nested arrays copy by matching scalar leaves"
     );
     matrix[0][1] = 9;
+    await 0ns;
     assert!(matrix[0][1] == 9, "a nested leaf is mutable");
 
     assert!(
@@ -44,6 +45,7 @@ impl NestedArrayLocalTest {
     assert!(words[0] == "abc", "first inner string");
     assert!(copied_words[1] == words[1], "arrays of strings copy recursively");
     words[1] = "xyz";
+    await 0ns;
     assert!(words[1] == "xyz", "an inner string is assignable");
     print!("nested strings {} {}", words[0], words[1]);
 }

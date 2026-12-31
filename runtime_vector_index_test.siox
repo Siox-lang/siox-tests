@@ -71,9 +71,12 @@ impl RuntimeVectorIndexTest {
     let local: unsigned<15..8> = 0;
     let local_index: unsigned<5> = 8;
     local[local_index] = '1';
+    await 0ns;
     assert!(local[local_index] == '1', "runtime local write/read at label 8");
     local_index = 15;
+    await 0ns;
     local[local_index] = '1';
+    await 0ns;
     assert!(local[15] == '1', "constant label 15 maps to the high storage bit");
     assert!(local[8] == '1', "constant label 8 maps to the low storage bit");
 

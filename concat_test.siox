@@ -47,6 +47,7 @@ impl ConcatTest {
     let hi: unsigned<8> = 0;
     let lo: unsigned<4> = 0;
     { hi, lo } = 0xA5C;
+    await 0ns;
     assert!(hi == split.hi and lo == split.lo, "concat target parity");
 
     // Uneven and repeated parts.

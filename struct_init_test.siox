@@ -42,10 +42,12 @@ impl StructInitTest {
     assert!(local.enable == '0', "testbench struct Bit field initialised");
 
     local = Config { 10, '1' };
+    await 0ns;
     assert!(local.mode == 10, "typed positional struct reassignment");
     assert!(local.enable == '1', "typed positional Bit reassignment");
 
     local = { ..base, .mode = 11 };
+    await 0ns;
     assert!(local.mode == 11, "spread override on reassignment");
     assert!(local.enable == '0', "spread base on reassignment");
 }
