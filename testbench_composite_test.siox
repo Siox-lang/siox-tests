@@ -79,9 +79,11 @@ impl TestbenchCompositeTest {
     // The testbench engine, evaluating the same forms in C.
     let tc: [unsigned<8>; 2];
     tc = constant2();
+    await 0ns;
     let td: [unsigned<8>; 2] = [7, 8];
     let tcp: [unsigned<8>; 2];
     tcp = td;
+    await 0ns;
     let tp: Pair = makePair(6);
     let tcall: unsigned<8>; let targ: unsigned<8>; let targLit: unsigned<8>;
     let tcopy: unsigned<8>; let tstruct: unsigned<8>;

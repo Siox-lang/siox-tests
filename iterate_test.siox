@@ -17,6 +17,7 @@ impl IterTest {
     let acc: unsigned<8> = 0;
     for x in xs {
         acc = acc + x;
+        await 0ns;
     }
     assert!(acc == 10, "sum via for-over-array");
     assert!(total == 10, "hardware agrees");
@@ -24,6 +25,7 @@ impl IterTest {
     let n: unsigned<8> = 0;
     for i in 0..3 {
         n = n + i;
+        await 0ns;
     }
     assert!(n == 6, "0+1+2+3 via bound index");
 }

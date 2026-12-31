@@ -25,10 +25,12 @@ impl LoopShadowTest {
     for item in 0..1 {
         assert!(item >= 0 and item <= 1, "range loop uses integer metadata");
         visits = visits + 1;
+        await 0ns;
 
         for item in bits {
             if item == '1' {
                 ones = ones + 1;
+                await 0ns;
             }
         }
 

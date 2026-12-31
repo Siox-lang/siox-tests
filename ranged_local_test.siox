@@ -39,6 +39,7 @@ impl RangedLocalTest {
     for bit in descending {
         if bit == '1' {
             ones = ones + 1;
+            await 0ns;
         }
     }
     assert!(ones == 2, "ranged array iteration");

@@ -16,19 +16,23 @@ impl SignedLocalTest {
 
     let q: signed<8>;
     q = a / b;
+    await 0ns;
     assert!(q == 0 - 3, "-7 / 2 truncates toward zero (-3)");
 
     let lt: Bool;
     lt = a < b;
+    await 0ns;
     assert!(lt == true, "-7 < 2 under signed compare");
 
     let gt: Bool;
     gt = b > a;
+    await 0ns;
     assert!(gt == true, "2 > -7 under signed compare");
 
     // Arithmetic shift right (signed's `Shr` impl) keeps the sign.
     let sh: signed<8>;
     sh = a >> 1;
+    await 0ns;
     assert!(sh == 0 - 4, "-7 >> 1 arithmetic = -4");
 
     print!("signed locals ok");

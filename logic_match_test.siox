@@ -72,11 +72,13 @@ impl LogicMatchTest {
     // compared on one value rather than each against its own idea of it.
     let tb: unsigned<8> = 0;
     match l { '0' => tb = 10, '1' => tb = 20, 'Z' => tb = 30, _ => tb = 99, }
+    await 0ns;
     assert!(tb == 99, "the testbench evaluates the same arms");
     assert!(tb == d.code, "hardware and testbench agree");
 
     l = 'Z'; await 1ns;
     match l { '0' => tb = 10, '1' => tb = 20, 'Z' => tb = 30, _ => tb = 99, }
+    await 0ns;
     assert!(tb == 30, "and on a metavalue");
     assert!(tb == d.code, "still agreeing");
 }

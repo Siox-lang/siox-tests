@@ -28,20 +28,26 @@ impl RealLocalTest {
     print!("real local {} field {}", value, sample.value);
 
     value = value + 0.75;
+    await 0ns;
     assert!(value == 2.25, "real local arithmetic");
     value = -value;
+    await 0ns;
     assert!(value == -2.25, "real local unary negation");
 
     value = if 1 == 1 { 4.5 } else { 9.5 };
+    await 0ns;
     assert!(value == 4.5, "real-valued conditional");
     value = match 1 { 1 => 5.5, _ => 9.5 };
+    await 0ns;
     assert!(value == 5.5, "real-valued match");
 
     sample.value = sample.value + 0.5;
+    await 0ns;
     assert!(sample.value == 4.0, "real struct field arithmetic");
 
     assert!(math_result == 3.0, "extern sqrt in native testbench");
     math_result = pow(2.0, 3.0);
+    await 0ns;
     assert!(math_result == 8.0, "extern pow in native testbench");
     print!("extern floor {}", floor(3.75));
 

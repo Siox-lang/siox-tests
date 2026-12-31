@@ -32,5 +32,6 @@ impl LengthExprTest {
 
     // Known overflowing constants are errors; truncate an actual wider value.
     call = unsigned<clog2(8)>(source);
+    await 0ns;
     assert!(call == 1, "the computed width wraps assignments too");
 }

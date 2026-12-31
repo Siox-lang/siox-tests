@@ -22,6 +22,7 @@ impl BlockLocalTest {
     for i in 0..3 {
         let step: unsigned<8> = 2;
         seen = seen + step;
+        await 0ns;
     }
     assert!(seen == 8, "a block local is re-initialized each iteration");
 
