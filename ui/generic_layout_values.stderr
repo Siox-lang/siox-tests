@@ -53,15 +53,15 @@ error[E-P003]: these arguments give `Packet` a width of 0; a type width must be 
    |                                              ^
    = layout declared here (at 5:39)
 error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
-  --> generic_layout_values.siox:29:36
+  --> generic_layout_values.siox:30:36
    |
-29 | fn qualified() -> integer { return Packet<ZERO>::size(); } //~ ERROR E-P003
+30 | fn qualified() -> integer { return Packet<ZERO>::size(); } //~ ERROR E-P003
    |                                    ^
    = layout declared here (at 5:39)
 error[E-P003]: these arguments give `Packet` a width of 0; a type width must be at least 1
-  --> generic_layout_values.siox:34:15
+  --> generic_layout_values.siox:35:15
    |
-34 | impl Contract<Packet<ZERO>> for Holder { fn inspect() {} } //~ ERROR E-P003
+35 | impl Contract<Packet<ZERO>> for Holder { fn inspect() {} } //~ ERROR E-P003
    |               ^
    = layout declared here (at 5:39)
 warning[W-P016]: literal for `generic_layout_values::Packet` leaves `data` at the default value
@@ -70,6 +70,12 @@ warning[W-P016]: literal for `generic_layout_values::Packet` leaves `data` at th
 25 | fn construct() -> Packet<1> { return Packet<ZERO> {}; } //~ ERROR E-P003
    |                                      ^
    = note: `#[warn(incomplete_struct_literal)]` on by default
+   = help: give every field a value, or copy the rest with `{ ..base, .x = v }`
+warning[W-P016]: literal for `generic_layout_values::Packet` leaves `data` at the default value
+  --> generic_layout_values.siox:28:46
+   |
+28 | fn unused_generic<T>() -> Packet<1> { return Packet<ZERO> {}; } //~ ERROR E-P003
+   |                                              ^
    = help: give every field a value, or copy the rest with `{ ..base, .x = v }`
 semantic analysis failed: 11 error(s); later stages skipped
 exit-status: 1

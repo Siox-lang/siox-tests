@@ -26,6 +26,7 @@ fn construct() -> Packet<1> { return Packet<ZERO> {}; } //~ ERROR E-P003
 //~^ WARNING W-P016
 #[allow(unused_param)]
 fn unused_generic<T>() -> Packet<1> { return Packet<ZERO> {}; } //~ ERROR E-P003
+//~^ WARNING W-P016
 fn qualified() -> integer { return Packet<ZERO>::size(); } //~ ERROR E-P003
 
 #[allow(unused_param)]

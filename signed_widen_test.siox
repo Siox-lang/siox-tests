@@ -37,7 +37,7 @@ impl SignedWidenTest {
     // The same in the testbench, and for argument shapes that are not a plain
     // name: the width has to travel with the argument either way.
     assert!(signed<16>(a) == 0 - 56, "testbench agrees on the conversion");
-    assert!(signed<4>(a) == 8, "narrowing keeps the low bits: 0xC8 -> 0x8");
+    assert!(signed<4>(a) == 0x8, "narrowing keeps the low bits: 0xC8 -> 0x8");
     assert!(sext(a) == 0 - 56, "testbench agrees on sext");
     assert!(sext(a + 0) == 0 - 56, "an expression argument keeps its width");
     assert!(sext(signed<8>(56)) == 56, "a conversion argument states its width");

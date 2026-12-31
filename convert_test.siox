@@ -42,11 +42,11 @@ impl S2Test {
 
     await 1ns;
     assert!(wide == 200, "zero-extend");
-    assert!(swide == 65520, "sign-extend: -16 in 16 bits = 0xFFF0");
+    assert!(swide == 0xFFF0, "sign-extend: -16 in 16 bits = 0xFFF0");
     assert!(narrow == 8, "truncate: 200 & 0xF");
     assert!(rz == 200, "resize spelling");
-    assert!(q == 250, "-20 / 3 = -6 (0xFA)");
-    assert!(sh == 246, "-20 >> 1 arithmetic = -10 (0xF6)");
+    assert!(q == -6, "-20 / 3 = -6 (0xFA)");
+    assert!(sh == -10, "-20 >> 1 arithmetic = -10 (0xF6)");
 
     b = -3;
     await 1ns;
