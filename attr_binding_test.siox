@@ -22,13 +22,13 @@ entity Top {
     d: Bit out,
 }
 impl Top {
-    attr external_clock for p = true;
-    attr speed for probe = 7;
-
     let probe: unsigned<8>;
     let l: Bit;
     let p: Pll = { .clk = clk, .locked = l };
     let q: Pll = { .clk = clk, .locked = d };
+
+    attr external_clock for p = true;
+    attr speed for probe = 7;
 
     probe = 1;
     a = p::speed;                 // `p` is unbound: its entity's 250
