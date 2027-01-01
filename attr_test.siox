@@ -11,8 +11,8 @@ impl Ram { ok = true; }
 
 entity Top { clk: Bit in, l: Bool out, o: Bool out }
 impl Top {
-    attr external_clock for p = true;
     let p: Pll = { .clk = clk, .locked = l };
+    attr external_clock for p = true;
 
     let r: Ram = { .clk = clk, .ok = o };
 }

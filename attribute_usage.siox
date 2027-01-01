@@ -12,8 +12,8 @@ pub entity AttributeDesign { d: unsigned<8> in, q: unsigned<8> out,
                              overridden: integer out, inherited: integer out, defaulted: integer out }
 attr top for AttributeDesign = true;  // metadata, not compiler root selection
 impl AttributeDesign {
-    attr depth for first = 7;
     let first: Annotated = { .d = d };
+    attr depth for first = 7;
     let second: Annotated = { .d = d };
     let plain: Plain = { .d = d, .q = q };
     overridden = first::depth;
