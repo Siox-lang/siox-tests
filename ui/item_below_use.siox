@@ -1,0 +1,10 @@
+module item_below_use;
+const AREA: integer = WIDTH * 2; //~ ERROR E-P001
+const WIDTH: integer = 4;
+
+fn even(n: integer) -> integer {
+    return if n == 0 { 1 } else { odd(n - 1) }; //~ ERROR E-P001
+}
+fn odd(n: integer) -> integer {
+    return if n == 0 { 0 } else { even(n - 1) };
+}
