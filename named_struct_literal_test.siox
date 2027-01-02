@@ -62,6 +62,14 @@ entity Structs {
     conn: unsigned<8> out,                      // positional on a port connection
     deep: unsigned<8> out                       // positional nested in a literal
 }
+
+// A struct-typed port, so a connection value has a declared type to be read
+// against.
+entity Feed {
+    p: Pair in,
+    q: unsigned<8> out
+}
+
 impl Structs {
     let named: Pair = Pair { .a = 6, .b = 7 };
     na = named.a; nb = named.b;
@@ -128,12 +136,6 @@ impl Structs {
     deep = deepLit.inner.a * 10 + deepLit.inner.b;
 }
 
-// A struct-typed port, so a connection value has a declared type to be read
-// against.
-entity Feed {
-    p: Pair in,
-    q: unsigned<8> out
-}
 impl Feed {
     q = p.a * 10 + p.b;
 }
