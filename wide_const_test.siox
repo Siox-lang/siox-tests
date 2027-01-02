@@ -2,8 +2,8 @@ module examples::wide_const_test;
 
 const TOP_BIT: unsigned<128> = 18446744073709551616;
 const MIXED: unsigned<128> = 18446744073709551621;
-const FORWARD: unsigned<128> = LATER;
 const LATER: unsigned<128> = 18446744073709551623;
+const FORWARD: unsigned<128> = LATER;
 const COMPOSED: unsigned<128> = TOP_BIT + 9;
 const ABOVE_U128: unsigned<192> = 340282366920938463463374607431768211456;
 const ABOVE_U128_PLUS: unsigned<192> = ABOVE_U128 + 3;

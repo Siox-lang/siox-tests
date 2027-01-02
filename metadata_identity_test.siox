@@ -18,10 +18,10 @@ attr test for IdentityTest = 21;
 impl IdentityTest {
     let left: L = {};
     let right: R = {};
+    let both: L = {};
     attr left_label for both = 13;
     attr right_label for both = false;
     attr keep for both = 19;
-    let both: L = {};
 
     await 1ns;
     assert!(left::left_label == 7 and left.value == 7);

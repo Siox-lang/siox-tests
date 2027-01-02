@@ -1,0 +1,16 @@
+error[E-P001]: unknown value `WIDTH`
+  --> item_below_use.siox:2:23
+   |
+ 2 | const AREA: integer = WIDTH * 2; //~ ERROR E-P001
+   |                       ^
+   = declared here, below its use (at 3:7)
+   = help: declare it above: an item is known below its declaration
+error[E-P001]: unknown function `odd`
+  --> item_below_use.siox:6:35
+   |
+ 6 |     return if n == 0 { 1 } else { odd(n - 1) }; //~ ERROR E-P001
+   |                                   ^
+   = declared here, below its use (at 8:4)
+   = help: they call each other: declare it above with `fn odd(..);`, without a body
+semantic analysis failed: 2 error(s); later stages skipped
+exit-status: 1

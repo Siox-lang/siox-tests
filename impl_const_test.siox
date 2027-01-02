@@ -40,8 +40,8 @@ entity Chained<W: integer> {
     y: unsigned<8> out
 }
 impl<W: integer> Chained<W> {
-    const OUTER: unsigned<8> = INNER + 1;
     const INNER: unsigned<8> = W * 3;
+    const OUTER: unsigned<8> = INNER + 1;
     y = OUTER;
 }
 

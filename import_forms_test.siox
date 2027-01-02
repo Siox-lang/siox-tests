@@ -7,9 +7,10 @@ use std::{math::{self, PI}, numeric::{Word8 = Byte}};
 use import_forms_geometry::*;
 use import_forms_colors::{self, Color::{self, Red, Green}};
 use import_forms_geometry::double;
-use self::Mode::{Fast, Slow};
 
 enum Mode { Fast, Slow }
+
+use self::Mode::{Fast, Slow};
 
 entity Dut { a: unsigned<8> in, y: unsigned<8> out, z: integer out }
 

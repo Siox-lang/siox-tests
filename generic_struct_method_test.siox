@@ -21,12 +21,13 @@ impl<T> Box<T> {
     pub fn doubled() -> T { return self.v + self.v; }
 }
 
+struct Plain { pub v: unsigned<8>, pub tag: Bit }
+
 // The same shape without the parameter.
 // A free function mutating through its argument: the same dispatch arm as a
 // method call, and it was dropped in a testbench the same way.
 fn store(p: Plain, x: unsigned<8>) { p.v = x; }
 
-struct Plain { pub v: unsigned<8>, pub tag: Bit }
 impl Plain {
     pub fn set(x: unsigned<8>) { self.v = x; }
     pub fn tagit() { self.tag = '1'; }

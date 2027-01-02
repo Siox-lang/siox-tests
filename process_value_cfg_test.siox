@@ -26,13 +26,13 @@ fn forbidden() -> integer {
     assert!(false, "an inactive branch executed its call");
     return 999;
 }
+extern "C" { fn putchar(value: integer) -> integer; }
 fn record(tag: integer, value: integer) -> integer {
     let _printed: integer = putchar(tag);
     let result: integer = accumulate(value);
     await 1ns;
     return result;
 }
-extern "C" { fn putchar(value: integer) -> integer; }
 fn relabel(rows: [Packet; 3..2]) -> [Packet; -1..0] {
     let copied: [Packet; -1..0] = rows;
     for i in -1..0 { copied[i].n = copied[i].n + 1; }
